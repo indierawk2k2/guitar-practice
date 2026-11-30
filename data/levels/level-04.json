@@ -191,7 +191,7 @@
   {
    "id": "box-connect",
    "title": "Connect the boxes",
-   "instructions": "A minor pentatonic box 1 (frets 5–8) up, slide on string 3 into box 2 (frets 7–10), down box 2, back into box 1. Eighths. Then add the blues note (E♭: string 5 fret 6, string 3 fret 8)."
+   "instructions": "Up box 1 (index on fret 5) from START: 6: 5 8 · 5: 5 7 · 4: 5 7 · 3: 5 7 — then slide the ring finger on to fret 9 and you are in box 2 (index on fret 7): 2: 8 10 · 1: 8 10. Down box 2: 1: 10 8 · 2: 10 8 · 3: 9, slide the ring finger back to 7 — box 1 again: 4: 7 5 · 5: 7 5 · 6: 8 5, stop on the root (A). (6: 5 8 = string 6, frets 5 then 8.) Alternate picking; quarters at 60, then eighths. Then add the blues note (E♭: string 5 fret 6, string 3 fret 8)."
   },
   {
    "id": "make-something",
@@ -320,7 +320,7 @@
     },
     {
      "title": "This week's scale",
-     "instructions": "Week 1 box 1 (+ blues note), week 2 box 2, weeks 3–4 box 1 → box 2 connected. Say the root at every square. Quarters at 60, then eighths on the tempo ladder.",
+     "instructions": "Week 1 box 1 (+ blues note), week 2 box 2, weeks 3–4 box 1 → box 2 connected. Scale-page order, saying each number; one note per click at 60, then eighths on the tempo ladder.",
      "scales": [
       "A_minor_pent_pos1",
       "A_minor_pent_pos2",

@@ -99,10 +99,12 @@
   }
  ],
  "scales": [
+  "A_major_pos5",
   "A_mixolydian_pos5",
   "A_lydian_pos5",
   "A_dorian_pos5",
-  "A_natural_minor_pos5"
+  "A_natural_minor_pos5",
+  "A_phrygian_pos5"
  ],
  "exit_criteria": [
   "Benchmarks 1–5 at target in two Session Ds in a row.",
@@ -178,7 +180,7 @@
   {
    "id": "mode-ladder",
    "title": "Brightness ladder",
-   "instructions": "Strike the open A string every bar as a drone. At fret 5 play, up and down once each: Lydian (♯4) → Ionian → Mixolydian (♭7) → Dorian (♭3, ♭7) → Aeolian (♭3, ♭6, ♭7) → Phrygian (♭2 too). Ionian = Mixolydian with the ♭7 raised a fret; Phrygian = Aeolian with the 2 lowered a fret. Say the changed note each time."
+   "instructions": "Strike the open A string every bar as a drone. At fret 5 play each position once in the scale-page order (START → top → bottom → root): Lydian (♯4) → Ionian → Mixolydian (♭7) → Dorian (♭3, ♭7) → Aeolian (♭3, ♭6, ♭7) → Phrygian (♭2 too). Ionian = Mixolydian with the ♭7 raised a fret; Phrygian = Aeolian with the 2 lowered a fret. Say the changed note each time."
   },
   {
    "id": "vamp",
@@ -188,7 +190,7 @@
   {
    "id": "scale-3rds",
    "title": "Scale in 3rds",
-   "instructions": "In this week's position play pairs a 3rd apart to the top and back down. Quarters at 60, then eighths."
+   "instructions": "Start on the START root and play pairs a 3rd apart, by scale step 1–3, 2–4, 3–5, 4–6 … (in A Mixolydian: A–C♯, B–D, C♯–E, D–F♯ …). Go up until the upper note is the position's top note, then come down in 3rds from the top and end on the root. Quarters (one note per click) at 60, then eighths."
   },
   {
    "id": "make-something",
@@ -315,7 +317,7 @@
     },
     {
      "title": "This week's mode",
-     "instructions": "Weeks 1 Mixolydian, 2 Lydian, 3 Dorian, 4 the brightness ladder. Over the open A drone. Quarters at 60, then eighths on the tempo ladder; weeks 1–3 also in 3rds.",
+     "instructions": "Weeks 1 Mixolydian, 2 Lydian, 3 Dorian, 4 the brightness ladder. Over the open A drone, scale-page order, saying each number. One note per click at 60, then eighths on the tempo ladder; weeks 1–3 also in 3rds.",
      "scales": [
       "A_mixolydian_pos5",
       "A_lydian_pos5",

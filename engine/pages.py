@@ -14,6 +14,10 @@ DRILLS_CHAPTER = "changing-chords"
 NAMED_DRILLS = {"one-minute", "air-shape", "place-lift", "slow-motion", "anchor", "bass-first", "leave-early",
               "change-loop", "tempo-ladder", "eyes-closed", "barre-pulse", "random-pairs", "song-loop"}
 
+SCALE_LEGEND = ('High E string on top, low E at the bottom (like tab); nut on the left; string numbers on the right. '
+                '<span class="sq"></span> filled square = root; ring = other scale notes; ringed root = START. '
+                'Under the fret numbers: which finger plays each fret.')
+
 NAV = [("home", "index.html", "Home"), ("learn", "learn/index.html", "Learn"),
        ("chords", "chords/index.html", "Chords"), ("scales", "scales/index.html", "Scales"),
        ("songs", "songs/index.html", "Songs"), ("practice", "practice/index.html", "Practice")]
@@ -184,9 +188,8 @@ class SiteWriter:
 
     def scale_library(self):
         body = ['<h1>Scales &amp; fretboard</h1>', self.fragment("scales", 1),
-                '<p class="legend">High E string on top, low E at the bottom (like tab); nut on the left. '
-                '<span class="sq"></span> filled square = root; ring = other scale notes. '
-                'Wide diagrams scroll sideways.</p>']
+                C.practise_box(),
+                '<p class="legend">%s Wide diagrams scroll sideways.</p>' % SCALE_LEGEND]
         for sc in self.proj.scales.values():
             body.append('<section class="scale-entry" id="scale-%s"><h2>%s%s</h2><p class="meta">%s%s &middot; Formula %s &middot; Notes %s</p>%s%s</section>'
                         % (sc["id"], escape(sc["name"]), C.sample_badge(sc),
@@ -335,9 +338,11 @@ class SiteWriter:
                               "".join(C.chord_figure(c, 1, "intervals", "large", link=False, detail=True) for c in part)))
         scales = [self.proj.scales[i] for i in refs["scales"]]
         if scales:
-            out.append('<section class="sheet ref-sheet"><p class="kicker">%s</p><h2>Scales &amp; fretboard</h2>'
-                       '<p class="legend">High E on top, low E at the bottom · filled square = root</p>%s</section>'
-                       % (escape(kicker), "".join(C.scale_figure(sc, 1) for sc in scales)))
+            # runnable positions first, then the whole-neck maps; the browser breaks pages between figures
+            scales = [sc for sc in scales if sc["run"]] + [sc for sc in scales if not sc["run"]]
+            out.append('<section class="sheet ref-sheet scale-sheet"><p class="kicker">%s</p><h2>Scales &amp; fretboard</h2>'
+                       '%s<p class="legend">%s</p>%s</section>'
+                       % (escape(kicker), C.practise_box(), SCALE_LEGEND, "".join(C.scale_figure(sc, 1) for sc in scales)))
         for sid in refs["songs"]:
             out.append('<section class="sheet song-sheet"><p class="kicker">%s</p>%s</section>'
                        % (escape(kicker), self.song_sheet(self.proj.songs[sid], 1, heading_level=2)))

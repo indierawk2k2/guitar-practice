@@ -228,7 +228,7 @@ class Renderer:
                 return ""
             if not sc["name"]:
                 sc["name"] = "%s: %s" % (T.pretty_acc(sc["root"]), " ".join(T.pretty_acc(n) for n in sc["notes_spelled"]))
-            return C.scale_figure(sc, depth, heading=bool(raw["name"]))
+            return C.scale_figure(sc, depth, heading=bool(raw["name"]), map_note=False)
         if name == "grid":
             bars_s, _, opt = arg.partition(";")
             kv, words = _opts(opt)

@@ -43,7 +43,7 @@
   },
   {
    "chords": "**1** F (xx3211) ↔ A♭ (xx6544): the same shape, 3 frets up · **2** A♭ → G (xx5433) → D · **3** D/B ↔ D/B♭",
-   "fretboard": "D major in drop D, low D to high D",
+   "fretboard": "D major in drop D, open position (scale page)",
    "song": "Dear Prudence: bridge and turn (F A♭ G D)",
    "tempo": "DP 77 (70%) → 88"
   },
@@ -94,6 +94,7 @@
   }
  ],
  "scales": [
+  "D_major_dropD_open",
   "D_major_dropD_neck",
   "G_major_openG_neck",
   "D_major_dadgad_neck"
@@ -207,7 +208,7 @@
    "target": "35"
   },
   {
-   "name": "6 · D major in drop D, D to D, eighths, bpm",
+   "name": "6 · D major in drop D, open position, eighths, bpm",
    "target": "100"
   },
   {
@@ -311,9 +312,9 @@
     },
     {
      "title": "D major in drop D",
-     "instructions": "From open string 6 (low D) up to the D at string 2 fret 3 and back, saying the root at every square. Quarters at 60, then eighths on the tempo ladder.",
+     "instructions": "The drop-D open-position diagram on the scale page, in its order: START on the open low D → top → back down to the low D. Say each note name. One note per click at 60, then eighths on the tempo ladder.",
      "scales": [
-      "D_major_dropD_neck"
+      "D_major_dropD_open"
      ],
      "metronome": {
       "start": 60,
@@ -422,10 +423,10 @@
     {
      "minutes": 12,
      "title": "Benchmarks",
-     "instructions": "One-minute changes, one round each: **3** F ↔ A♭ · **5** Em ↔ G. Tempo ladder from 60 for **2** the Dear Prudence loop, **4** the riff and **6** D major in eighths. Write all six numbers (and benchmark 1) in the log.",
+     "instructions": "One-minute changes, one round each: **3** F ↔ A♭ · **5** Em ↔ G. Tempo ladder from 60 for **2** the Dear Prudence loop, **4** the riff and **6** D major in drop D (open position) in eighths. Write all six numbers (and benchmark 1) in the log.",
      "drill": "one-minute",
      "scales": [
-      "D_major_dropD_neck"
+      "D_major_dropD_open"
      ]
     },
     {

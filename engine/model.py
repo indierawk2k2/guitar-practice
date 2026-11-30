@@ -91,6 +91,7 @@ SCHEMAS = {
         "layout": (False, _t_str), "position": (False, _t_str),
         "frets": (False, _t_list), "dots": (False, _t_dict),
         "labels": (False, _t_str), "tuning": (False, _t_str_or_list),
+        "fingering": (False, _t_dict),
         "description": (False, _t_str), "sample": (False, _t_bool),
     },
     "song": {
@@ -548,7 +549,159 @@ def normalize_scale(raw, rel, rep, adhoc=False):
                 return None
     s["window"] = win
     s["dots"] = dots
+    s["run"] = None
+    if raw.get("fingering") is not None and (layout != "pattern" or len(s["formula"]) < 5):
+        rep.error(where, "\"fingering\" is only for pattern diagrams of a scale (5+ notes); a whole-neck map or an "
+                         "interval shape is not played as a run")
+    elif layout == "pattern" and len(s["formula"]) >= 5:
+        s["run"] = scale_run(s, raw.get("fingering"), where, rep)
     return s
+
+
+# ------------------------------------------------------------------ scale runs: order + fingering
+
+STANDARD_MIDI = [40, 45, 50, 55, 59, 64]  # E2 A2 D3 G3 B3 E4, low string first
+
+
+def _open_pitches(tuning):
+    """Absolute pitch of each open string: the standard string moved to the nearest tuned note."""
+    out = []
+    for i, n in enumerate(tuning):
+        d = (T.pc(n) - STANDARD_MIDI[i]) % 12
+        out.append(STANDARD_MIDI[i] + (d - 12 if d > 6 else d))
+    return out
+
+
+def _names_list(sns):
+    sns = ["%d" % n for n in sns]
+    return ("String " + sns[0]) if len(sns) == 1 else ("Strings " + ", ".join(sns[:-1]) + " and " + sns[-1])
+
+
+def scale_run(s, override, where, rep):
+    """How to play a pattern diagram, worked out from its dots.
+
+    Order: start on the lowest root, go up string by string (string 6 -> 1, low
+    fret -> high fret on each) to the top note, down the same way to the lowest
+    note, then back up to the root. Fingering: one finger per fret from the hand
+    position that covers the most dots (finger = fret in open position); a
+    string that does not fit is played with the hand shifted one or more frets
+    for that string only, and gets a note saying so. ``override`` (the
+    ``fingering`` field) replaces the computed fingers dot for dot."""
+    dots = s["dots"]
+    opens = _open_pitches(s["tuning"])
+    seq = [(sn, f) for sn in range(6, 0, -1) for f in dots.get(sn, [])]
+    pitch = lambda d: opens[6 - d[0]] + d[1]  # noqa: E731
+    for a, b in zip(seq, seq[1:]):
+        if pitch(b) <= pitch(a):
+            rep.error(where, "string %d fret %d is not higher than string %d fret %d, so the position cannot be played "
+                             "string by string in rising pitch; remove the overlapping note" % (b[0], b[1], a[0], a[1]))
+            return None
+    root = T.pc(s["root"])
+    roots = [d for d in seq if pitch(d) % 12 == root]
+    if not roots:
+        rep.error(where, "a scale position needs at least one root (%s) to start from" % s["root"])
+        return None
+    k = seq.index(roots[0])
+    run = {"start": roots[0], "up": seq[k:], "down": list(reversed(seq))[1:], "back": seq[1:k + 1]}
+    octave, p0 = [], pitch(roots[0])
+    for d in seq[k:]:
+        if pitch(d) > p0 + 12:
+            break
+        octave.append(pitch(d) % 12)
+    if pitch(seq[-1]) < p0 + 12:
+        octave = []  # less than an octave above the start: no "say" line
+    missing = [t for t in s["formula"] if octave and not T.formula_pcs(s["root"], [t]) & set(octave)]
+    if missing:
+        rep.error(where, "the first octave up from START (string %d fret %d) has no %s, so the run would skip a scale "
+                         "note; add the missing dot(s)" % (roots[0][0], roots[0][1], ", ".join(missing)))
+        return None
+    run["octave_tokens"] = [s["tokens"][p] for p in octave]
+    run["octave_names"] = [s["names"][p] for p in octave]
+
+    # ---- fingering
+    fretted = [f for _, f in seq if f > 0] or [1]
+    lo, hi = min(fretted), max(fretted)
+    if min(f for _, f in seq) == 0 and hi <= 4:
+        base = 1  # open position: finger = fret number
+    else:
+        mins = {}
+        for sn in dots:
+            fl = [f for f in dots[sn] if f > 0]
+            if fl:
+                mins[min(fl)] = mins.get(min(fl), 0) + 1
+        cands = range(lo, max(lo, hi - 3) + 1)
+        base = max(cands, key=lambda b: (sum(1 for f in fretted if b <= f <= b + 3), mins.get(b, 0), -b))
+    run["base"] = base
+    fingers, shifted = {}, {}
+    for sn in range(6, 0, -1):
+        fl = [f for f in dots.get(sn, []) if f > 0]
+        for f in dots.get(sn, []):
+            if f == 0:
+                fingers[(sn, 0)] = 0
+        if not fl:
+            continue
+        if all(base <= f <= base + 3 for f in fl):
+            sb = base
+        elif max(fl) - min(fl) <= 3:
+            sb = min(fl) if min(fl) < base else max(fl) - 3
+        else:
+            rep.error(where, "string %d (frets %s) spans more than four frets, so it has no one-finger-per-fret "
+                             "fingering; give \"fingering\" explicitly" % (sn, " ".join(map(str, fl))))
+            return None
+        for f in fl:
+            fingers[(sn, f)] = f - sb + 1
+        if sb != base:
+            shifted[sn] = sb
+    if override is not None:
+        ok = True
+        new = {}
+        for k2, fl in override.items():
+            if k2 not in ("1", "2", "3", "4", "5", "6") or int(k2) not in dots:
+                rep.error(where, "fingering key %r must be a string number that has dots" % k2)
+                ok = False
+                continue
+            sn = int(k2)
+            if not (isinstance(fl, list) and len(fl) == len(dots[sn]) and all(_t_int(x) and 0 <= x <= 4 for x in fl)):
+                rep.error(where, "fingering for string %s must list one finger 0-4 per dot (%d dots: frets %s)"
+                          % (k2, len(dots[sn]), " ".join(map(str, dots[sn]))))
+                ok = False
+                continue
+            for f, g in zip(dots[sn], fl):
+                if (f == 0) != (g == 0):
+                    rep.error(where, "fingering string %s fret %d: finger 0 means open string, and only an open "
+                                     "string may have it" % (k2, f))
+                    ok = False
+                new[(sn, f)] = g
+            gs = [g for g in fl if g]
+            if gs != sorted(set(gs)):
+                rep.error(where, "fingering for string %s must rise with the frets (got %s)" % (k2, fl))
+                ok = False
+        if not ok:
+            return None
+        fingers.update(new)
+        shifted = {sn: None for sn in {k3[0] for k3 in new} if any(
+            new[(sn, f)] != (f - base + 1) for f in dots[sn] if f > 0)}
+    run["fingers"] = fingers
+    run["marked"] = {d for d in fingers if d[0] in shifted and d[1] > 0}  # dots whose finger is not the finger row's
+    notes = []
+    groups = {}
+    for sn, sb in shifted.items():
+        pat = " ".join(str(f) for f in dots[sn] if f > 0)
+        fin = " ".join(str(fingers[(sn, f)]) for f in dots[sn] if f > 0)
+        groups.setdefault((sb, pat, fin), []).append(sn)
+    for (sb, pat, fin), sns in sorted(groups.items(), key=lambda kv: -max(kv[1])):
+        who = _names_list(sorted(sns, reverse=True))
+        if sb is None:
+            notes.append("%s: frets %s = fingers %s (marked beside the dots)." % (who, pat, fin))
+        elif sb < base:
+            notes.append("%s: the index reaches back to fret %d and the hand follows (frets %s = fingers %s); "
+                         "move back after." % (who, sb, pat, fin))
+        else:
+            notes.append("%s: the hand moves up %s, index on fret %d, so the little finger reaches fret %d "
+                         "(frets %s = fingers %s); move back after." % (
+                             who, "one fret" if sb - base == 1 else "%d frets" % (sb - base), sb, sb + 3, pat, fin))
+    run["notes"] = notes
+    return run
 
 
 # ------------------------------------------------------------------ songs

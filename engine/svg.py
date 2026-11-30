@@ -153,17 +153,34 @@ def neck_svg(sc):
     nut on the left, fret numbers below. Roots are filled squares; other notes are
     rings. Labels inside dots: intervals, note names or none (sc["labels"])."""
     lo, hi = sc["window"]
+    run = sc.get("run")
+    label_side = None
+    if run:
+        # the START label goes in an empty cell beside the start dot; widen the window by a fret if it must
+        ssn, sf = run["start"]
+        used = sc["dots"].get(ssn, [])
+        if sf == 0 or (sf + 1 <= hi and sf + 1 not in used):
+            label_side = "right"
+        elif sf - 1 >= max(lo, 1) and sf - 1 not in used:
+            label_side = "left"
+        elif sf + 1 > hi and hi < 24:
+            hi, label_side = hi + 1, "right"
+        elif sf - 1 >= 1 and sf - 1 < lo:
+            lo, label_side = sf - 1, "left"
+        else:
+            label_side = "right"  # both neighbours hold dots: overlap is unavoidable
     first = max(lo, 1)
     ncell = hi - first + 1
     FW = 46 if ncell <= 6 else 42
     SG = 23
     r = 9.8
     show_open = lo == 0
-    names_x = 12
-    left = 30 + (30 if show_open else 0)
+    pad = 22 if run else 0  # room for the "fret" / "finger" row labels
+    names_x = 12 + pad
+    left = 30 + pad + (30 if show_open else 0)
     top = 16
-    W = left + ncell * FW + 12
-    H = top + 5 * SG + 34
+    W = left + ncell * FW + 12 + (12 if run else 0)
+    H = top + 5 * SG + 34 + (17 if run else 0)
     tun = sc["tuning"]
     Ys = lambda sn: top + (sn - 1) * SG  # noqa: E731  string 1 (high) on top
     Xc = lambda f: (left - 17) if f == 0 else left + (f - first + 0.5) * FW  # noqa: E731
@@ -197,6 +214,28 @@ def neck_svg(sc):
         body.append(_text(Xc(f), ny, f, 11.5, cls="ink" if bold else "mut", weight="700" if bold else "normal"))
     if show_open:
         body.append(_text(Xc(0), ny, "0", 11.5, cls="mut"))
+    if run:
+        # finger row: one finger per fret of the hand position; string numbers at the right
+        fy = ny + 17
+        body.append(_text(2, ny, "fret", 10, cls="mut", anchor="start"))
+        body.append(_text(2, fy, "finger", 10, cls="ink", anchor="start", weight="700"))
+        for f in range(max(first, run["base"]), min(hi, run["base"] + 3) + 1):
+            body.append(_text(Xc(f), fy, f - run["base"] + 1, 12, weight="700"))
+        for sn in range(1, 7):
+            body.append(_text(left + ncell * FW + 12, Ys(sn) + 4, sn, 10, cls="mut", weight="600"))
+        # START: a ring round the lowest root, and the word in a free cell beside it
+        ssn, sf = run["start"]
+        sx, sy = Xc(sf), Ys(ssn)
+        body.append('<circle cx="%s" cy="%s" r="%s" class="stk" fill="none" stroke="#000" stroke-width="2.2"/>'
+                    % (_f(sx), _f(sy), _f(r + 4.6)))
+        if label_side == "right":
+            tx, anchor = sx + r + 6.5, "start"
+        else:
+            tx, anchor = sx - r - 6.5, "end"
+        tw = 31
+        body.append('<rect x="%s" y="%s" width="%s" height="12" rx="2" class="bgf" fill="#fff"/>'
+                    % (_f(tx - (0 if anchor == "start" else tw) - 1), _f(sy - 6), _f(tw + 2)))
+        body.append(_text(tx, sy + 3.6, "START", 9.5, anchor=anchor, weight="800"))
     # dots
     root = T.pc(sc["root"])
     for sn, frets in sc["dots"].items():
@@ -205,6 +244,12 @@ def neck_svg(sc):
             cx, cy = Xc(f), Ys(sn)
             is_root = p == root
             body.append(_dot(cx, cy, r, is_root, filled=is_root))
+            if run and (sn, f) in run["marked"]:
+                # finger badge for a note played off the finger row (stretch/shift)
+                bx, by = cx + r + 2, cy - r + 1.5
+                body.append('<rect x="%s" y="%s" width="12" height="13" rx="2" class="ink" fill="#000"/>'
+                            % (_f(bx - 6), _f(by - 6.5)))
+                body.append(_text(bx, by + 4, run["fingers"][(sn, f)], 11, cls="bgf", weight="800"))
             if sc["labels"] == "notes":
                 lab = T.pretty_acc(sc["names"].get(p, T.pc_name(p)))
             elif sc["labels"] == "intervals":

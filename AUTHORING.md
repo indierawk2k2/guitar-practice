@@ -267,6 +267,7 @@ Two layouts share one schema.
 | `labels` | no | Text inside dots: `"intervals"` (default; R, ♭3 …), `"notes"` (A, C …), `"none"`. |
 | `position`, `description` | no | Shown on the scales page. |
 | `tuning` | no | As for chords. |
+| `fingering` | no | Pattern scales only. Overrides the computed fingering (below): string number → one finger per dot, in the same order as `dots`, `1`–`4`, `0` for an open string, e.g. `{"4": [1, 2, 4]}`. Strings left out keep the computed fingers. Leave it out unless the computed fingering is wrong. |
 | `sample` | no | |
 
 Roots are found automatically (filled **squares**; other notes are rings), so
@@ -279,6 +280,38 @@ string keys must be `"1"`–`"6"`.
 **Drawing:** horizontal neck, **high E on top, low E at the bottom** (like tab),
 nut on the left, fret numbers underneath (inlay frets bold), string names at
 the left. Wide diagrams scroll sideways on a phone and scale to fit in print.
+
+### Playable positions: fingering and order (computed)
+
+A **pattern** diagram of a scale with five or more notes is a *position* and is
+drawn with everything needed to play it from paper. Nothing is typed by hand;
+it is all worked out from `dots`, so it cannot disagree with the picture:
+
+- **Finger row** under the fret numbers: one finger per fret. In open position
+  (window from 0, nothing above fret 4) the finger is the fret number. Otherwise
+  the hand position is the four-fret span covering the most dots (ties: the fret
+  most strings start on). A string that doesn't fit is played with the hand
+  moved for that string only (index reaching back, or little finger reaching
+  up); its dots get a small solid finger badge, and a "Stretch:" line says
+  which finger reaches and to which fret.
+- **START**: the lowest root, ringed and labelled.
+- **Order** beside the diagram: *Up from START* (string 6 → 1, low fret → high
+  fret on each) to the top note, *Down from the top* to the lowest note, *Back
+  up* to the root. Each cell is a string number in bold then its frets.
+- **Say**: the first octave from START as degrees and note names.
+- String numbers at the right edge.
+
+Validation: the string-by-string order must rise in pitch (a note duplicated
+on two strings is an error), every string must fit four frets (or have a
+`fingering` override), and an override must give one finger per dot, rising
+with the frets, `0` exactly on open strings. Whole-neck (`"layout": "neck"`)
+diagrams and interval shapes (fewer than five notes) are not positions: neck
+diagrams print with "Map — for finding notes, not for running up and down."
+
+The "How to practise a scale" box (`PRACTISE_LINES` in `engine/components.py`)
+prints at the top of every packet's scale page and on the scale library page.
+Session and drill text should refer to it ("in the scale-page order",
+"START → top → bottom → root", "one note per click") rather than restating it.
 
 ---
 
@@ -491,7 +524,9 @@ chart in the packet prints its own chord row) — put the hard ones in a
    block, a "Week 1 2 3 4 …" strip to circle, Date, metronome/record blanks,
    two Notes lines.
 5. Chord shapes — grouped (`chord_groups`), or 9 per page.
-6. Scales & fretboard (if any).
+6. Scales & fretboard (if any) — the "How to practise a scale" box, then the
+   playable positions (fingering and order beside each), then the maps; runs
+   to a second page when it needs to.
 7. One page per song chart (the level kicker is hidden on song pages so the
    chart fits as it does on its own).
 8. Practice log — weeks × sessions grid (tick, date, minutes), benchmark table.
