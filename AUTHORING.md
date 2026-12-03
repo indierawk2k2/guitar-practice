@@ -17,7 +17,7 @@ Python 3 standard library only. No packages to install.
 |---|---|
 | `python3 build.py` | Validate everything, then build the website into `site/`. |
 | `python3 build.py check` | Validate only (including chapter shortcodes); writes nothing. |
-| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does). |
+| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. Before printing it measures every sheet's back in the browser and makes any back that runs over denser (see "Fitting a sheet"). **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does). |
 | `python3 build.py serve [PORT]` | Serve `site/` at `http://localhost:8000/` (builds first if `site/` is missing). |
 | `python3 build.py samples` | List every entry still marked as a sample. |
 | `python3 build.py clean` | Delete `site/` and `out/`. |
@@ -270,8 +270,10 @@ Two layouts share one schema.
 | `fingering` | no | Pattern scales only. Overrides the computed fingering (below): string number → one finger per dot, in the same order as `dots`, `1`–`4`, `0` for an open string, e.g. `{"4": [1, 2, 4]}`. Strings left out keep the computed fingers. Leave it out unless the computed fingering is wrong. |
 | `sample` | no | |
 
-Roots are found automatically (filled **squares**; other notes are rings), so
-there is no "which dots are roots" field — it can't get out of sync.
+Roots are found automatically (always **squares**), so there is no "which dots
+are roots" field — it can't get out of sync. Maps and interval shapes draw the
+other notes as rings with `labels` inside; playable positions (below) put the
+scale degree in every dot instead.
 
 **Validation:** every dot's note must be in root + formula (the error names the
 string, fret and the note it actually is), dots must be inside the window, and
@@ -281,12 +283,29 @@ string keys must be `"1"`–`"6"`.
 nut on the left, fret numbers underneath (inlay frets bold), string names at
 the left. Wide diagrams scroll sideways on a phone and scale to fit in print.
 
-### Playable positions: fingering and order (computed)
+### Playable positions: stages, fingering and order (computed)
 
 A **pattern** diagram of a scale with five or more notes is a *position* and is
 drawn with everything needed to play it from paper. Nothing is typed by hand;
 it is all worked out from `dots`, so it cannot disagree with the picture:
 
+- **Degree numbers in the dots.** Every dot shows its degree in the scale
+  (`1 2 3 4 5 6 7`; `1 ♭3 4 5 ♭7` for minor pentatonic; `1 2 ♭3 4 5 6 ♭7` for
+  Dorian …), whatever `labels` says. Within one octave the numbers rise in
+  playing order. A **Numbers** line under the diagram gives the note names
+  (`1 = C · 2 = D …`).
+- **START**: the lowest root, ringed and labelled.
+- **Two stages.** *Stage 1, one octave*: only the dots from START up to the next
+  root (the octave), all solid, so the numbers are the order — 1 up to 1, then
+  back down to START. If the position has no root an octave above START, stage 1
+  runs from START to the top note and says so. *Stage 2, the whole position*:
+  every dot; the octave from START solid, the notes above and below it hollow;
+  the route is START up to the highest note, down to the lowest, back up to the
+  root.
+- **TAB** under each stage: a six-line staff (high E on top), one fret number per
+  note, left to right, the degree to say printed under each note; segments are
+  labelled (up from START / back down; up to the highest note / down to the
+  lowest note / back up to the root). Stage 2 is two staves.
 - **Finger row** under the fret numbers: one finger per fret. In open position
   (window from 0, nothing above fret 4) the finger is the fret number. Otherwise
   the hand position is the four-fret span covering the most dots (ties: the fret
@@ -294,24 +313,27 @@ it is all worked out from `dots`, so it cannot disagree with the picture:
   moved for that string only (index reaching back, or little finger reaching
   up); its dots get a small solid finger badge, and a "Stretch:" line says
   which finger reaches and to which fret.
-- **START**: the lowest root, ringed and labelled.
-- **Order** beside the diagram: *Up from START* (string 6 → 1, low fret → high
-  fret on each) to the top note, *Down from the top* to the lowest note, *Back
-  up* to the root. Each cell is a string number in bold then its frets.
-- **Say**: the first octave from START as degrees and note names.
 - String numbers at the right edge.
+
+Where a position is shown: the scale library and the packet's scale pages draw
+both stages; a session sheet's back draws the stage its block asks for
+(`scale_stage`, §6). When a sheet asks for both, the back draws the whole
+position once (the solid dots are the octave) with both TABs, to save room.
 
 Validation: the string-by-string order must rise in pitch (a note duplicated
 on two strings is an error), every string must fit four frets (or have a
-`fingering` override), and an override must give one finger per dot, rising
-with the frets, `0` exactly on open strings. Whole-neck (`"layout": "neck"`)
-diagrams and interval shapes (fewer than five notes) are not positions: neck
-diagrams print with "Map — for finding notes, not for running up and down."
+`fingering` override), the first octave from START must contain every scale
+note, and an override must give one finger per dot, rising with the frets, `0`
+exactly on open strings. Whole-neck (`"layout": "neck"`) diagrams and interval
+shapes (fewer than five notes) are not positions: neck diagrams print with
+"Map — for finding notes, not for running up and down."
 
 The "How to practise a scale" box (`PRACTISE_LINES` in `engine/components.py`)
-prints at the top of every packet's scale page and on the scale library page.
-Session and drill text should refer to it ("in the scale-page order",
-"START → top → bottom → root", "one note per click") rather than restating it.
+prints at the top of every packet's scale page and on the scale library page;
+the Learn chapter "Scales to practise" explains the notation (degree numbers,
+solid and hollow, TAB) once, in full. Session text names the route literally —
+use the `{route}` placeholder, which matches the stage the back draws — rather
+than "the order beside the diagram".
 
 ---
 
@@ -464,14 +486,31 @@ the bars being drilled are always on the sheet). Concretely:
   record (a blank).** Capo or tuning for the day is printed at the top of the
   sheet and in the song's line.
 - **No abbreviations for song names** (write *Fake Plastic Trees*, never *FPT*).
+- **Every chord named on the front is drawn on the back** — new grips and the
+  open chords the player has known for years alike. Validation scans each
+  printed front for chord symbols and fails if one is not drawn on that back
+  (see "Chords named on a front" below). The only exemption is a block whose
+  exercise is finding the shapes (`find_chords`); the sheet then says so.
+- **One-finger exercises show what moves.** A colour line (a level `line`) is
+  drawn as a row of its chords in playing order, the finger that moves into
+  each chord ringed (a dashed circle where a finger lifts off), with one caption
+  per change: "A → Asus4: add little finger, string 2 fret 3 (ring may stay)".
+  Captions are computed from the fingerings; a line's `moves` replaces them
+  where the computed text is poor. A week pair that is a one-finger chain gets
+  the same rings; a pair that is exactly a line is drawn once, as the line.
+- **Scales show the order explicitly**: degree numbers in the dots, one octave
+  first (stage 1), the whole position later (stage 2), each with its route as
+  TAB (§4).
 - **The back holds every diagram the front names and nothing else**: chord
-  boxes grouped by transition in the order used (pairs side by side), the
-  primer and colour-line shapes, the scale position with its finger row and
-  START/order panel, the bar strips of the song sections worked that day, and
-  any answers. When the back would overflow, the engine drops the least
-  essential item and prints an explicit pointer instead (colour-line shapes
-  become a fret list, e.g. `Asus4 x02230`; a whole-song chart becomes "Chart of
-  … : Songs section at the back of the packet") — it never shrinks diagrams.
+  boxes grouped by transition (pairs, large), the colour lines (half a page
+  each), the other shapes (primer grips, the key's chords, chords a step names;
+  small groups of these are merged and packed into the gaps), the scale in its
+  stage(s), the bar strips of the song sections worked that day, and any
+  answers. Nothing named is ever dropped: when a back runs long the boxes get
+  smaller (two steps, never below legibility), and only then may a *whole-song*
+  chart become "Whole chart of …: Songs section at the back of the packet" (the
+  sections the week works stay on the sheet). If a back still does not fit,
+  shorten that session in the data.
 
 ### Fields
 
@@ -498,7 +537,7 @@ the bars being drilled are always on the sheet). Concretely:
 | `sessions` | yes | Exactly A, B, C, D: the session **templates** (below). |
 | `drills` | no | `{id, title, instructions, step?}`. `instructions` is the full text printed in the drill glossary; `step` is the one-line version printed inline on the sheets (it may use `{anchor}`, `{pair}`, `{how}`, `{loop}`, `{song}`, `{sections}`, `{tempo}`, `{bpm}`, `{slow}`). Named drills of the "Changing chords" chapter are marked "(Ch. N)" in the glossary. |
 | `benchmarks` | no | `{name, target, chords?, label?, scale?, anchor?}`. Session D measures them; `chords` (ids) puts the pair's diagrams on the back of the sheets that measure or primer it, and lets a "weakest pair" refer to it; `anchor` is its stays/slides/jumps note (default: the hand-written anchor of a week pair with the same chords, else computed). |
-| `lines` | no | Named chord lines (colour lines, shape-family walks): `{id, label?, chords, note?}`. A block lists them by id; the front prints the chord names in order, the back their shapes (with the note). |
+| `lines` | no | Named chord lines (colour lines, shape-family walks, line clichés — any exercise where one finger moves): `{id, label?, chords, note?, moves?}`. A block lists them by id; the front prints the chord names in order; the back draws the line's chords in playing order (each chord once; returns to a chord already played are not new changes), rings the finger that moves into each, and prints one caption per change, computed from the fingerings. `moves` replaces the computed captions: one string per change to a new chord, in order, without the "X → Y:" (the engine adds it); the build says how many it expects. `note` prints after the captions. |
 | `chord_groups`, `chords`, `scales`, `songs` | no | Reference-section content: the curated chord page and the overview's song list. |
 | `reading`, `song_plan`, `stuck`, `skip_ahead`, `checkin`, `status` | no | As before (cover, glance page, check-in sheet). |
 
@@ -537,6 +576,9 @@ the bars being drilled are always on the sheet). Concretely:
     drawn on the back).
 - `scale` — the week's scale id (blocks use it with `"scale": "week"`).
 - `key_chords`, `vars` — free text placeholders (`{key_chords}`, `{v:name}`).
+- `shape_sets` — named lists of chord ids for this week, `{"key": [...], "sevenths": [...]}`. A block's
+  `shapes` may name one as `"@key"`, so a block whose text changes key each week draws the right voicings
+  each week (the barre A at fret 5, not the open A, when the text says "A (E-shape, fret 5)").
 - `songs` — the week's songs in order (`song: 1` in a block = the first), each
   `{song, sections?, tempo?, record?, note?}`. `sections` are section names
   (validated) or `["all"]`; `tempo` is this week's bpm, printed with its
@@ -554,7 +596,9 @@ leave the session at **exactly 45 minutes**.
 | `pairs` | Week pair numbers this block works on, e.g. `[1]` or `[2, 3]`: their names are printed first, large and bold; their chords go on the back. |
 | `steps` | The method as numbered steps. Each item is text, `{"drill": id, "count": "×10 on each chord"}` (the drill's `step` inline, headed by its title and count; a drill already spelled out earlier on the sheet prints "— as above"), or `{"text": …}`. Any step may carry `"if"` (`thumb`, `no_thumb`, `line`, `two`, `pair_song`, `not_pair_song`, `record`, `no_record`) and/or `"weeks": [2, 3]`. |
 | `instructions` | Plain paragraph(s) before the steps. |
-| `shapes` | Chord ids named on the front (primer grips…); drawn on the back. |
+| `shapes` | Chord ids named on the front (primer grips, the key's chords, the chords a step spells out…); drawn on the back. `"@name"` = the week's `shape_sets[name]`. Chords a block's text names that are chords of its song are drawn from the song's own voicings without listing them. |
+| `find_chords` | Chord symbols the block names but deliberately does not draw, because working out the shape is the exercise (a chord-call list). Each must appear in the block's text; the front prints "Working out these shapes is the exercise: they are not drawn on the back." Use for nothing else. |
+| `scale_stage` | With `scale`: which stage the back draws — `"octave"` (one octave, numbers = order), `"position"` (the whole position; the default) or `"both"`. `{route}` in the block's text prints the matching route. A new scale appears first as one octave. |
 | `lines` | Line ids (from the level's `lines`). |
 | `scale` | `"week"` or a scale id: drawn on the back with fingering and order. |
 | `song` | `1`/`2` (the week's songs), `"pair1"` (the song pair 1 comes from) or a song id. Prints the song line (title · section · tempo · capo/tuning); the back gets the section's bar strip. `sections` overrides the week's sections; `"show": "all"` puts the whole chart on the back (a whole-song play-through). |
@@ -570,15 +614,32 @@ leave the session at **exactly 45 minutes**.
 `{pair2}` `{pair3}` (bold names), `{pair}` `{anchor}` `{how}` `{where}` `{loop}`
 (the block's first pair, or pair 1), `{scale}`, `{key_chords}`, `{song}`
 `{sections}` `{tempo}` `{bpm}` `{slow}` (= tempo − 10) `{capo}` (the block's song),
-`{song1}` `{song1.tempo}` … (the week's songs), `{v:name}`. An unknown or empty
-placeholder is a build error, so nothing can print unresolved.
+`{song1}` `{song1.tempo}` … (the week's songs), `{v:name}`, `{route}` (the block's scale route for its
+stage: "the dots in number order, 1 2 3 4 5 6 7 1, then back down to START" / "the whole position, START up
+to the highest note, down to the lowest, back up to the root"). An unknown or empty placeholder is a build
+error, so nothing can print unresolved.
 
 ### What validation checks (`python3 build.py`)
 
 Every chord named in a pair, line, shape list or benchmark exists; every song,
 section, scale and drill exists; loop bars use the song's chord symbols; every
 placeholder resolves in every week; every one of the 16 resolved sheets totals
-exactly 45 minutes; four weeks, three pairs a week, sessions A–D.
+exactly 45 minutes; four weeks, three pairs a week, sessions A–D; a line's
+`moves` has one caption per change.
+
+**Chords named on a front.** Each printed front is scanned for chord symbols,
+block by block, and every one must be drawn on that sheet's back (matched by
+name, so `C♯°7` matches a chord named `C#dim7`). A symbol with a quality,
+extension or bass (`Am`, `G7`, `Dsus2`, `D/F♯`, `Bm7(add11)`) is always a
+chord. A bare letter is a chord only in chord context: in a run of symbols
+joined by spaces, commas, `·`, `→`, `↔`, `|`, "and", "then" that contains a
+chord (`C Am F G`), or followed by `= <roman numeral>` (`F C G D = ♭III ♭VII IV
+I`, `A (E-shape, fret 5) = I`). "The key of C", "Section A", note lists
+(`F B♭ D A♭`), intervals (`C–E`) and shape labels (`(E3)`) are not chords. The
+error names the block and suggests chord ids; add one to the block's `shapes`
+(or the week's `shape_sets`), or, if finding it is the exercise, to
+`find_chords`. To write a note name next to chords without it being read as a
+chord, write "the note F" or "F and C".
 `python3 build.py pdf` then **fails unless** the cover and the at-a-glance page
 are one page each and **every sheet's front prints on one page and its back on
 one page** (it names the week, session and face that overflow), and each
@@ -611,8 +672,16 @@ The front keeps the session type size (12 pt). Budget roughly 45 printed lines:
 seven blocks, one line per step. Keep drill `step` texts to one line, anchors
 to two, and put long explanations in the drill's glossary `instructions`.
 `build.py pdf` names any face that overflows; shorten its text (or trim a
-`how`) rather than fighting the layout. The back is fitted automatically (see
-the design rule) — keep the number of chords a session names reasonable.
+`how`) rather than fighting the layout.
+
+The back is laid out as a 12-column grid of chord groups (packed densely so
+small groups fill gaps), then the scale and the song strips (one stage of a
+position and one song share a row: the bars beside the diagram). `build.py pdf`
+measures each back as printed and steps it down until it fits: 0 roomy, 1 and
+2 smaller chord boxes, 3 and 4 also turn whole-song charts into pointers. A back
+that does not fit at step 4 fails the build: shorten that session (fewer colour
+lines that week, one fewer song section, a step that names fewer chords). Keep
+line captions to one printed line (about 55 characters).
 
 ---
 
@@ -774,10 +843,16 @@ each session must be one sheet that a player can use without any other page.
   (roots are squares).
 - Print layout → `@media print` in `static/style.css`; each `.sheet` is one
   printed page (`break-after: page`); session faces use the `facepage` page
-  box. Week resolution and the back-page contents → `engine/sheets.py`;
-  rendering and the back-page fitting estimate (`_estimate`, `BACK_BUDGET`) →
-  `engine/pages.py`. After any change run `python3 build.py pdf` and look at
-  the PDF.
+  box. Week resolution, the back-page contents (`back_items`), the one-finger
+  move analysis (`move_info`, `line_walk`), the scale routes (`route_text`) and
+  the front chord scan (`named_chords`) → `engine/sheets.py`; rendering, the
+  chord grid (`back_cells`), the first-guess estimate (`_estimate_back`,
+  `BACK_BUDGET`) and the named-chord check (`check_named_chords`) →
+  `engine/pages.py`; the measured fit (`fit_backs`) → `build.py`, using
+  `pdf.measure`. Chord boxes on backs use `chord_svg(size="compact")` (bigger
+  dots and numbers for the width) and its `marks`; scale stages and TAB are
+  `neck_svg(sc, stage)` and `tab_svg` in `engine/svg.py`. After any change run
+  `python3 build.py pdf` and look at the PDF.
 - Constraints: Python standard library only; no JS frameworks, CDNs or web
   fonts (system font stacks); all links relative (the site must work from
   `file://` and under `https://USER.github.io/REPO/`).

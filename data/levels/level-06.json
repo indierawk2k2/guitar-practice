@@ -620,7 +620,7 @@
      "title": "D major in drop D",
      "scale": "D_major_dropD_open",
      "steps": [
-      "Drop D. In the order beside the diagram (back): START on the open low D → top → back down to the low D, saying each note name.",
+      "Drop D: {route}, saying each note name (the TAB on the back spells it out).",
       "One note per click at 60, then eighths, tempo ladder: three clean passes +4, a miss −8."
      ],
      "metronome": {
@@ -656,7 +656,12 @@
       "Then move the riff idea to G: G 5x0003 → G6 5x0000 → Gmaj7 5x0002 → G6, one per beat."
      ],
      "drill": "riff",
-     "metronome": "song"
+     "metronome": "song",
+     "shapes": [
+      "G_dropD_5x0003",
+      "G6_dropD_5x0000",
+      "Gmaj7_dropD_5x0002"
+     ]
     },
     {
      "minutes": 3,

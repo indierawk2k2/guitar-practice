@@ -39,8 +39,8 @@ def level_href(depth, lid):
     return "%spractice/%s.html" % (rel(depth), lid)
 
 
-def chord_figure(ch, depth, labels="intervals", size="normal", link=True, detail=False):
-    pic = svg.chord_svg(ch, labels=labels, size=size)
+def chord_figure(ch, depth, labels="intervals", size="normal", link=True, detail=False, marks=None):
+    pic = svg.chord_svg(ch, labels=labels, size=size, marks=marks)
     if link:
         pic = '<a href="%s" class="dg-link">%s</a>' % (chord_href(depth, ch["id"]), pic)
     nm = T.pretty_symbol(ch["name"])
@@ -48,7 +48,7 @@ def chord_figure(ch, depth, labels="intervals", size="normal", link=True, detail
     if detail:
         cap += '<span class="cmeta">%s</span>' % escape(T.pretty_formula(ch["formula"]))
     return '<figure class="chord%s">%s<figcaption>%s</figcaption></figure>' % (
-        " large" if size == "large" else "", pic, cap)
+        {"large": " large", "compact": " compact"}.get(size, ""), pic, cap)
 
 
 def chord_row(chs, depth, labels="intervals", size="normal"):
@@ -59,47 +59,90 @@ def chord_row(chs, depth, labels="intervals", size="normal"):
 MAP_NOTE = "Map — for finding notes, not for running up and down."
 
 
-def _run_cells(seq):
-    """[(string, fret), ...] in playing order -> ['<b>6</b> 3 5', '<b>5</b> 2 3 5', ...] (one per string)."""
-    out, cur = [], None
-    for sn, f in seq:
-        if sn != cur:
-            out.append([sn, []])
-            cur = sn
-        out[-1][1].append(str(f))
-    return ['<b>%d</b>&ensp;%s' % (sn, " ".join(fs)) for sn, fs in out]
+STAGE_HEAD = {
+    "octave": "Stage 1 · one octave",
+    "position": "Stage 2 · the whole position",
+}
 
 
-def scale_order(sc):
-    """The 'how to play it' panel beside a pattern diagram, generated from the dots."""
-    run = sc["run"]
-    cols = [("Up from START", _run_cells(run["up"])), ("Down from the top", _run_cells(run["down"]))]
+def degree_legend(sc):
+    """'1 = C · 2 = D · 3 = E …' (the numbers in the dots, as notes)."""
+    return " · ".join("%s = %s" % (T.pretty_interval(t, False), T.pretty_acc(n))
+                      for t, n in zip(sc["formula"], sc["notes_spelled"]))
+
+
+def stage_rows(run, stage):
+    """The TAB staves of a stage: one octave on one staff (up, back down); the whole position on two (up from
+    START; down to the lowest note and back up to the root)."""
+    if stage == "octave":
+        return [[("up from START", run["octave"]), ("back down to START", list(reversed(run["octave"]))[1:])]]
+    rows = [[("up from START to the highest note", run["up"])], [("down to the lowest note", run["down"])]]
     if run["back"]:
-        cols.append(("Back up, stop on the root", _run_cells(run["back"])))
-    rows = max(len(c[1]) for c in cols)
-    head = "".join("<th>%s</th>" % t for t, _ in cols)
-    body = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % (c[1][i] if i < len(c[1]) else "") for c in cols)
-                   for i in range(rows))
-    out = ['<table class="order-t"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (head, body),
-           '<p class="order-key">Bold = string (6 low E … 1 high E), then frets in order.</p>']
-    if run["octave_tokens"]:
-        out.append('<p class="say"><strong>Say:</strong> %s <span class="muted">=</span> %s</p>' % (
-            escape(" ".join(T.pretty_interval(t, False) for t in run["octave_tokens"])),
-            escape(" ".join(T.pretty_acc(n) for n in run["octave_names"]))))
-    for n in run["notes"]:
-        out.append('<p class="stretch"><strong>Stretch:</strong> %s</p>' % escape(n))
-    return '<div class="order">%s</div>' % "".join(out)
+        rows[1].append(("back up to the root", run["back"]))
+    return rows
 
 
-def scale_figure(sc, depth, heading=True, map_note=True):
+def stage_route(sc, stage):
+    run = sc["run"]
+    nums = " ".join(run["degree"][d] for d in run["octave"])
+    if stage == "octave":
+        if run["octave_full"]:
+            return ("<strong>Play the numbers in order:</strong> %s up from START, then back down to START. "
+                    "Only the one octave is drawn." % escape(nums))
+        return ("<strong>Play the numbers in order</strong> from START (%s) up to the top note, then back down. "
+                "This position has no full octave above START." % escape(nums))
+    if stage == "combined":
+        return ("<strong>First the solid dots only,</strong> in number order: %s up from START, then back down. "
+                "<strong>Then the whole position:</strong> START up to the highest note, down to the lowest, back up "
+                "to the root. Hollow = the notes above and below the octave." % escape(nums))
+    return ("<strong>Route:</strong> START up to the highest note, down to the lowest, back up to the root. "
+            "Solid = the octave from START (%s); hollow = the notes above and below it." % escape(nums))
+
+
+TAB_PER_IN = 112.0
+
+
+def tab_html(sc, stage):
+    run = sc["run"]
+    blocks = []
+    for st in (["octave", "position"] if stage == "combined" else [stage]):
+        staves = []
+        for row in stage_rows(run, st):  # one SVG per staff: side by side where there is room, else stacked
+            t = svg.tab_svg([row], sc["tuning"], run["degree"], label="%s, %s, as TAB" % (sc["name"], STAGE_HEAD[st]))
+            width = svg.tab_width([row]) / TAB_PER_IN
+            staves.append(t.replace('<svg class="dg tab"', '<svg class="dg tab" style="width:%.2fin"' % width, 1))
+        head = ('<p class="tab-h">TAB, %s</p>' % ("stage 1 (the solid dots)" if st == "octave" else "stage 2")) \
+            if stage == "combined" else ""
+        blocks.append('%s<div class="staves">%s</div>' % (head, "".join(staves)))
+    return '<div class="tabwrap">%s</div>' % "".join(blocks)
+
+
+def scale_figure(sc, depth, heading=True, map_note=True, stage="both", meta=True):
+    """A scale diagram. A playable position (sc["run"]) is drawn in its stages: "octave" (one octave, the degree
+    numbers are the playing order), "position" (every note; the octave solid, the rest hollow), "both" (the two
+    diagrams one after the other) or "combined" (where space is short: the whole-position diagram once, with the
+    TAB of each stage), each with its route as TAB; then the number legend and any stretches."""
     cap = ""
-    if heading:
+    if heading and not meta:
+        cap = '<figcaption><span class="sname">%s</span></figcaption>' % escape(sc["name"])
+    elif heading:
         cap = ('<figcaption><span class="sname">%s</span> <span class="smeta">%s &middot; %s</span></figcaption>'
                % (escape(sc["name"]), escape(T.pretty_formula(sc["formula"])),
                   escape(" ".join(T.pretty_acc(n) for n in sc["notes_spelled"]))))
-    pic = '<div class="scroll">%s</div>' % svg.neck_svg(sc)
     if sc.get("run"):
-        return '<figure class="scale run">%s<div class="scale-body">%s%s</div></figure>' % (cap, pic, scale_order(sc))
+        stages = ["octave", "position"] if stage == "both" else [stage]
+        parts = []
+        for st in stages:
+            head = "Stage 1, then stage 2" if st == "combined" else STAGE_HEAD[st]
+            parts.append('<div class="stage %s"><p class="stage-h"><strong>%s.</strong> %s</p><div class="stage-body">'
+                         '<div class="scroll neckwrap">%s</div>%s</div></div>'
+                         % (st, head, stage_route(sc, st), svg.neck_svg(sc, "position" if st == "combined" else st),
+                            tab_html(sc, st)))
+        foot = ['<p class="say"><strong>Numbers:</strong> %s</p>' % escape(degree_legend(sc))]
+        for n in sc["run"]["notes"]:
+            foot.append('<p class="stretch"><strong>Stretch:</strong> %s</p>' % escape(n))
+        return '<figure class="scale run">%s%s<div class="sfoot">%s</div></figure>' % (cap, "".join(parts), "".join(foot))
+    pic = '<div class="scroll">%s</div>' % svg.neck_svg(sc)
     note = ('<p class="map-note">%s</p>' % MAP_NOTE) if (map_note and sc.get("layout") == "neck") else ""
     return '<figure class="scale">%s%s%s</figure>' % (cap, pic, note)
 
@@ -111,13 +154,15 @@ PRACTISE_LINES = [
     "**Fingers:** one finger per fret — index on the position's lowest fret, then middle, ring, little. "
     "The **finger** row under each diagram says which; 0 = open string, no finger. A small number in a solid box "
     "beside a dot overrides the row: that note is a stretch, explained under the order.",
-    "**Order:** start on the ringed root marked **START**. Go up string by string — string 6 to 1, low fret to high "
-    "on each — to the top note; come down the same way to the lowest note; go back up to the root and stop. "
-    "The Up / Down / Back columns spell it out.",
+    "**Order — stage 1, one octave:** start on the ringed root marked **START**. The number in each dot is its "
+    "scale degree, and in the one-octave diagram the numbers are also the order: 1 2 3 4 5 6 7 1 up, then back "
+    "down to START. **Stage 2, the whole position:** from START up to the highest note, down to the lowest, back up "
+    "to the root; solid dots are the octave you know, hollow ones the notes above and below it. "
+    "The TAB under each diagram spells out every note in order.",
     "**Pick:** alternate, strictly down-up-down-up, starting with a downstroke, even when you change strings.",
     "**Metronome:** one note per click (quarters) at 60 until it is even and memorised; then two notes per click "
     "(eighths). Raise the tempo only after three clean passes: +4; after a miss: −8.",
-    "**Say or sing** each note's number (R = 1, 2, 3 …) or its name as you play it, at least on the slow passes.",
+    "**Say or sing** each note's number (the number in its dot: 1, 2, 3 …) or its name as you play it, at least on the slow passes.",
     "**Eyes off** your hand once it is memorised.",
     "**Finish on the root,** then strum the key's I chord, so your ear ties the scale to its key.",
     "**When the straight scale is easy:** play it in 3rds (1–3, 2–4, 3–5 …), in groups of three "

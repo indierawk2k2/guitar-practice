@@ -66,6 +66,39 @@ def print_pdf(browser, html_path, pdf_path):
         raise PdfError("browser did not write %s\n%s" % (pdf_path, res.stderr.decode("utf-8", "replace")[-2000:]))
 
 
+def measure(browser, html_path, selector, attr):
+    """Lay a page out in the headless browser and return {element[attr]: height in inches} for every element
+    matching `selector`. The page should apply its print rules on screen (see build.py), so the heights are the
+    printed ones."""
+    import html as _html
+    import json
+    probe = ('<script>window.addEventListener("load",function(){var o={};document.querySelectorAll(%s).forEach('
+             'function(e){o[e.getAttribute(%s)]=e.scrollHeight/96;});var p=document.createElement("pre");'
+             'p.id="MEASURED";p.textContent=JSON.stringify(o);document.body.appendChild(p);});</script>'
+             % (json.dumps(selector), json.dumps(attr)))
+    with open(html_path, encoding="utf-8") as fh:
+        page = fh.read()
+    with open(html_path, "w", encoding="utf-8") as fh:
+        fh.write(page.replace("</body>", probe + "</body>"))
+    with tempfile.TemporaryDirectory() as profile:
+        cmd = [browser, "--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+               "--disable-extensions", "--user-data-dir=" + profile, "--virtual-time-budget=10000",
+               "--dump-dom", "file://" + os.path.abspath(html_path)]
+        if platform.system() == "Linux":
+            cmd.insert(1, "--no-sandbox")
+        for attempt in range(3):
+            try:
+                res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+                break
+            except subprocess.TimeoutExpired:
+                if attempt == 2:
+                    raise PdfError("browser timed out measuring %s (3 attempts)" % html_path)
+    m = re.search(r'<pre id="MEASURED">(.*?)</pre>', res.stdout.decode("utf-8", "replace"), re.S)
+    if not m:
+        raise PdfError("could not measure %s" % html_path)
+    return json.loads(_html.unescape(m.group(1)))
+
+
 def page_count(pdf_path):
     with open(pdf_path, "rb") as fh:
         data = fh.read()

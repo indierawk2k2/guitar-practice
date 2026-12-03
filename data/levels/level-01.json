@@ -107,7 +107,18 @@
      ],
      "tempo": 77
     }
-   ]
+   ],
+   "shape_sets": {
+    "key": [
+     "C_open",
+     "Dm_open",
+     "Em_open",
+     "F_open",
+     "G_open",
+     "Am_open"
+    ],
+    "sevenths": []
+   }
   },
   {
    "theme": "The Here Comes the Sun turn, the Fake Plastic Trees turn, the D colour line",
@@ -168,7 +179,25 @@
      ],
      "tempo": 90
     }
-   ]
+   ],
+   "shape_sets": {
+    "key": [
+     "C_open",
+     "Dm_open",
+     "Em_open",
+     "F_open",
+     "G_open",
+     "Am_open"
+    ],
+    "sevenths": [
+     "Cmaj7_open",
+     "Dm7_open",
+     "Em7_open",
+     "Fmaj7_open",
+     "G7_open",
+     "Am7_open"
+    ]
+   }
   },
   {
    "theme": "The Fake Plastic Trees bass walk, the 11/8 bridge, the C colour line",
@@ -231,7 +260,25 @@
      ],
      "tempo": 103
     }
-   ]
+   ],
+   "shape_sets": {
+    "key": [
+     "G_open",
+     "Am_open",
+     "Bm_barre_A2",
+     "C_open",
+     "D_open",
+     "Em_open"
+    ],
+    "sevenths": [
+     "Gmaj7_open",
+     "Am7_open",
+     "Bm7_open",
+     "Cmaj7_open",
+     "D7_open",
+     "Em7_open"
+    ]
+   }
   },
   {
    "theme": "Your weakest pair, random pairs, both songs with the record",
@@ -296,7 +343,18 @@
      "tempo": 116,
      "record": true
     }
-   ]
+   ],
+   "shape_sets": {
+    "key": [
+     "D_open",
+     "Em_open",
+     "Fsharpm_barre_E2",
+     "G_open",
+     "A_open",
+     "Bm_barre_A2"
+    ],
+    "sevenths": []
+   }
   }
  ],
  "lines": [
@@ -309,8 +367,7 @@
     "A_open",
     "Asus2_open",
     "A_open"
-   ],
-   "note": "little finger on, then lift the ring"
+   ]
   },
   {
    "id": "2",
@@ -321,8 +378,7 @@
     "D_open",
     "Dsus2_open",
     "D_open"
-   ],
-   "note": "little finger on, then lift the middle"
+   ]
   },
   {
    "id": "3",
@@ -333,7 +389,11 @@
     "D7_open",
     "D6_open"
    ],
-   "note": "only the string-2 note falls: D C♯ C B"
+   "moves": [
+    "index flat across strings 3–1 at fret 2; lift middle and ring.",
+    "index to string 2 fret 1; middle on string 3 fret 2; ring on string 1 fret 2.",
+    "lift the index; string 2 rings open."
+   ]
   },
   {
    "id": "4",
@@ -346,8 +406,7 @@
     "C_open",
     "Cadd9_open_x32030",
     "C_open"
-   ],
-   "note": "lift index · little on string 3 · index off, little on string 2"
+   ]
   },
   {
    "id": "5",
@@ -360,7 +419,11 @@
     "Em7_open",
     "Em_open"
    ],
-   "note": "lift the ring · add string 2 fret 3"
+   "moves": [
+    "lift ring finger, string 3 open",
+    "middle and ring each move across one string (to strings 5 and 4, fret 2); lift index finger, string 2 open",
+    "add little finger, string 2 fret 3"
+   ]
   }
  ],
  "chord_groups": [
@@ -501,8 +564,8 @@
   {
    "id": "one-finger",
    "title": "Colour lines",
-   "instructions": "One bar per chord, four down-strums, metronome 70 → 90; only the named finger moves. **1 A:** x02220 → Asus4 x02230 (little finger on) → A → Asus2 x02200 (lift ring) → A. **2 D:** xx0232 → Dsus4 xx0233 (little finger on) → D → Dsus2 xx0230 (lift middle) → D. **3 D line:** D → Dmaj7 xx0222 → D7 xx0212 → D6 xx0202 — only the string-2 note moves (D C♯ C B), but the grip changes each time. **4 C:** x32010 → Cmaj7 x32000 (lift index) → C → C7 x32310 (little finger on) → C → Cadd9 x32030 (index off, little finger to string 2 fret 3) → C. **5 Minor:** Am x02210 → Am7 x02010 (lift ring) → Am; Em 022000 → Em7 022030 (little finger on) → Em.",
-   "step": "a bar per chord, four down-strums; only the named finger moves (see the back)."
+   "instructions": "One bar per chord, four down-strums, metronome 70 → 90; only the named finger moves. **1 A:** x02220 → Asus4 x02230 (little finger on string 2 fret 3; the ring can stay behind it) → A → Asus2 x02200 (lift the ring) → A. **2 D:** xx0232 → Dsus4 xx0233 (little finger on string 1 fret 3) → D → Dsus2 xx0230 (lift the middle) → D. **3 D line:** D → Dmaj7 xx0222 (index flat across strings 3–1) → D7 xx0212 (a new grip: index string 2 fret 1, middle string 3, ring string 1) → D6 xx0202 (lift the index) — the string-2 note falls D, C♯, C, B. **4 C:** x32010 → Cmaj7 x32000 (lift the index) → C → C7 x32310 (little finger on string 3 fret 3) → C → Cadd9 x32030 (little finger on string 2 fret 3; the index can stay) → C. **5 Minor:** Am x02210 → Am7 x02010 (lift the ring) → Am; Em 022000 → Em7 022030 (little finger on string 2 fret 3) → Em. The back of each Session A sheet draws every line, rings the finger that moves and says what moves on each change.",
+   "step": "a bar per chord, four down-strums; only the ringed finger moves (the back says which, change by change)."
   },
   {
    "id": "scale-3rds",
@@ -715,19 +778,67 @@
       {
        "drill": "one-finger"
       },
-      "Twice each; the last pass of lines 1, 2 and 4 with eyes closed."
-     ]
+      "Twice each; the last pass of each line with eyes closed."
+     ],
+     "weeks": {
+      "2": {
+       "title": "Colour lines 3, 4 and 5",
+       "lines": [
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      "3": {
+       "title": "Colour lines 1 and 5",
+       "lines": [
+        "1",
+        "5"
+       ],
+       "steps": [
+        {
+         "drill": "one-finger"
+        },
+        "Three times each; the last pass of each line with eyes closed."
+       ]
+      },
+      "4": {
+       "title": "Colour lines 2 and 4",
+       "lines": [
+        "2",
+        "4"
+       ],
+       "steps": [
+        {
+         "drill": "one-finger"
+        },
+        "Three times each; the last pass of each line with eyes closed."
+       ]
+      }
+     }
     },
     {
      "minutes": 4,
      "title": "Fretboard: {scale}",
      "scale": "week",
      "steps": [
-      "The scale once in the order beside its diagram (back), a note per click, saying numbers.",
+      "The scale once: {route}. One note per click, saying the numbers.",
       "Its chords, a bar each, four down-strums, saying the numbers: {key_chords}."
      ],
      "drill": "scale-chords",
-     "metronome": 60
+     "metronome": 60,
+     "shapes": [
+      "@key"
+     ],
+     "scale_stage": "octave",
+     "weeks": {
+      "2": {
+       "scale_stage": "position"
+      },
+      "4": {
+       "scale_stage": "position"
+      }
+     }
     },
     {
      "minutes": 8,
@@ -794,7 +905,26 @@
      "title": "Scale: {scale}",
      "scale": "week",
      "steps": [
-      "One note per click at 60 in the order beside the diagram (back), alternate picking, saying the numbers.",
+      {
+       "text": "Minutes 1–4, one octave: the solid dots in number order, 1 2 3 4 5 6 7 1, then back down to START. One note per click at 60, alternate picking, saying each number.",
+       "weeks": [
+        1
+       ]
+      },
+      {
+       "text": "Then the whole position: START up to the highest note, down to the lowest, back up to the root (stage 2 and its TAB on the back). One note per click.",
+       "weeks": [
+        1
+       ]
+      },
+      {
+       "text": "The scale: {route}. One note per click at 60, alternate picking, saying each number (the TAB on the back spells out every note).",
+       "weeks": [
+        2,
+        3,
+        4
+       ]
+      },
       {
        "drill": "scale-3rds",
        "weeks": [
@@ -807,26 +937,41 @@
      "metronome": {
       "start": 60,
       "target": 80
+     },
+     "scale_stage": "both",
+     "weeks": {
+      "2": {
+       "scale_stage": "position"
+      },
+      "3": {
+       "scale_stage": "position"
+      },
+      "4": {
+       "scale_stage": "position"
+      }
      }
     },
     {
      "minutes": 9,
      "title": "Scale, then the chords of {v:key}",
      "steps": [
-      "The scale once.",
+      "The scale once, the whole position.",
       "The six chords one bar each, four down-strums, saying the numbers: {key_chords}.",
       {
        "text": "The sevenths, the same way: {v:sevenths}.",
        "weeks": [
         2,
-        3,
-        4
+        3
        ]
       },
       "Then I–vi–IV–V in {v:key}: {v:prog}, one bar each, twice."
      ],
      "drill": "scale-chords",
-     "metronome": 70
+     "metronome": 70,
+     "shapes": [
+      "@key",
+      "@sevenths"
+     ]
     },
     {
      "minutes": 4,
@@ -851,12 +996,18 @@
      "sections": [
       "Section A (the verse)"
      ],
-     "instructions": "Key of A: A = **I**, Dmaj9/F♯ = **vi** (it stands in for F♯m), E = **V**, Dsus2 = **IV**, Bm7(add11) = **ii**.",
+     "instructions": "Key of A: A = **I**, Dmaj9/F♯ = **vi** (it stands in for the vi minor chord), E = **V**, Dsus2 = **IV**, Bm7(add11) = **ii**.",
      "steps": [
       "Section A ×2, four slow down-strums a bar, saying each number as you change.",
-      "Then the same numbers in G (G Em D C = I vi V IV) and in C (C Am G F), one bar each."
+      "Then the same numbers in G (G Em D C = I vi V IV), one bar each."
      ],
-     "metronome": "song"
+     "metronome": "song",
+     "shapes": [
+      "G_open",
+      "Em_open",
+      "D_open",
+      "C_open"
+     ]
     },
     {
      "minutes": 7,
@@ -874,7 +1025,20 @@
       }
      ],
      "drill": "leave-early",
-     "metronome": "song"
+     "metronome": "song",
+     "weeks": {
+      "4": {
+       "sections": [
+        "Intro / Verse"
+       ],
+       "steps": [
+        "Verse ×4, saying the numbers.",
+        {
+         "drill": "leave-early"
+        }
+       ]
+      }
+     }
     },
     {
      "minutes": 3,
@@ -942,9 +1106,10 @@
      "title": "Fretboard: the bass under Fake Plastic Trees",
      "scale": "D_major_open",
      "steps": [
-      "D major, open position, once in the order beside the diagram (back), one note per click.",
+      "D major, one octave: {route}. One note per click, saying the numbers.",
       "Then only Section A's bass notes, one per bar, saying the numbers: A A A A · F♯ F♯ F♯ E · D A D D = 1 1 1 1 · 6 6 6 5 · 4 1 4 4 (A = string 5 open, F♯ = string 6 fret 2, E = string 6 open, D = string 4 open)."
-     ]
+     ],
+     "scale_stage": "octave"
     },
     {
      "minutes": 13,

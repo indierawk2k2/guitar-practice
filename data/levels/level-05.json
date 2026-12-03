@@ -91,7 +91,13 @@
      ],
      "tempo": 78
     }
-   ]
+   ],
+   "shape_sets": {
+    "vamp": [
+     "A_open",
+     "G_open"
+    ]
+   }
   },
   {
    "theme": "Norwegian Wood's bridge; 5-string shells",
@@ -145,7 +151,13 @@
      ],
      "tempo": 91
     }
-   ]
+   ],
+   "shape_sets": {
+    "vamp": [
+     "A_open",
+     "B_barre_A2"
+    ]
+   }
   },
   {
    "theme": "She's Not There's staccato Dorian vamp; ii–V–I shells",
@@ -202,7 +214,13 @@
      ],
      "tempo": 142
     }
-   ]
+   ],
+   "shape_sets": {
+    "vamp": [
+     "Am7_open",
+     "D_open"
+    ]
+   }
   },
   {
    "theme": "She's Not There's pre-chorus; your weakest pair; the brightness ladder",
@@ -261,7 +279,13 @@
      ],
      "record": true
     }
-   ]
+   ],
+   "shape_sets": {
+    "vamp": [
+     "Am_open",
+     "F_barre_E1"
+    ]
+   }
   }
  ],
  "chord_groups": [
@@ -397,7 +421,7 @@
    "id": "guide-tones",
    "title": "Guide tones",
    "instructions": "Only the 3rd and 7th of each chord, on strings 4 and 3, through Dm7 – G7 – Cmaj7: F + C (frets 3, 5) → F + B (3, 4) → E + B (2, 4). One per bar. Then sing the line that moves.",
-   "step": "3rd + 7th only, strings 4 and 3: Dm7 F + C (frets 3, 5) → G7 F + B (3, 4) → Cmaj7 E + B (2, 4). A bar each; sing the line that moves."
+   "step": "3rd + 7th only, strings 4 and 3: Dm7: F and C (frets 3, 5) → G7: F and B (3, 4) → Cmaj7: E and B (2, 4). A bar each; sing the line that moves."
   },
   {
    "id": "mode-ladder",
@@ -562,7 +586,12 @@
      "minutes": 5,
      "title": "ii–V–I with shells",
      "shapes": [
-      "Dm7_shell543_5"
+      "Dm7_shell543_5",
+      "G7_shell643_3",
+      "Cmaj7_shell543_3",
+      "Am7_shell643_5",
+      "D7_shell543_5",
+      "Gmaj7_shell643_3"
      ],
      "steps": [
       {
@@ -653,7 +682,7 @@
      "title": "Mode: {scale}",
      "scale": "week",
      "steps": [
-      "Over the open A string as a drone, in the order beside the diagram (back), saying the numbers; one note per click at 60.",
+      "Over the open A string as a drone: {route}, saying the numbers; one note per click at 60.",
       {
        "drill": "scale-3rds",
        "weeks": [
@@ -689,7 +718,10 @@
       }
      ],
      "drill": "vamp",
-     "metronome": 80
+     "metronome": 80,
+     "shapes": [
+      "@vamp"
+     ]
     },
     {
      "minutes": 12,
@@ -703,7 +735,11 @@
       "The verse ×3, short and staccato, saying the numbers.",
       "Then the same i7 – IV vamp in E Dorian: Em7 – A."
      ],
-     "metronome": "song"
+     "metronome": "song",
+     "shapes": [
+      "Em7_open",
+      "A_open"
+     ]
     },
     {
      "minutes": 3,
@@ -765,7 +801,7 @@
      "title": "Fretboard: which mode?",
      "song": 1,
      "steps": [
-      "Read {song}'s chords on the back. Name its home chord and the one chord that gives the mode away (Norwegian Wood: C in D = ♭VII, Mixolydian; She's Not There: D in Am = IV, Dorian). Play that pair as a vamp for a minute."
+      "Read {song}'s chords on the back. Name its home chord and the one chord that gives the mode away (Norwegian Wood: C in D = ♭VII, Mixolydian; She's Not There: D in A minor = IV, Dorian). Play that pair as a vamp for a minute."
      ]
     },
     {
@@ -873,7 +909,12 @@
       "Ammaj7_over_Gsharp_open",
       "D9_over_Fsharp_open",
       "C7_open",
-      "F_barre_E1"
+      "F_barre_E1",
+      "C_open",
+      "Dm_open",
+      "G7_open",
+      "Am_open",
+      "Am_over_G"
      ],
      "steps": [
       "C → C♯°7 → Dm → G7, two beats each (1 min); then Something's line cliché once: Am → Am(maj7)/G♯ → Am/G → D9/F♯.",

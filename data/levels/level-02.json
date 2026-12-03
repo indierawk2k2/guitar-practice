@@ -95,7 +95,20 @@
      ],
      "tempo": 62
     }
-   ]
+   ],
+   "shape_sets": {
+    "key": [
+     "A_barre_E5",
+     "Bm_barre_A2",
+     "Csharpm_barre_A4",
+     "D_barre_A5",
+     "E_barre_A7",
+     "Fsharpm_barre_E2"
+    ],
+    "borrowed": [
+     "Dm_barre_A5"
+    ]
+   }
   },
   {
    "theme": "Barres next to open chords; one-finger changes on D and A",
@@ -154,7 +167,20 @@
      ],
      "tempo": 72
     }
-   ]
+   ],
+   "shape_sets": {
+    "key": [
+     "A_barre_E5",
+     "Bm_barre_A2",
+     "Csharpm_barre_A4",
+     "D_barre_A5",
+     "E_barre_A7",
+     "Fsharpm_barre_E2"
+    ],
+    "borrowed": [
+     "Dm_barre_A5"
+    ]
+   }
   },
   {
    "theme": "In My Life: the barre against open sevenths, the borrowed Dm",
@@ -213,7 +239,20 @@
      ],
      "tempo": 60
     }
-   ]
+   ],
+   "shape_sets": {
+    "key": [
+     "A_barre_E5",
+     "Bm_barre_A2",
+     "Csharpm_barre_A4",
+     "D_barre_A5",
+     "E_barre_A7",
+     "Fsharpm_barre_E2"
+    ],
+    "borrowed": [
+     "Dm_barre_A5"
+    ]
+   }
   },
   {
    "theme": "Your weakest pair, random pairs from the benchmark chords, both songs with the record",
@@ -254,7 +293,7 @@
     }
    ],
    "scale": "D_major_pos_E",
-   "key_chords": "D (A-shape, fret 5) = **I** · Em (E-shape, fret 7, or open) = **ii** · F♯m (E-shape, fret 2) = **iii** · G (E-shape, fret 3) = **IV** · A (E-shape, fret 5) = **V** · Bm (A-shape, fret 2) = **vi**",
+   "key_chords": "D (A-shape, fret 5) = **I** · Em (A-shape, fret 7) = **ii** · F♯m (E-shape, fret 2) = **iii** · G (E-shape, fret 3) = **IV** · A (E-shape, fret 5) = **V** · Bm (A-shape, fret 2) = **vi**",
    "vars": {
     "key": "D",
     "prog": "D Bm G A",
@@ -278,7 +317,20 @@
      ],
      "record": true
     }
-   ]
+   ],
+   "shape_sets": {
+    "key": [
+     "D_barre_A5",
+     "Em_barre_A7",
+     "Fsharpm_barre_E2",
+     "G_barre_E3",
+     "A_barre_E5",
+     "Bm_barre_A2"
+    ],
+    "borrowed": [
+     "Gm_barre_E3"
+    ]
+   }
   }
  ],
  "lines": [
@@ -302,7 +354,12 @@
     "C7_barre_A3",
     "Cm7_barre_A3"
    ],
-   "note": "then the same walk at fret 5 (D) and fret 2 (B)"
+   "note": "then the same walk at fret 5 (D) and fret 2 (B)",
+   "moves": [
+    "the ring's mini-barre splits: ring on string 4 fret 5, little finger on string 3 fret 5, middle on string 2 fret 4",
+    "little finger crosses to string 2 fret 5; lift the middle; string 3 drops to the barre",
+    "lift the little finger; middle finger on string 2 fret 4"
+   ]
   }
  ],
  "chord_groups": [
@@ -659,7 +716,23 @@
       "Five chords from B♭m, E♭7, F♯m7, Cm, D7, G♯m, A7, Fm7, B7, C♯m, Gm7, E♭m, Bmaj7, Am7 (start where you stopped), as an E-shape and an A-shape; root's fret first.",
       "Landmarks — string 6: G 3, A 5, C 8, E 12 · string 5: C 3, D 5, F 8, A 12."
      ],
-     "drill": "chord-call"
+     "drill": "chord-call",
+     "find_chords": [
+      "B♭m",
+      "E♭7",
+      "F♯m7",
+      "Cm",
+      "D7",
+      "G♯m",
+      "A7",
+      "Fm7",
+      "B7",
+      "C♯m",
+      "Gm7",
+      "E♭m",
+      "Bmaj7",
+      "Am7"
+     ]
     },
     {
      "minutes": 7,
@@ -737,7 +810,26 @@
      "title": "Scale: {scale}",
      "scale": "week",
      "steps": [
-      "One note per click at 60 in the order beside the diagram on the back (START → top → bottom → root), alternate picking, saying each number.",
+      {
+       "text": "Minutes 1–3, one octave: the solid dots in number order, 1 2 3 4 5 6 7 1, then back down to START. One note per click at 60, alternate picking, saying each number.",
+       "weeks": [
+        1
+       ]
+      },
+      {
+       "text": "Then the whole position: START up to the highest note, down to the lowest, back up to the root (stage 2 TAB on the back).",
+       "weeks": [
+        1
+       ]
+      },
+      {
+       "text": "One note per click at 60: {route}. Alternate picking, saying each number (the TAB on the back spells out every note).",
+       "weeks": [
+        2,
+        3,
+        4
+       ]
+      },
       {
        "drill": "scale-3rds",
        "weeks": [
@@ -750,6 +842,12 @@
      "metronome": {
       "start": 60,
       "target": 90
+     },
+     "scale_stage": "both",
+     "weeks": {
+      "2-4": {
+       "scale_stage": "position"
+      }
      }
     },
     {
@@ -761,7 +859,11 @@
       "Then I–vi–IV–V ({v:prog}) and I–IV–iv–I ({v:borrowed}): the iv is the borrowed minor."
      ],
      "drill": "scale-chords",
-     "metronome": 70
+     "metronome": 70,
+     "shapes": [
+      "@key",
+      "@borrowed"
+     ]
     },
     {
      "minutes": 12,
@@ -773,9 +875,25 @@
      "instructions": "Verse = **I V | vi I7 | IV iv | I** (A E | F♯m A7 | D Dm | A).",
      "steps": [
       "The verse ×4, down-up eighths, saying the numbers as you change.",
-      "Then the same numbers in G with barres: G D | Em G7 | C Cm | G (G, Em, G7, Cm as E-shapes at fret 3 and 0; C and D as A-shapes)."
+      "Then the same numbers in G with barres: G D | Em G7 | C Cm | G (G and G7 as E-shapes at fret 3, Em open, D as an A-shape at fret 5, C and Cm as A-shapes at fret 3)."
      ],
-     "metronome": "song"
+     "metronome": "song",
+     "shapes": [
+      "G_barre_E3",
+      "D_barre_A5",
+      "Em_open",
+      "G7_barre_E3",
+      "C_barre_A3",
+      "Cm_barre_A3"
+     ],
+     "weeks": {
+      "4": {
+       "steps": [
+        "The verse ×4, down-up eighths, saying the numbers as you change."
+       ],
+       "shapes": []
+      }
+     }
     },
     {
      "minutes": 3,

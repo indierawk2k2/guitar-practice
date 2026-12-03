@@ -126,7 +126,8 @@ SCHEMAS = {
     "reading": {"chapter": (True, _t_str), "note": (False, _t_str)},
     # one week of the level: the literal content its four session sheets are resolved with
     "week": {"theme": (False, _t_str), "pairs": (True, _t_list), "scale": (False, _t_str),
-             "key_chords": (False, _t_str), "songs": (False, _t_list), "vars": (False, _t_dict)},
+             "key_chords": (False, _t_str), "songs": (False, _t_list), "vars": (False, _t_dict),
+             "shape_sets": (False, _t_dict)},
     "pair": {"chords": (False, _t_strlist), "label": (False, _t_str), "join": (False, _t_str),
              "anchor": (False, _t_str), "how": (False, _t_str), "song": (False, _t_str),
              "loop": (False, _t_str), "where": (False, _t_str),
@@ -134,7 +135,7 @@ SCHEMAS = {
     "week_song": {"song": (True, _t_str), "sections": (False, _t_strlist), "tempo": (False, _t_int),
                   "record": (False, _t_bool), "note": (False, _t_str)},
     "line": {"id": (True, _t_str), "label": (False, _t_str), "chords": (True, _t_strlist),
-             "note": (False, _t_str)},
+             "note": (False, _t_str), "moves": (False, _t_strlist)},
     "drill": {"id": (True, _t_str), "title": (True, _t_str), "instructions": (True, _t_str),
               "step": (False, _t_str), "chords": (False, _t_strlist), "scales": (False, _t_strlist),
               "metronome": (False, _t_int_or_dict)},
@@ -150,8 +151,10 @@ SCHEMAS = {
               "show": (False, _t_str), "benchmarks": (False, _t_list), "drill": (False, _t_str),
               "metronome": (False, _t_any), "record": (False, _t_str),
               "record_each": (False, _t_bool), "target": (False, _t_str),
-              "writein": (False, _t_strlist), "answer": (False, _t_str), "weeks": (False, _t_dict)},
+              "writein": (False, _t_strlist), "answer": (False, _t_str), "weeks": (False, _t_dict),
+              "scale_stage": (False, _t_str), "find_chords": (False, _t_strlist)},
     "block_override": {"minutes": (False, _t_int), "title": (False, _t_str),
+              "scale_stage": (False, _t_str), "find_chords": (False, _t_strlist),
               "instructions": (False, _t_str_or_list), "steps": (False, _t_list),
               "pairs": (False, _t_list), "shapes": (False, _t_strlist), "lines": (False, _t_strlist),
               "scale": (False, _t_str), "song": (False, _t_any), "sections": (False, _t_strlist),
@@ -642,6 +645,13 @@ def scale_run(s, override, where, rep):
         return None
     run["octave_tokens"] = [s["tokens"][p] for p in octave]
     run["octave_names"] = [s["names"][p] for p in octave]
+    # stage 1, "one octave": START up to the next root (or to the top note when the position has no full octave
+    # above START); stage 2, "whole position": every dot. Each dot is labelled with its degree in this scale
+    # (1 2 ♭3 …), so in one octave the numbers rise in playing order.
+    top = next((j for j in range(k + 1, len(seq)) if pitch(seq[j]) == p0 + 12), None)
+    run["octave"] = seq[k:top + 1] if top is not None else seq[k:]
+    run["octave_full"] = top is not None
+    run["degree"] = {d: T.pretty_interval(s["tokens"][pitch(d) % 12], False) for d in seq}
 
     # ---- fingering
     fretted = [f for _, f in seq if f > 0] or [1]
@@ -907,6 +917,10 @@ def normalize_level(raw, rel, rep):
         for k, v in w["vars"].items():
             if not isinstance(v, str):
                 rep.error(ww, "vars['%s'] must be a string" % k)
+        w.setdefault("shape_sets", {})
+        for k, v in w["shape_sets"].items():
+            if not (isinstance(v, list) and all(isinstance(x, str) for x in v)):
+                rep.error(ww, "shape_sets['%s'] must be a list of chord ids" % k)
         plan.append(w)
     lv["week_plan"] = plan
     if len(plan) != WEEKS_PLANNED:
@@ -917,7 +931,8 @@ def normalize_level(raw, rel, rep):
     lines = []
     for n, ln in enumerate(raw.get("lines", [])):
         if check_fields(ln, "line", "%s lines #%d" % (where, n + 1), rep):
-            lines.append({"id": ln["id"], "label": ln.get("label", ""), "chords": ln["chords"], "note": ln.get("note", "")})
+            lines.append({"id": ln["id"], "label": ln.get("label", ""), "chords": ln["chords"], "note": ln.get("note", ""),
+                          "moves": ln.get("moves")})
     lv["lines"] = lines
     groups = []
     for n, g in enumerate(raw.get("chord_groups", [])):

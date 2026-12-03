@@ -34,13 +34,6 @@ def cname(ch):
     return T.pretty_symbol(ch["name"])
 
 
-def frets_text(ch):
-    fr = ch["frets"]
-    if all(f is None or f < 10 for f in fr):
-        return "".join("x" if f is None else str(f) for f in fr)
-    return "-".join("x" if f is None else str(f) for f in fr)
-
-
 # ------------------------------------------------------------------ anchors (what stays, slides, jumps)
 
 def _finger_map(ch):
@@ -111,6 +104,157 @@ def anchor_auto(a, b, short=False):
     return s[0].upper() + s[1:] + "."
 
 
+# ------------------------------------------------------------------ one-finger moves (colour lines and chains)
+
+FULL_NAME = {"1": "index finger", "2": "middle finger", "3": "ring finger", "4": "little finger", "T": "thumb"}
+
+
+def _span(pos):
+    """[(3, 2), (2, 2), (1, 2)] -> 'strings 3–1 at fret 2' (a barre)."""
+    return "strings %d–%d at fret %d" % (pos[0][0], pos[-1][0], pos[0][1])
+
+
+def _at(pos):
+    if len(pos) == 1:
+        return "string %d fret %d" % pos[0]
+    if len({f for _, f in pos}) == 1:
+        return _span(pos)
+    return ", ".join("string %d fret %d" % p for p in pos)
+
+
+def _finger_map_barre(ch):
+    """finger -> sorted [(string, fret)], a barre finger holding its whole span (so a barre that stays is one that
+    stays, whatever the other fingers do above it)."""
+    fm = _finger_map(ch)
+    if fm is None:
+        return None
+    for b in ch.get("barres", []):
+        if b.get("finger") in fm:
+            fm[b["finger"]] = sorted(set(fm[b["finger"]]) | {(sn, b["fret"]) for sn in range(b["lo"], b["hi"] + 1)},
+                                     reverse=True)
+    return fm
+
+
+def move_info(a, b):
+    """What changes going from chord a to chord b, finger by finger, computed from the fingerings.
+
+    Returns {"text": "add little finger, string 2 fret 3 …", "ring": {(string, fret), …} (dots of b to ring: a
+    finger that arrives or moves), "ghost": [(string, fret, finger), …] (where a finger leaves a note that stops
+    sounding)}, or None when either chord has no fingering."""
+    fa, fb = _finger_map_barre(a), _finger_map_barre(b)
+    if fa is None or fb is None:
+        return None
+    bfret = {6 - i: f for i, f in enumerate(b["frets"])}
+    barre_frets = {sn: bb["fret"] for bb in b.get("barres", []) for sn in range(bb["lo"], bb["hi"] + 1)}
+    ring, ghost, moves, adds, lifts = set(), [], [], [], []
+    arrive = {}  # string -> index into moves/adds of the phrase that puts a finger on it
+    behind = {}  # that phrase -> fingers that may stay down behind it
+    for f, _ in FINGERS:
+        pa, pb = fa.get(f) or [], fb.get(f) or []
+        if pa == pb:
+            continue
+        name = FULL_NAME[f]
+        for p in pb:
+            if p not in pa:
+                ring.add(p)
+        for s_, x in pa:  # a note this finger held that is no longer fretted there and stops sounding (or drops)
+            if (s_, x) not in pb and (bfret.get(s_) is None or bfret[s_] < x):
+                ghost.append((s_, x, f))
+        if pa and not pb:
+            lifts.append((f, name, pa))
+            continue
+        if pb and not pa:
+            phrase = ("add %s, %s" % (name, _at(pb))) if len(pb) == 1 or len({x for _, x in pb}) > 1 \
+                else "lay the %s flat across %s" % (name, _span(pb))
+            adds.append(phrase)
+        elif len(pa) == 1 and len(pb) == 1:
+            (sa, xa), (sb, xb) = pa[0], pb[0]
+            if sa == sb:
+                phrase = "slide %s along string %d to fret %d" % (name, sb, xb)
+            elif xa == xb:
+                phrase = "move %s across to string %d (same fret %d)" % (name, sb, xb)
+            else:
+                phrase = "move %s to string %d fret %d" % (name, sb, xb)
+            moves.append(phrase)
+        elif len(pa) > 1 and len(pb) == 1:
+            phrase = "%s comes off the barre to string %d fret %d" % (name, pb[0][0], pb[0][1])
+            moves.append(phrase)
+        elif len(pb) > 1 and len({x for _, x in pb}) == 1:
+            phrase = "%s lies flat across %s" % (name, _span(pb))
+            moves.append(phrase)
+        else:
+            phrase = "move %s to %s" % (name, _at(pb))
+            moves.append(phrase)
+        for s_, x in pb:
+            if (s_, x) not in pa:
+                arrive.setdefault(s_, phrase)
+    lift_txt = []
+    for f, name, pa in lifts:
+        fates, stay = [], None
+        for s_, x in pa:
+            y = bfret.get(s_)
+            if y is None:
+                fates.append("string %d not played" % s_)
+            elif y == 0:
+                fates.append("string %d open" % s_)
+            elif y > x and s_ in arrive:
+                stay = arrive[s_]
+            elif y < x and barre_frets.get(s_) == y:
+                fates.append("string %d drops to the barre, fret %d" % (s_, y))
+            elif y < x:
+                fates.append("string %d drops to fret %d" % (s_, y))
+        if stay and not fates:
+            behind.setdefault(stay, []).append(name)
+            continue
+        lift_txt.append("lift %s" % name + ((", " + "; ".join(fates)) if fates else ""))
+    parts = [ph + ((" (%s may stay)" % " and ".join(n.replace(" finger", "") for n in behind[ph])) if ph in behind else "")
+             for ph in moves + adds] + lift_txt
+    return {"text": "; ".join(parts) if parts else "nothing moves", "ring": ring, "ghost": ghost}
+
+
+def line_walk(chs):
+    """A line in playing order -> (row of unique chords, the changes that reach each new chord).
+
+    Returns to a chord already played are not new changes: A Asus4 A Asus2 A gives the row A Asus4 Asus2 and the
+    changes A→Asus4, A→Asus2."""
+    row, changes = [], []
+    for k, ch in enumerate(chs):
+        if any(c["id"] == ch["id"] for c in row):
+            continue
+        if row:
+            changes.append((chs[k - 1], ch))
+        row.append(ch)
+    return row, changes
+
+
+def mark_map(info):
+    """move_info -> the marks chord_svg draws: rings on arriving dots, dashed circles where a finger left."""
+    if not info:
+        return None
+    return {"ring": {(6 - s, x) for s, x in info["ring"]}, "ghost": [(6 - s, x, f) for s, x, f in info["ghost"]]}
+
+
+# ------------------------------------------------------------------ scale stages
+
+STAGES = ("octave", "position", "both")
+
+
+def route_text(sc, stage):
+    """What the front says to play, matching what the back draws for this stage."""
+    run = sc.get("run")
+    if not run:
+        return "the notes on the map"
+    nums = " ".join(run["degree"][d] for d in run["octave"])
+    octave = ("the dots in number order, %s, then back down to START" % nums) if run["octave_full"] else \
+        ("the dots in number order from START (%s) to the top note, then back down to START" % nums)
+    whole = "START up to the highest note, down to the lowest, back up to the root"
+    if stage == "octave":
+        return octave
+    if stage == "position":
+        return "the whole position, " + whole
+    return "first one octave (%s), then the whole position (%s)" % (octave.replace("the dots in number order, ", ""), whole)
+
+
 # ------------------------------------------------------------------ helpers
 
 def song_tempo_text(song, ws):
@@ -153,8 +297,22 @@ class Resolver:
     def check_static(self):
         lv, w = self.lv, self.lv["where"]
         for ln in lv["lines"]:
-            for c in ln["chords"]:
-                self.chord(c, "%s line '%s'" % (w, ln["id"]))
+            lw = "%s line '%s'" % (w, ln["id"])
+            chs = [self.proj.chords[c] for c in ln["chords"] if self.chord(c, lw)]
+            row, changes = line_walk(chs)
+            ln["row"] = [c["id"] for c in row]
+            ln["changes"] = []
+            moves = ln.get("moves")
+            if moves is not None and len(moves) != len(changes):
+                self.rep.error(lw, "\"moves\" has %d caption(s) but the line has %d change(s) to a new chord (%s); give "
+                                   "one per change, in order" % (len(moves), len(changes), ", ".join(
+                                       "%s → %s" % (cname(x), cname(y)) for x, y in changes)))
+                moves = None
+            for k, (x, y) in enumerate(changes):
+                info = move_info(x, y)
+                text = (moves[k] if moves else (info["text"] if info else "")).rstrip(".")
+                ln["changes"].append({"from": x["id"], "to": y["id"], "text": "%s → %s: %s" % (cname(x), cname(y), text),
+                                      "marks": mark_map(info)})
         for n, b in enumerate(lv["benchmarks"]):
             for c in b["chords"]:
                 self.chord(c, "%s benchmark %d" % (w, n + 1))
@@ -232,7 +390,13 @@ class Resolver:
                     if t:
                         steps.append(t if len(chs) == 2 else "%s → %s: %s" % (cname(a), cname(b), t))
                 rp["anchor"] = " ".join(steps)
-            rp["groups"] = [{"label": rp["text"], "ids": _uniq(ids), "note": ""}]
+            marks = {}
+            if rp["line"]:  # a one-finger chain (D → Dsus4 → D → Dsus2): ring the finger that moves into each chord
+                for x, y in line_walk(chs)[1]:
+                    info = move_info(x, y)
+                    if info and len(info["ring"]) + len(info["ghost"]) <= 2:  # not for a whole new grip
+                        marks[y["id"]] = mark_map(info)
+            rp["groups"] = [{"label": rp["text"], "ids": _uniq(ids), "note": "", "marks": marks, "seq": list(ids)}]
         elif kind == "weakest":
             rp["text"] = "your weakest pair"
             rp["anchor"] = "What stays, slides and jumps for each benchmark pair: on the back."
@@ -249,7 +413,7 @@ class Resolver:
                     self.rep.error(where, "benchmark %d has no \"chords\", so it cannot be in a weakest-pair pool" % k)
                     continue
                 groups.append({"label": "Benchmark %d: %s" % (k, b.get("label") or _bench_label(self.proj, b)),
-                               "ids": _uniq(b["chords"]), "note": self.bench_anchor(b)})
+                               "ids": _uniq(b["chords"]), "note": self.bench_anchor(b), "pool": True})
             rp["pool"] = pool
             rp["groups"] = groups or [{"label": "Default pair", "ids": _uniq(ids), "note": ""}]
         else:
@@ -324,7 +488,8 @@ class Resolver:
                 caps.append((b["song"]["title"], b["song"]["capo"]))
         title = s["title"]
         return {"week": rw["n"], "session": s["name"], "title": title, "focus": self.sub(s.get("focus", ""), rw, {}, where),
-                "blocks": blocks, "caps": caps, "id": "w%d-%s" % (rw["n"], s["name"]), "week_r": rw}
+                "blocks": blocks, "caps": caps, "id": "w%d-%s" % (rw["n"], s["name"]), "week_r": rw,
+                "drills": set(self.defined)}
 
     def resolve_block(self, rw, b, where):
         ctx = {}
@@ -351,7 +516,22 @@ class Resolver:
             elif sid and self.proj.ref("scale", sid, where):
                 scale = sid
         ctx["scale"] = scale
-        shapes = [c for c in b.get("shapes", []) if self.chord(c, where)]
+        shapes = []
+        for c in b.get("shapes", []):
+            if c.startswith("@"):  # a named set of the week's chords (week "shape_sets"), e.g. "@key"
+                ids = rw["raw"].get("shape_sets", {}).get(c[1:])
+                if ids is None:
+                    self.rep.error(where, "shapes uses '%s' but week %d has no shape_sets['%s']" % (c, rw["n"], c[1:]))
+                    continue
+                shapes += [i for i in ids if self.chord(i, where + " (shape_sets['%s'])" % c[1:])]
+            elif self.chord(c, where):
+                shapes.append(c)
+        stage = b.get("scale_stage", "position")
+        if stage not in STAGES:
+            self.rep.error(where, "scale_stage must be one of %s" % ", ".join(STAGES))
+            stage = "position"
+        ctx["stage"] = stage
+        find = list(b.get("find_chords", []))
         lines = []
         for lid in b.get("lines", []):
             if lid in self.lines:
@@ -384,8 +564,18 @@ class Resolver:
                     self.rep.error(where, "metronome \"song\" but the block's song has no tempo this week")
             else:
                 met = _metronome(m, where, self.rep)
+        # chords the block's text names that are chords of its song are drawn as the song's own voicings
+        if song:
+            smap = {symbol_key(k): v for k, v in self.proj.songs[song["id"]]["chords"].items()}
+            text = " ".join([self.sub(b["title"], rw, ctx, where)] + paras + steps).replace("**", "")
+            given = {symbol_key(self.proj.chords[c]["name"]) for c in shapes}
+            for sym in named_chords(text):
+                cid = smap.get(symbol_key(sym))
+                if cid and cid in self.proj.chords and cid not in shapes and symbol_key(sym) not in given:
+                    shapes.append(cid)
         return {"minutes": b["minutes"], "title": self.sub(b["title"], rw, ctx, where), "paras": paras, "steps": steps,
                 "pairs": pairs, "shapes": shapes, "lines": lines, "scale": scale, "song": song, "benchmarks": benches,
+                "stage": stage, "find": find,
                 "metronome": met, "record": self.sub(b.get("record", ""), rw, ctx, where),
                 "record_each": b.get("record_each", False),
                 "target": self.sub(b.get("target", ""), rw, ctx, where),
@@ -524,6 +714,9 @@ class Resolver:
         if key == "scale":
             sid = ctx.get("scale") or rw["scale"]
             return self.proj.scales[sid]["name"] if sid else None
+        if key == "route":
+            sid = ctx.get("scale")
+            return route_text(self.proj.scales[sid], ctx.get("stage", "position")) if sid else None
         if key == "key_chords":
             return rw["key_chords"] or None
         m = re.match(r"^song([12])(?:\.(\w+))?$", key)
@@ -590,8 +783,10 @@ def resolve_level(proj, lv):
 # ------------------------------------------------------------------ the back of each sheet
 
 def back_items(proj, lv, sheet):
-    """What the back of a sheet shows, in order, each with a priority (1 = never dropped) and an estimated
-    printed height in inches; pages.py drops the least essential items when the estimate runs over a page."""
+    """What the back of a sheet shows, in order. Every chord the front names is here: the transitions (pairs and
+    benchmark pairs), the other shapes the blocks name, each colour line as its own row, then the scales (with the
+    stage the front asks for), the song sections worked today and any answers. Nothing is dropped for space; the
+    layout (pages.py) gets denser instead."""
     items = []
     shown = set()
 
@@ -602,12 +797,15 @@ def back_items(proj, lv, sheet):
     groups = []
 
     def add(g):
-        g = {"label": g["label"], "ids": [i for i in g["ids"] if chord_ok(i)], "note": g.get("note", "")}
+        g = {"label": g["label"], "ids": [i for i in g["ids"] if chord_ok(i)], "note": g.get("note", ""),
+             "marks": g.get("marks") or {}, "seq": g.get("seq") or [], "pool": g.get("pool", False)}
         if g["ids"] and all((x["label"], x["ids"]) != (g["label"], g["ids"]) for x in groups):
             groups.append(g)
     for b in sheet["blocks"]:
         for p in b["pairs"]:
             for g in p["groups"]:
+                if g.get("pool") and "anchor" not in sheet.get("drills", ()):
+                    g = dict(g, note="")  # what stays and moves matters where the sheet runs the anchor hunt
                 add(g)
         for k, bm in b["benchmarks"]:
             if bm["chords"]:
@@ -629,35 +827,49 @@ def back_items(proj, lv, sheet):
             seen_pool.add(key)
     groups = [g for g in groups if not g.get("dup")]
     if groups:
-        items.append({"kind": "changes", "groups": groups, "prio": 1})
+        items.append({"kind": "changes", "groups": groups})
         for g in groups:
             shown.update(g["ids"])
-    # 2. other shapes named on the front: primer / block shapes first (kept longer), then colour lines (dropped first)
-    extra, lines = [], []
-    for b in sheet["blocks"]:
-        if b["shapes"]:
-            ids = [i for i in _uniq(b["shapes"]) if chord_ok(i) and i not in shown]
-            if ids:
-                extra.append({"label": b["title"], "ids": ids, "note": ""})
-                shown.update(ids)
+    # 2. each colour line as a row of its chords in playing order, the moving finger ringed, a caption per change
+    lines = []
     for b in sheet["blocks"]:
         for ln in b["lines"]:
-            ids = _uniq([i for i in ln["chords"] if chord_ok(i)])
-            new = [i for i in ids if i not in shown]
-            if new:
-                lines.append({"label": ln["label"] or "Line %s" % ln["id"], "ids": new, "note": ln["note"]})
-                shown.update(new)
-    if extra or lines:  # one flowing block; the colour-line groups at the end are the first to go when space is short
-        items.append({"kind": "shapes", "groups": extra + lines, "prio": 2.5, "keep": len(extra)})
-    # 3. scales
-    scales = []
+            if ln["id"] not in [x["id"] for x in lines] and ln.get("row"):
+                lines.append(ln)
+    for g in groups:  # a pair that is exactly a colour line is drawn once, as that line (with its captions)
+        ln = next((x for x in lines if x["row"] == g["ids"]), None)
+        if ln and len(g["seq"]) > 2:
+            g["line"] = ln
+            lines.remove(ln)
+    line_ids = {i for ln in lines for i in ln["row"]}
+    # 3. other shapes named on the front (primer grips, the key's chords, a song's chords …), each drawn once
+    extra = []
     for b in sheet["blocks"]:
-        for sid in ([b["scale"]] if b["scale"] else []) + [bm["scale"] for _, bm in b["benchmarks"] if bm.get("scale")]:
-            if sid and sid not in scales and sid in proj.scales:
-                scales.append(sid)
-    for sid in scales:
-        items.append({"kind": "scale", "scale": sid, "prio": 2})
-    # 4. song sections worked today
+        ids = [i for i in _uniq(b["shapes"]) if chord_ok(i) and i not in shown and i not in line_ids]
+        also = [i for i in _uniq(b["shapes"]) if chord_ok(i) and (i in shown or i in line_ids)]
+        if ids:
+            extra.append({"label": b["title"], "ids": ids, "note": "", "also": also})
+            shown.update(ids)
+    small = [g for g in extra if len(g["ids"]) <= 3]
+    if len(small) > 1:  # a few chords from several blocks: one group, so they pack tightly
+        merged = {"label": "Also named on the front", "ids": [i for g in small for i in g["ids"]], "note": "", "merged": True}
+        extra = [g for g in extra if len(g["ids"]) > 3]
+        extra.insert(0, merged)
+    if extra:
+        items.append({"kind": "shapes", "groups": extra})
+    if lines:
+        items.append({"kind": "lines", "lines": lines})
+        shown.update(line_ids)
+    # 4. scales, each with the stage(s) its blocks ask for
+    scales = {}
+    for b in sheet["blocks"]:
+        for sid, st in ([(b["scale"], b["stage"])] if b["scale"] else []) + \
+                [(bm["scale"], "position") for _, bm in b["benchmarks"] if bm.get("scale")]:
+            if sid and sid in proj.scales:
+                scales[sid] = st if scales.get(sid, st) == st else "both"
+    for sid, st in scales.items():
+        items.append({"kind": "scale", "scale": sid, "stage": st})
+    # 5. song sections worked today
     songs = []
     for b in sheet["blocks"]:
         sg = b["song"]
@@ -677,8 +889,69 @@ def back_items(proj, lv, sheet):
         order = [sec["name"] for sec in s["sections"]]
         ent["sections"].sort(key=order.index)
         items.append({"kind": "song", "song": ent["id"], "sections": ent["sections"], "focus": ent["focus"],
-                      "setup": ent["setup"], "prio": 2})
+                      "setup": ent["setup"]})
     answers = [b["answer"] for b in sheet["blocks"] if b["answer"]]
     if answers:
-        items.append({"kind": "answer", "text": answers, "prio": 1})
+        items.append({"kind": "answer", "text": answers})
     return items
+
+
+def drawn_chords(items):
+    """Every chord id drawn on a back."""
+    out = set()
+    for it in items:
+        if it["kind"] in ("changes", "shapes"):
+            for g in it["groups"]:
+                out.update(g["ids"])
+        elif it["kind"] == "lines":
+            for ln in it["lines"]:
+                out.update(ln["row"])
+    return out
+
+
+# ------------------------------------------------------------------ chord names printed on a front
+
+_ACC = r"(?:♯|♭|#)"
+CHORD_TOKEN = re.compile(
+    r"(?<![\w♯♭#/\-–'’])([A-G]" + _ACC + r"?)((?:maj|m|dim|aug|sus|add|°|ø)?\d{0,2}"
+    r"(?:(?:sus|add|maj|♭|♯|#|b)\d{1,2}|\((?:add|maj|♭|♯|#|b)?\d{1,2}\))*(?:/[A-G]" + _ACC + r"?)?)(?![\w♯♭#\-–'’])")
+_ROMAN = re.compile(r"^\s*=\s*[♭♯]?(?:VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(?![a-z])")
+_JOIN = re.compile(r"^(?:\s*(?:[,·→↔|/]|and|or|then)\s*|\s+)$")
+_PAREN = re.compile(r"^\s*\([^)]*\)")
+
+
+def named_chords(text):
+    """Chord symbols printed in a piece of front text (plain text, ♯/♭ as printed).
+
+    A token with a quality, extension or bass (Am, G7, Dsus2, D/F♯, Bm7(add11)) is always a chord. A bare letter
+    (C, F♯) is a chord only in chord context: in a run of symbols (joined by spaces, commas, ·, →, ↔, |, "and",
+    "then") that contains a chord, or followed (perhaps after a bracket) by "= <roman numeral>". So "C Am F G",
+    "F C G D = ♭III ♭VII IV I" and "A (E-shape, fret 5) = I" are chords; "the key of C", "Section A", "C–E, D–F"
+    and the note list "F B♭ D A♭" are not. Shape labels like "(E3)" are not chords."""
+    ms = [m for m in CHORD_TOKEN.finditer(text)
+          if not (re.fullmatch(r"[AE]\d{1,2}", m.group(0)) and text[max(0, m.start() - 1):m.start()] == "("
+                  and text[m.end():m.end() + 1] == ")")
+          and not re.fullmatch(r"[A-G]" + _ACC + r"?(?:1|2|3|4|8|10|12)", m.group(0))]
+    runs, cur = [], []
+    for m in ms:
+        if cur and _JOIN.match(text[cur[-1].end():m.start()]):
+            cur.append(m)
+        else:
+            if cur:
+                runs.append(cur)
+            cur = [m]
+    if cur:
+        runs.append(cur)
+    out = []
+    for run in runs:
+        chordy = any(m.group(2) for m in run) or bool(_ROMAN.match(_PAREN.sub("", text[run[-1].end():])))
+        for m in run:
+            if m.group(2) or chordy or _ROMAN.match(_PAREN.sub("", text[m.end():])):
+                out.append(m.group(0))
+    return out
+
+
+def symbol_key(sym):
+    """'B♭m7(add11)' and 'Bbm7(add11)' -> one comparable key."""
+    k = sym.replace("♯", "#").replace("♭", "b").replace(" ", "")
+    return k.replace("ø7", "m7b5").replace("ø", "m7b5").replace("°", "dim")

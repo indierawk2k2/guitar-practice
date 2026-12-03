@@ -38,6 +38,9 @@ def validate():
                 proj.rep.error(lv["where"], "reading: no Learn chapter with slug '%s' (have: %s)"
                                % (r["chapter"], ", ".join(slugs)))
     renderer = content.Renderer(proj, chapters)
+    checker = SiteWriter(ROOT, proj, chapters, renderer)
+    for lv in proj.levels.values():  # every chord a sheet's front names is drawn on its back
+        checker.check_named_chords(lv)
     return proj, chapters, renderer
 
 
@@ -90,6 +93,9 @@ def build_pdfs():
     errors = []
     try:
         for lv in proj.levels.values():
+            fit_backs(browser, w, lv)
+        w.practice()  # the level and week pages again, with the fitted backs
+        for lv in proj.levels.values():
             errors += check_sheets(browser, w, lv)
             target = os.path.join(out_dir, lv["id"] + ".pdf")
             pdf.print_pdf(browser, os.path.join(SITE, "practice", lv["id"] + ".html"), target)
@@ -120,6 +126,40 @@ def build_pdfs():
         sys.exit(1)
     shutil.copytree(out_dir, os.path.join(SITE, "pdf"))
     print("OK  PDFs in out/pdf/ and copied to site/pdf/")
+
+
+BACK_PAGE_IN = 11 - 0.38 - 0.36 - 0.05  # Letter height minus the facepage margins, less a little slack
+
+
+def fit_backs(browser, w, lv):
+    """Measure every back of a level as printed and, where one runs over a page, make it denser: smaller chord
+    boxes (twice), then whole-song charts become a pointer to the Songs section. Chords and scales are never
+    dropped; a back that still runs over is reported by check_sheets."""
+    css = open(os.path.join(ROOT, "static", "style.css"), encoding="utf-8").read().replace("@media print", "@media all")
+    tmp = os.path.join(SITE, "practice", ".measure-%s.html" % lv["id"])
+    for sh in lv["sheets"]:  # start from the roomiest layout and step down only where the print runs over
+        w.back_force[(lv["id"], sh["week"], sh["session"])] = 0
+    for _ in range(5):
+        body = "".join(w.sheet_back(lv, sh, "").replace('class="sheet face back', 'data-k="%d%s" class="sheet face back'
+                                                         % (sh["week"], sh["session"]), 1) for sh in lv["sheets"])
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write('<!doctype html><html><head><meta charset="utf-8"><style>%s\n.sheet.face{width:7.5in;margin:0;'
+                     'border:0;padding:0;display:flow-root}</style></head><body class="wide packet"><main>%s</main>'
+                     '</body></html>' % (css, body))
+        try:
+            heights = pdf.measure(browser, tmp, ".face.back", "data-k")
+        finally:
+            os.remove(tmp)
+        over = [sh for sh in lv["sheets"] if heights.get("%d%s" % (sh["week"], sh["session"]), 0) > BACK_PAGE_IN]
+        bumped = False
+        for sh in over:
+            key = (lv["id"], sh["week"], sh["session"])
+            cur = w.back_force[key]
+            if cur < 4:
+                w.back_force[key] = cur + 1
+                bumped = True
+        if not bumped:
+            break
 
 
 def check_sheets(browser, w, lv):

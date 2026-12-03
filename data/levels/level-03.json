@@ -397,7 +397,7 @@
    "id": "key-triads",
    "title": "Triads up the key",
    "instructions": "G major, all in first inversion on strings 1-2-3: G/B 4-3-3 · Am 5-5-5 · Bm 7-7-7 · C 9-8-8 · D 11-10-10 · Em 12-12-12 · F♯° 14-13-14 · G 16-15-15. One per beat, saying I ii iii IV V vi vii° I.",
-   "step": "first inversion on strings 3-2-1: G/B 4-3-3 · Am 5-5-5 · Bm 7-7-7 · C 9-8-8 · D 11-10-10 · Em 12-12-12 · F♯° 14-13-14 · G 16-15-15, one per beat, saying I ii iii IV V vi vii° I."
+   "step": "first inversion on strings 3-2-1: G/B 4-3-3 · Am/C 5-5-5 · Bm/D 7-7-7 · C/E 9-8-8 · D/F♯ 11-10-10 · Em/G 12-12-12 · F♯°/A 14-13-14 · G/B 16-15-15, one per beat, saying I ii iii IV V vi vii° I."
   },
   {
    "id": "bass-walk",
@@ -571,7 +571,17 @@
      "metronome": {
       "start": 60,
       "target": 90
-     }
+     },
+     "shapes": [
+      "G_tri123_inv2",
+      "Em_tri123_7",
+      "C_over_E_tri123_8",
+      "D_tri123_5",
+      "Am_over_C_tri123_5",
+      "F_over_C_tri123_5",
+      "C_tri123_3",
+      "G_tri123_inv1"
+     ]
     },
     {
      "minutes": 5,
@@ -649,7 +659,7 @@
      "scale": "week",
      "steps": [
       "{v:scale_note}",
-      "One note per click at 60 in the order beside the diagram (back), alternate picking, saying the numbers.",
+      "One note per click at 60: {route}. Alternate picking, saying the numbers (the TAB on the back spells it out).",
       {
        "drill": "scale-3rds",
        "weeks": [
@@ -671,6 +681,16 @@
          "drill": "key-triads"
         },
         "Then eighths' worth: two triads per click, tempo ladder."
+       ],
+       "shapes": [
+        "G_tri123_inv1",
+        "Am_over_C_tri123_5",
+        "Bm_over_D_tri123_7",
+        "C_over_E_tri123_8",
+        "D_over_Fsharp_tri123_10",
+        "Em_over_G_tri123_12",
+        "Fsharpdim_over_A_tri123_13",
+        "G_over_B_tri123_15"
        ]
       }
      }
@@ -682,13 +702,26 @@
       {
        "drill": "key-triads"
       },
-      "Then I–vi–IV–V (G Em C D) using only these shapes; then with the nearest inversions: G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5."
+      "Then I–vi–IV–V using only these shapes (G/B Em/G C/E D/F♯); then with the nearest inversions: G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5."
      ],
      "drill": "key-triads",
      "metronome": {
       "start": 60,
       "target": 72
-     }
+     },
+     "shapes": [
+      "G_tri123_inv1",
+      "Am_over_C_tri123_5",
+      "Bm_over_D_tri123_7",
+      "C_over_E_tri123_8",
+      "D_over_Fsharp_tri123_10",
+      "Em_over_G_tri123_12",
+      "Fsharpdim_over_A_tri123_13",
+      "G_over_B_tri123_15",
+      "G_tri123_inv2",
+      "Em_tri123_7",
+      "D_tri123_5"
+     ]
     },
     {
      "minutes": 12,
@@ -745,7 +778,15 @@
       }
      ],
      "drill": "place-lift",
-     "metronome": 60
+     "metronome": 60,
+     "shapes": [
+      "Am_open"
+     ],
+     "weeks": {
+      "3-4": {
+       "shapes": []
+      }
+     }
     },
     {
      "minutes": 8,
@@ -887,7 +928,23 @@
       "One-minute changes on **Bm (A-shape, fret 2) ↔ F♯m (E-shape, fret 2)** and **Gm7 (E3) ↔ C7 (A3)** — or the pair you carried from Level 2.",
       "Then five chords from this list, each as an E-shape and an A-shape: B♭m, E♭7, F♯m7, Cm, D7, G♯m, A7, Fm7, B7, C♯m, Gm7, E♭m, Bmaj7, Am7."
      ],
-     "record": "Count"
+     "record": "Count",
+     "find_chords": [
+      "B♭m",
+      "E♭7",
+      "F♯m7",
+      "Cm",
+      "D7",
+      "G♯m",
+      "A7",
+      "Fm7",
+      "B7",
+      "C♯m",
+      "Gm7",
+      "E♭m",
+      "Bmaj7",
+      "Am7"
+     ]
     },
     {
      "minutes": 9,
@@ -941,7 +998,7 @@
      "minutes": 5,
      "title": "Make something",
      "steps": [
-      "Am or G: four chords as triads on strings 1-2-3 within five frets, plus one bass walk under a held chord. Four beats each, looped.",
+      "Home on A minor or on G major: four chords as triads on strings 1-2-3 within five frets, plus one bass walk under a held chord. Four beats each, looped.",
       "Each pass change one thing: the order, an inversion, or the strum."
      ],
      "drill": "make-something",

@@ -56,20 +56,27 @@ def _dot(cx, cy, r, root, filled=True):
 
 # ------------------------------------------------------------------ chord box
 
-def chord_svg(ch, labels="intervals", size="normal"):
+def chord_svg(ch, labels="intervals", size="normal", marks=None):
     """Vertical chord box. Low E string on the LEFT, nut at the TOP.
 
     labels: "intervals" (R, 3, ♭7 under each string), "notes" (note names),
             "fingers" (finger numbers under strings, dots left blank),
             "none".
     Dots show finger numbers (except labels="fingers"). Root notes are squares.
+    size "compact": tight margins and bigger dots and numbers for the same printed width (session-sheet backs).
+    marks: {"ring": {(string index 0-5, fret)}, "ghost": [(string index, fret, finger)]} — a thick ring round a
+    dot whose finger has just arrived, a dashed circle where a finger has just lifted off.
     """
-    S, F, r = 22, 26, 8.6
+    compact = size == "compact"
+    if compact:
+        S, F, r = 19, 23, 9.2
+    else:
+        S, F, r = 22, 26, 8.6
     nf, base = ch["nfrets"], ch["base_fret"]
-    left = 42
-    top = 34
-    bottom = 24 if labels != "none" else 8
-    W = left + 5 * S + 18
+    left = 27 if compact else 42
+    top = 27 if compact else 34
+    bottom = 24 if labels != "none" else (5 if compact else 8)
+    W = left + 5 * S + (11 if compact else 18)
     H = top + nf * F + bottom
     X = lambda i: left + i * S  # noqa: E731  (i = 0 low E .. 5 high E)
     Y = lambda f: top + (f - base + 0.5) * F  # noqa: E731
@@ -84,10 +91,11 @@ def chord_svg(ch, labels="intervals", size="normal"):
         body.append('<rect x="%s" y="%s" width="%s" height="5" class="ink" fill="#000"/>'
                     % (_f(X(0) - 0.6), _f(top - 5), _f(5 * S + 1.2)))
     else:
-        body.append(_text(left - r - 3, Y(base) + 4.5, "%dfr" % base, 12.5, anchor="end", weight="600"))
+        body.append(_text(left - r - (1.5 if compact else 3), Y(base) + 4.5, "%dfr" % base, 10.5 if compact else 12.5,
+                          anchor="end", weight="700" if compact else "600"))
     # open / muted markers
     for i, s in enumerate(ch["sounding"]):
-        cx, cy = X(i), top - 15
+        cx, cy = X(i), top - (12.5 if compact else 15)
         if s is None:
             d = 4.6
             body.append(_line(cx - d, cy - d, cx + d, cy + d, 1.7))
@@ -95,6 +103,7 @@ def chord_svg(ch, labels="intervals", size="normal"):
         elif s["fret"] == 0:
             body.append(_dot(cx, cy, 5.2, s["pc"] == root_pc, filled=False))
     # barres
+    fs = 14.5 if compact else 12
     covered = set()
     for b in ch["barres"]:
         x1, x2 = X(6 - b["hi"]), X(6 - b["lo"])
@@ -111,7 +120,7 @@ def chord_svg(ch, labels="intervals", size="normal"):
             free = [i for i in range(6 - b["hi"], 6 - b["lo"] + 1) if i not in roots]
             mid = (x1 + x2) / 2
             fx = min((X(i) for i in free), key=lambda x: abs(x - mid)) if free else mid
-            body.append(_text(fx, cy + 4.3, b["finger"], 12, cls="bgf", weight="700"))
+            body.append(_text(fx, cy + (5 if compact else 4.3), b["finger"], fs, cls="bgf", weight="700"))
     # fretted dots
     for i, s in enumerate(ch["sounding"]):
         if not s or s["fret"] == 0:
@@ -123,7 +132,29 @@ def chord_svg(ch, labels="intervals", size="normal"):
         body.append(_dot(cx, cy, r, is_root))
         fg = ch["fingers"][i] if ch["fingers"] else None
         if fg and labels != "fingers":
-            body.append(_text(cx, cy + 4.3, fg, 12, cls="bgf", weight="700"))
+            body.append(_text(cx, cy + (5 if compact else 4.3), fg, fs, cls="bgf", weight="700"))
+    # what just moved: rings round arriving fingers, dashed circles where a finger lifted off
+    if marks:
+        rings = set(marks.get("ring", ()))
+        for b in ch["barres"]:  # a finger that has just laid a barre: outline the whole bar
+            on = {(6 - sn, b["fret"]) for sn in range(b["lo"], b["hi"] + 1) if ch["frets"][6 - sn] == b["fret"]}
+            if on and on <= rings:
+                rings -= on
+                x1, x2 = X(6 - b["hi"]), X(6 - b["lo"])
+                body.append('<rect x="%s" y="%s" width="%s" height="%s" rx="%s" class="stk" fill="none" stroke="#000" '
+                            'stroke-width="2.3"/>' % (_f(x1 - r - 3.4), _f(Y(b["fret"]) - r - 3.4), _f(x2 - x1 + 2 * r + 6.8),
+                                                      _f(2 * r + 6.8), _f(r + 3.4)))
+        for i, f in sorted(rings):
+            if ch["frets"][i] != f:
+                continue
+            body.append('<circle cx="%s" cy="%s" r="%s" class="stk" fill="none" stroke="#000" stroke-width="2.3"/>'
+                        % (_f(X(i)), _f(Y(f)), _f(r + 3.6)))
+        for i, f, fg in marks.get("ghost", ()):
+            if not (base <= f < base + nf):
+                continue
+            body.append('<circle cx="%s" cy="%s" r="%s" class="bgf stk" fill="#fff" stroke="#000" stroke-width="1.5" '
+                        'stroke-dasharray="3 2.2"/>' % (_f(X(i)), _f(Y(f)), _f(r - 0.6)))
+            body.append(_text(X(i), Y(f) + 4.3, fg, fs - 2, cls="mut", weight="700"))
     # labels under strings
     if labels != "none":
         ly = top + nf * F + 17
@@ -139,7 +170,7 @@ def chord_svg(ch, labels="intervals", size="normal"):
             if v:
                 body.append(_text(X(i), ly, v, 12.5, cls="mut", weight="600"))
     label = "%s chord diagram: %s" % (ch["name"], " ".join("x" if f is None else str(f) for f in ch["frets"]))
-    cls = "dg chordbox" + (" large" if size == "large" else "")
+    cls = "dg chordbox" + (" large" if size == "large" else "") + (" compact" if compact else "")
     return _svg(W, H, body, label, cls)
 
 
@@ -148,12 +179,24 @@ def chord_svg(ch, labels="intervals", size="normal"):
 INLAYS = {3, 5, 7, 9, 15, 17, 19, 21}
 
 
-def neck_svg(sc):
+def neck_svg(sc, stage=None):
     """Horizontal fretboard. High E string on TOP (like tab), low E at the bottom,
     nut on the left, fret numbers below. Roots are filled squares; other notes are
-    rings. Labels inside dots: intervals, note names or none (sc["labels"])."""
+    rings. Labels inside dots: intervals, note names or none (sc["labels"]).
+
+    stage (playable positions only): "octave" draws only the one octave from START, every dot solid and labelled
+    with its degree (1 2 3 … 1), which is the playing order; "position" draws every dot with its degree, the
+    octave from START solid and the notes above and below it hollow."""
     lo, hi = sc["window"]
     run = sc.get("run")
+    if not run:
+        stage = None
+    shown = sc["dots"]
+    if stage == "octave":
+        shown = {}
+        for sn, f in run["octave"]:
+            shown.setdefault(sn, []).append(f)
+    in_octave = set(run["octave"]) if stage else set()
     label_side = None
     if run:
         # the START label goes in an empty cell beside the start dot; widen the window by a fret if it must
@@ -187,7 +230,7 @@ def neck_svg(sc):
     body = []
     # inlays (faint)
     def has(sn, f):
-        return f in sc["dots"].get(sn, [])
+        return f in shown.get(sn, [])
     for f in range(first, hi + 1):
         if f in INLAYS:
             if has(3, f) or has(4, f):
@@ -238,29 +281,84 @@ def neck_svg(sc):
         body.append(_text(tx, sy + 3.6, "START", 9.5, anchor=anchor, weight="800"))
     # dots
     root = T.pc(sc["root"])
-    for sn, frets in sc["dots"].items():
+    for sn, frets in shown.items():
         for f in frets:
             p = (T.pc(tun[6 - sn]) + f) % 12
             cx, cy = Xc(f), Ys(sn)
             is_root = p == root
-            body.append(_dot(cx, cy, r, is_root, filled=is_root))
+            solid = ((sn, f) in in_octave) if stage else is_root
+            body.append(_dot(cx, cy, r, is_root, filled=solid))
             if run and (sn, f) in run["marked"]:
                 # finger badge for a note played off the finger row (stretch/shift)
                 bx, by = cx + r + 2, cy - r + 1.5
                 body.append('<rect x="%s" y="%s" width="12" height="13" rx="2" class="ink" fill="#000"/>'
                             % (_f(bx - 6), _f(by - 6.5)))
                 body.append(_text(bx, by + 4, run["fingers"][(sn, f)], 11, cls="bgf", weight="800"))
-            if sc["labels"] == "notes":
+            if stage:
+                lab = run["degree"][(sn, f)]
+            elif sc["labels"] == "notes":
                 lab = T.pretty_acc(sc["names"].get(p, T.pc_name(p)))
             elif sc["labels"] == "intervals":
                 lab = T.pretty_interval(sc["tokens"].get(p, "?"))
             else:
                 lab = ""
             if lab:
-                fs = 10.5 if len(lab) <= 2 else 8.8
-                body.append(_text(cx, cy + 3.8, lab, fs, cls="bgf" if is_root else "ink", weight="700"))
-    label = "%s fretboard diagram, frets %d to %d" % (sc.get("name") or sc["root"], lo, hi)
-    return _svg(W, H, body, label, "dg neck")
+                fs = (12.5 if len(lab) == 1 else 10.5) if stage else (10.5 if len(lab) <= 2 else 8.8)
+                body.append(_text(cx, cy + (4.4 if stage else 3.8), lab, fs, cls="bgf" if solid else "ink", weight="700"))
+    label = "%s fretboard diagram, frets %d to %d%s" % (sc.get("name") or sc["root"], lo, hi,
+                                                       {"octave": ", one octave", "position": ", whole position"}.get(stage, ""))
+    return _svg(W, H, body, label, "dg neck" + ((" stage-" + stage) if stage else ""))
+
+
+# ------------------------------------------------------------------ TAB
+
+TAB_CW = 19  # one note column, in SVG units (the page prints TAB at a fixed 112 units per inch)
+
+
+def tab_width(rows):
+    return 22 + max(sum(len(seq) for _, seq in row) * TAB_CW + (len(row) - 1) * 8 for row in rows) + 8
+
+
+def tab_svg(rows, tuning, degree=None, label="TAB"):
+    """Six-line guitar TAB of a route, one note per column, read left to right, staff after staff.
+
+    rows: staves, each a list of segments [("up from START", [(string, fret), …]), ("down", […]), …]; a thin bar
+    and the segment's name separate segments. degree: {(string, fret): "1"} prints each note's number under the
+    staff (what to say). High E on the top line, as in every TAB."""
+    CW, SG, left, top = TAB_CW, 11, 22, 17
+    W = tab_width(rows)
+    ST = top + 5 * SG + (19 if degree else 6) + 6  # one staff's height
+    H = ST * len(rows)
+    body = []
+    for r, row in enumerate(rows):
+        y0 = r * ST
+        Ys = lambda sn: y0 + top + (sn - 1) * SG  # noqa: E731
+        n = sum(len(seq) for _, seq in row)
+        xe = left + n * CW + (len(row) - 1) * 8 + 4
+        for sn in range(1, 7):
+            body.append(_line(left - 4, Ys(sn), xe, Ys(sn), 0.8, cls="mstk"))
+            name = T.pretty_acc(tuning[6 - sn])
+            body.append(_text(9, Ys(sn) + 3.6, name.lower() if sn == 1 and tuning[0] == tuning[5] else name, 9.5,
+                              cls="mut", weight="700"))
+        body.append(_line(left - 4, Ys(1), left - 4, Ys(6), 1.6))
+        body.append(_line(xe, Ys(1), xe, Ys(6), 1.6))
+        x = left
+        for k, (name, seq) in enumerate(row):
+            if k:
+                body.append(_line(x - 1, Ys(1), x - 1, Ys(6), 1))
+                x += 8
+            body.append(_text(x + 1, y0 + top - 7, name, 9.5, anchor="start", weight="700"))
+            for sn, f in seq:
+                cx = x + CW / 2
+                txt = str(f)
+                w = 7.5 * len(txt) + 3
+                body.append('<rect x="%s" y="%s" width="%s" height="11" class="bgf" fill="#fff"/>'
+                            % (_f(cx - w / 2), _f(Ys(sn) - 5.5), _f(w)))
+                body.append(_text(cx, Ys(sn) + 4.4, txt, 12.5, weight="700"))
+                if degree:
+                    body.append(_text(cx, Ys(6) + 16, degree.get((sn, f), ""), 10, cls="mut", weight="700"))
+                x += CW
+    return _svg(W, H, body, label, "dg tab")
 
 
 # ------------------------------------------------------------------ bar grid

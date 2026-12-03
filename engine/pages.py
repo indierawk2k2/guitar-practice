@@ -15,9 +15,12 @@ DRILLS_CHAPTER = "changing-chords"
 NAMED_DRILLS = {"one-minute", "air-shape", "place-lift", "slow-motion", "anchor", "bass-first", "leave-early",
               "change-loop", "tempo-ladder", "eyes-closed", "barre-pulse", "random-pairs", "song-loop"}
 
-SCALE_LEGEND = ('High E string on top, low E at the bottom (like tab); nut on the left; string numbers on the right. '
-                '<span class="sq"></span> filled square = root; ring = other scale notes; ringed root = START. '
-                'Under the fret numbers: which finger plays each fret.')
+SCALE_LEGEND = ('Fretboard: high E string on top, low E at the bottom (like TAB); nut on the left; string numbers on '
+                'the right. <strong>The number in a dot is its scale degree</strong> (1 = the root, also drawn as a '
+                '<span class="sq"></span> square); the ringed 1 is START. <strong>Solid</strong> dots = the octave from '
+                'START; <strong>hollow</strong> dots = the rest of the position. Under the fret numbers: which finger '
+                'plays each fret. <strong>TAB</strong> under each diagram: six lines = six strings, high E on top; each '
+                'number is a fret, played left to right; the small numbers under it are the degrees to say.')
 
 NAV = [("home", "index.html", "Home"), ("learn", "learn/index.html", "Learn"),
        ("chords", "chords/index.html", "Chords"), ("scales", "scales/index.html", "Scales"),
@@ -68,6 +71,7 @@ class SiteWriter:
         self.site = load_site(root)
         self.pdf_links = pdf_links
         self.written = []
+        self.back_force = {}  # (level id, week, session) -> density 0-4, set by build.py after measuring the print
 
     def write(self, relpath, html):
         path = os.path.join(self.out, relpath)
@@ -499,6 +503,7 @@ class SiteWriter:
 
     def sheet_front(self, lv, sh, kicker):
         self._weak_done = None
+        self._front_blocks = []
         rows = []
         t = 0
         for b in sh["blocks"]:
@@ -522,6 +527,9 @@ class SiteWriter:
                     for ln in b["lines"]))
             if b["steps"]:
                 body.append('<ol class="steps">%s</ol>' % "".join("<li>%s</li>" % self.rich(x) for x in b["steps"]))
+            if b["find"]:
+                body.append('<p class="findnote"><strong>Working out these shapes is the exercise:</strong> they are not '
+                            'drawn on the back.</p>')
             if len(b["benchmarks"]) == 1:
                 bm = b["benchmarks"][0][1]
                 body.append('<p class="bres1"><strong>Benchmark %s</strong> · target %s · today %s</p>'
@@ -565,6 +573,7 @@ class SiteWriter:
                         '<div class="b-body">%s</div></li>'
                         % (C.checkbox(), C.inline(b["title"]), inline_w, met, b["minutes"], t // 60, t % 60, (t + b["minutes"]) // 60,
                            (t + b["minutes"]) % 60, "".join(body)))
+            self._front_blocks.append((b, rows[-1]))
             t += b["minutes"]
         return ('<section class="sheet face front session" id="%s"><header class="sheet-head"><p class="kicker">%s</p>'
                 '<div class="sh-row"><h2>Week %d · Session %s <span>%s</span></h2><p class="date">Date %s</p></div>'
@@ -616,78 +625,145 @@ class SiteWriter:
     BACK_BUDGET = 9.55  # inches of diagrams below the back's header
 
     def back_plan(self, lv, sh):
-        """The back's items after dropping the least essential ones that would not fit, plus pointers for them."""
+        """The back's items and its density. Chords and scales are never dropped: when the estimate runs over a
+        page the boxes get smaller ("dense"), and only then may a whole-song chart become a pointer to the Songs
+        section (the one exception the design rule allows)."""
         items = sheets_mod.back_items(self.proj, lv, sh)
         pointers = []
-
-        def est(it):
-            return _estimate(self.proj, it)
-
-        def pointer_h():
-            return (0.25 + 0.155 * (sum(len(x) + 6 for x in pointers) // 115)) if pointers else 0
-        while sum(est(i) for i in items) + pointer_h() > self.BACK_BUDGET:
-            cands = [i for i in items if i["prio"] > 1]
-            if not cands:
+        force = self.back_force.get((lv["id"], sh["week"], sh["session"]))
+        dense = 0
+        if force is not None:
+            dense = min(force, 2)
+        else:
+            while _estimate_back(self.proj, items, dense) > self.BACK_BUDGET and dense < 2:
+                dense += 1
+        drops = 0
+        while (force is None and _estimate_back(self.proj, items, dense) > self.BACK_BUDGET) or (force is not None and drops < force - 2):
+            drops += 1
+            songs = [i for i in items if i["kind"] == "song" and len(i["sections"]) == len(self.proj.songs[i["song"]]["sections"])
+                     and len(i["sections"]) > 1]
+            if not songs:
                 break
-            worst = max(cands, key=lambda i: (i["prio"], items.index(i)))
-            if worst["kind"] == "shapes" and len(worst["groups"]) > max(1, worst.get("keep", 1)):
-                g = worst["groups"].pop()
-                pointers.append("%s: %s" % (C.inline(g["label"]), escape(" · ".join(
-                    "%s %s" % (sheets_mod.cname(self.proj.chords[c]), sheets_mod.frets_text(self.proj.chords[c])) for c in g["ids"]))))
-                continue
+            worst = max(songs, key=lambda i: _estimate(self.proj, i, dense))
             items.remove(worst)
-            if worst["kind"] == "song":
-                s = self.proj.songs[worst["song"]]
-                what = ("the whole song" if len(worst["sections"]) == len(s["sections"]) and not
-                        (worst["focus"] and len(worst["focus"]) < len(s["sections"])) else " + ".join(worst["focus"] or worst["sections"]))
-                pointers.append("Chart of <strong>%s</strong> (%s): Songs section at the back of the packet."
-                                % (escape(s["title"]), escape(what)))
-            elif worst["kind"] == "shapes":
-                for g in worst["groups"]:
-                    pointers.append("%s: %s" % (C.inline(g["label"]), escape(" · ".join(
-                        "%s %s" % (sheets_mod.cname(self.proj.chords[c]), sheets_mod.frets_text(self.proj.chords[c])) for c in g["ids"]))))
-            elif worst["kind"] == "scale":
-                pointers.append("%s: the Scales pages at the back of the packet." % escape(self.proj.scales[worst["scale"]]["name"]))
-        return items, pointers
+            s = self.proj.songs[worst["song"]]
+            pointers.append("Whole chart of <strong>%s</strong>: Songs section at the back of the packet."
+                            % escape(s["title"]))
+            focus = [x for x in (worst["focus"] or []) if x in worst["sections"]]
+            if focus and len(focus) < len(worst["sections"]):  # the sections this week works stay on the sheet
+                items.insert(next((k for k, i in enumerate(items) if i["kind"] == "answer"), len(items)),
+                             dict(worst, sections=focus))
+        return items, pointers, dense
 
     def sheet_back(self, lv, sh, kicker):
-        items, pointers = self.back_plan(lv, sh)
+        items, pointers, dense = self.back_plan(lv, sh)
         out = []
+        marked = False
+        cells = back_cells(self.proj, items, dense)
+        if cells:
+            out.append('<div class="cgrid">%s</div>' % "".join(
+                '<div class="cell" style="grid-column: span %d">%s</div>' % (c["span"], self.cell_html(c)) for c in cells))
+            marked = any(c["kind"] == "l" or (c["kind"] == "x" and c["group"].get("marks")) for c in cells)
+        scales = [it for it in items if it["kind"] == "scale"]
+        songs = [it for it in items if it["kind"] == "song"]
+        mix = []
+        for it in scales:
+            st = "combined" if it["stage"] == "both" else it["stage"]  # on a back: one diagram, both TABs
+            mix.append('<div class="bscale st-%s">%s</div>' % (st, C.scale_figure(self.proj.scales[it["scale"]], 1, stage=st, meta=False)))
+        if songs and not _side(self.proj, scales, songs):
+            side = len(songs) > 1 and _songs_h(self.proj, songs, True) < _songs_h(self.proj, songs, False)
+            mix.append('<div class="bsongs n%d">%s</div>' % (len(songs) if side else 1, "".join(self.song_block(it) for it in songs)))
+        else:
+            mix += [self.song_block(it) for it in songs]
+        if mix:  # scales and song strips share the lower part of the page: interleaved when there is one of each
+            side = _side(self.proj, scales, songs)
+            out.append('<div class="bmix%s">%s</div>' % ((" side side-" + scales[0]["stage"]) if side else "", "".join(mix)))
         for it in items:
-            if it["kind"] == "changes":
-                out.append('<div class="xgroups">%s</div>' % "".join(self.chord_group(g, "x") for g in it["groups"]))
-            elif it["kind"] == "shapes":
-                out.append('<div class="sgroups">%s</div>' % "".join(self.chord_group(g, "s") for g in it["groups"]))
-            elif it["kind"] == "scale":
-                out.append('<div class="bscale">%s</div>' % C.scale_figure(self.proj.scales[it["scale"]], 1))
-            elif it["kind"] == "song":
-                s = self.proj.songs[it["song"]]
-                secs = [sec for sec in s["sections"] if sec["name"] in it["sections"]]
-                grids = "".join(bar_strip(sec, s, sec["name"] in it["focus"] and len(it["focus"]) < len(s["sections"]))
-                                for sec in secs)
-                meta = " · ".join(x for x in [it["setup"][0].upper() + it["setup"][1:] if it["setup"] else "", "Key of %s" % T.pretty_acc(s["key"]),
-                                              s["time"]] if x)
-                form = ""
-                if s.get("form") and len(it["sections"]) == len(s["sections"]):
-                    form = '<p class="bform"><strong>Form:</strong> %s</p>' % " → ".join(escape(f) for f in s["form"])
-                out.append('<div class="bsong"><h3>%s <span class="gnote">%s</span></h3>%s<div class="strips">%s</div></div>'
-                           % (escape(s["title"]), escape(meta), form, grids))
-            elif it["kind"] == "answer":
+            if it["kind"] == "answer":
                 out.append('<div class="answer"><strong>Answers:</strong> %s</div>' % " ".join(C.inline(x) for x in it["text"]))
         if pointers:
-            out.append('<div class="pointers"><strong>Not drawn here (no room):</strong> %s</div>'
-                       % " &nbsp;·&nbsp; ".join(pointers))
-        return ('<section class="sheet face back" id="%s-back"><header class="back-head"><p class="kicker">%s · week %d · '
-                'session %s · back</p><p class="legend">Chord boxes: low E on the left, nut on top · numbers = fingers '
-                '(T = thumb) · <span class="sq"></span> square = root · x = don’t play, o = open</p></header>%s</section>'
-                % (sh["id"], escape(kicker), sh["week"], escape(sh["session"]), "".join(out)))
+            out.append('<div class="pointers">%s</div>' % " &nbsp;·&nbsp; ".join(pointers))
+        legend = ('Chord boxes: low E left, nut on top · numbers = fingers (T = thumb) · <span class="sq"></span> '
+                  'square = root · x = don’t play, o = open')
+        if marked:
+            legend += ' · <span class="mk-ring"></span> ringed = finger moves in · <span class="mk-ghost"></span> dashed = finger lifts off'
+        return ('<section class="sheet face back%s" id="%s-back"><header class="back-head"><p class="kicker">%s · week %d · '
+                'session %s · back</p><p class="legend">%s</p></header>%s</section>'
+                % ((" dense%d" % dense) if dense else "", sh["id"], escape(kicker), sh["week"], escape(sh["session"]),
+                   legend, "".join(out)))
+
+    def cell_html(self, c):
+        if c["kind"] == "l":
+            return self.line_group(c["line"], c.get("label"))
+        return self.chord_group(c["group"], c["kind"])
+
+    def song_block(self, it):
+        s = self.proj.songs[it["song"]]
+        secs = [sec for sec in s["sections"] if sec["name"] in it["sections"]]
+        grids = "".join(bar_strip(sec, s, sec["name"] in it["focus"] and len(it["focus"]) < len(s["sections"]))
+                        for sec in secs)
+        meta = " · ".join(x for x in [it["setup"][0].upper() + it["setup"][1:] if it["setup"] else "", "Key of %s" % T.pretty_acc(s["key"]),
+                                      s["time"]] if x)
+        form = ""
+        if s.get("form") and len(it["sections"]) == len(s["sections"]):
+            form = '<p class="bform"><strong>Form:</strong> %s</p>' % " → ".join(escape(f) for f in s["form"])
+        return ('<div class="bsong"><h3>%s <span class="gnote">%s</span></h3>%s<div class="strips">%s</div></div>'
+                % (escape(s["title"]), escape(meta), form, grids))
 
     def chord_group(self, g, kind):
-        figs = "".join(C.chord_figure(self.proj.chords[i], 1, "none", "large" if kind == "x" else "normal", link=False)
+        figs = "".join(C.chord_figure(self.proj.chords[i], 1, "none", "compact", link=False, marks=g.get("marks", {}).get(i))
                        for i in g["ids"])
         note = ('<p class="gnote2">%s</p>' % C.inline(g["note"])) if g.get("note") else ""
-        return ('<div class="cgrp %s"><p class="glabel">%s</p><div class="cfigs">%s</div>%s</div>'
-                % (kind, escape(g["label"]), figs, note))
+        return ('<div class="cgrp %s%s"><p class="glabel">%s</p><div class="cfigs">%s</div>%s</div>'
+                % (kind, " pool" if g.get("pool") else "", escape(g["label"]), figs, note))
+
+    @staticmethod
+    def moves_list(ln):
+        notes = ('<li class="lnote">%s</li>' % C.inline(ln["note"])) if ln.get("note") else ""
+        return '<ul class="moves">%s%s</ul>' % ("".join("<li>%s</li>" % C.inline(c["text"]) for c in ln["changes"]), notes)
+
+    def line_group(self, ln, pair_label=None):
+        """A colour line (or a pair that is one): its chords in playing order, the finger that moves ringed, and one
+        caption per change."""
+        marks = {c["to"]: c["marks"] for c in ln["changes"]}
+        figs = "".join(C.chord_figure(self.proj.chords[i], 1, "none", "compact", link=False, marks=marks.get(i))
+                       for i in ln["row"])
+        seq = " → ".join(sheets_mod.cname(self.proj.chords[c]) for c in ln["chords"] if c in self.proj.chords)
+        name = escape(ln["label"] or "Line %s" % ln["id"])
+        if pair_label:
+            head = '%s <span class="lref">= %s</span>' % (escape(pair_label), name)
+        else:
+            head = '%s <span class="lref">%s</span>' % (name, escape(seq))
+        return ('<div class="cgrp l%s"><p class="glabel">%s</p><div class="cfigs">%s</div>%s</div>'
+                % (" x" if pair_label else "", head, figs, self.moves_list(ln)))
+
+    # ---------------------------------------------------------------- every chord a front names is on its back
+
+    def check_named_chords(self, lv):
+        """Validation: each chord symbol printed on a sheet's front must be drawn on that sheet's back, unless the
+        block declares it in "find_chords" (working out the shape is the exercise, and the sheet says so)."""
+        for sh in lv["sheets"]:
+            drawn = {sheets_mod.symbol_key(self.proj.chords[i]["name"])
+                     for i in sheets_mod.drawn_chords(sheets_mod.back_items(self.proj, lv, sh))}
+            self.sheet_front(lv, sh, "")
+            for b, html in self._front_blocks:
+                text = _plain(html)
+                exempt = {sheets_mod.symbol_key(x) for x in b["find"]}
+                missing = []
+                for sym in sheets_mod.named_chords(text):
+                    k = sheets_mod.symbol_key(sym)
+                    if k not in drawn and k not in exempt and sym not in missing:
+                        missing.append(sym)
+                for sym in missing:
+                    ids = [c["id"] for c in self.proj.chords.values() if sheets_mod.symbol_key(c["name"]) == sheets_mod.symbol_key(sym)]
+                    self.proj.rep.error("%s week %d session %s block '%s'" % (lv["where"], sh["week"], sh["session"], _plain(C.inline(b["title"]))),
+                                        "the front names %s but the back does not draw it. Add a chord id to the block's "
+                                        "\"shapes\" (%s), or, if finding the shape is the exercise, list it in \"find_chords\""
+                                        % (sym, ("e.g. " + ", ".join(ids[:4])) if ids else "no chord with that name in data/chords yet"))
+                for sym in b["find"]:
+                    if sheets_mod.symbol_key(sym) not in {sheets_mod.symbol_key(x) for x in sheets_mod.named_chords(text)}:
+                        self.proj.rep.error("%s week %d session %s block '%s'" % (lv["where"], sh["week"], sh["session"], _plain(C.inline(b["title"]))),
+                                            "find_chords lists %s, which the block's text does not name" % sym)
 
     # ---------------------------------------------------------------- reference section
 
@@ -838,46 +914,137 @@ def _pack(widths, page=PAGE_W):
     return rows
 
 
-def _estimate(proj, it):
-    if it["kind"] == "changes":
-        rows, cur, h = [], PAGE_W + 1, 0.08
-        for g in it["groups"]:
-            w = max(max(len(g["ids"]), 1) * 1.2 + 0.24, len(g["label"]) * 0.095 + 0.3)
-            if cur + w > PAGE_W:
-                rows.append([])
-                cur = 0
-            cur += w
-            rows[-1].append((g, w))
-        for row in rows:
-            note = max([0.0] + [0.17 * (1 + int(len(g.get("note", "")) * 0.07 / max(min(w, PAGE_W) - 0.3, 1.0))) for g, w in row if g.get("note")])
-            fig = 1.68 if any(g["ids"] for g, _ in row) else 0.3
-            wraps = max(int((w - 0.01) // PAGE_W) for _, w in row)  # a group wider than the page wraps its boxes
-            h += fig * (1 + wraps) + note
-        return h
-    if it["kind"] == "shapes":
-        rows, cur, h = [], PAGE_W + 1, 0.08
-        for g in it["groups"]:
-            w = max(len(g["ids"]) * 0.84 + 0.2, len(g["label"]) * 0.075 + 0.2)
-            if cur + w > PAGE_W:
-                rows.append([])
-                cur = 0
-            cur += w
-            rows[-1].append((g, w))
-        for row in rows:
-            note = max([0.0] + [0.14 * (1 + int(len(g.get("note", "")) * 0.055 / max(w - 0.2, 0.8))) for g, w in row if g.get("note")])
-            h += 1.12 + note
-        return h
+# compact chord boxes on the backs, printed width in inches by density (0 normal, 1 dense, 2 denser)
+BOX_W = {"x": (0.92, 0.84, 0.76), "s": (0.72, 0.66, 0.6), "l": (0.76, 0.68, 0.6)}
+
+
+def _box_h(w):
+    return 0.95 * w + 0.19  # the box (about square) plus the chord name
+
+
+GRID_COLS = 12  # the back's chord grid: 12 columns across 7.5 in
+
+
+def back_cells(proj, items, dense):
+    """The chord groups of a back as grid cells, each with a column span: the transitions (big boxes), the colour
+    lines (half the page each: boxes plus captions) and the other shapes. Dense auto-flow packs small groups into
+    the holes the others leave."""
+    cells = []
+    col = PAGE_W / GRID_COLS
+    order = {"changes": 0, "lines": 1, "shapes": 2}  # small shape groups last: dense flow drops them into holes
+    for it in sorted((i for i in items if i["kind"] in order), key=lambda i: order[i["kind"]]):
+        if it["kind"] == "changes":
+            for g in it["groups"]:
+                if g.get("line"):
+                    cells.append({"kind": "l", "line": g["line"], "label": g["label"]})
+                else:
+                    cells.append({"kind": "x", "group": g})
+        elif it["kind"] == "lines":
+            for ln in it["lines"]:
+                cells.append({"kind": "l", "line": ln})
+        elif it["kind"] == "shapes":
+            for g in it["groups"]:
+                if g.get("merged") and len(g["ids"]) > 3:  # odds and ends: in threes, to fill the holes
+                    for k in range(0, len(g["ids"]), 3):
+                        cells.append({"kind": "s", "group": dict(g, ids=g["ids"][k:k + 3])})
+                else:
+                    cells.append({"kind": "s", "group": g})
+    for c in cells:
+        if c["kind"] == "l":
+            n = len(c["line"]["row"])
+            w = max(PAGE_W / 2 - 0.1, n * (BOX_W["l"][dense] + 0.08) + 0.2)
+        else:  # wide enough for the boxes; a long label may wrap onto two lines
+            g = c["group"]
+            w = max(len(g["ids"]) * (BOX_W["s" if g.get("pool") else c["kind"]][dense] + 0.08) + 0.22,
+                    len(g["label"]) * (0.1 if c["kind"] == "x" else 0.075) / (1 if c["kind"] == "x" and not g.get("note") else 2) + 0.25)
+        c["span"] = min(GRID_COLS, max(2, int(-(-(w - 0.05) // col))))
+    return cells
+
+
+def _cell_h(c, dense):
+    if c["kind"] == "l":
+        col_w = c["span"] * PAGE_W / GRID_COLS - 0.2
+        caps = sum(1 + int(len(ch["text"]) * 0.066 // col_w) for ch in c["line"]["changes"])
+        return 0.24 + _box_h(BOX_W["l"][dense]) + 0.15 * caps + 0.1
+    w = c["span"] * PAGE_W / GRID_COLS
+    per_row = max(1, int((w - 0.2) // (BOX_W[c["kind"]][dense] + 0.08)))
+    rows = -(-len(c["group"]["ids"]) // per_row)
+    label = 0.24 if c["kind"] == "x" else 0.2
+    return label + rows * _box_h(BOX_W[c["kind"]][dense]) + 0.1
+
+
+def _pack_h(cells, dense):
+    """Height of the dense-packed grid: each cell goes in the first row with room for it."""
+    rows = []  # [free columns, height]
+    for c in cells:
+        h = _cell_h(c, dense)
+        for r in rows:
+            if r[0] >= c["span"]:
+                r[0] -= c["span"]
+                r[1] = max(r[1], h)
+                break
+        else:
+            rows.append([GRID_COLS - c["span"], h])
+    return sum(r[1] for r in rows) + 0.06 * len(rows)
+
+
+def _estimate(proj, it, dense=0):
+    """Rough printed height (inches) of a back's scale, song or answer item; the chord grid is _pack_h."""
     if it["kind"] == "scale":
-        return 2.5
+        sc = proj.scales[it["scale"]]
+        if not sc.get("run"):
+            return 2.3
+        return {"octave": 2.35, "position": 2.55, "both": 3.3}[it["stage"]] + 0.15 * len(sc["run"]["notes"])
     if it["kind"] == "song":
         s = proj.songs[it["song"]]
         hs = [0.24 + 0.29 * ((len(sec["bars"]) + 3) // 4) + (0.15 * (1 + len(sec["note"]) // 60) if sec["note"] else 0) + 0.06
               for sec in s["sections"] if sec["name"] in it["sections"]]
         form = 0.2 * (1 + len(" → ".join(s["form"])) // 95) if s.get("form") and len(it["sections"]) == len(s["sections"]) else 0
-        return max(sum(hs) / 2.0 + 0.25, max(hs) if hs else 0) + 0.34 + form
+        return max(sum(hs) / 2.0 + 0.25, max(hs) if hs else 0) + 0.34 + form  # one song: strips in two columns
     if it["kind"] == "answer":
         return 0.45
     return 0
+
+
+def _estimate_back(proj, items, dense=0):
+    scales = [i for i in items if i["kind"] == "scale"]
+    songs = [i for i in items if i["kind"] == "song"]
+    h = _pack_h(back_cells(proj, items, dense), dense) + sum(_estimate(proj, i, dense) for i in items if i["kind"] == "answer")
+    if _side(proj, scales, songs):  # side by side
+        s = proj.songs[songs[0]["song"]]
+        one_col = sum(0.24 + 0.29 * ((len(sec["bars"]) + 3) // 4) + 0.1 for sec in s["sections"] if sec["name"] in songs[0]["sections"]) + 0.34
+        return h + max(_estimate(proj, scales[0], dense), one_col + 1.0)
+    h += sum(_estimate(proj, i, dense) for i in scales)
+    if songs:
+        h += min(_songs_h(proj, songs, False), _songs_h(proj, songs, True) if len(songs) > 1 else 99)
+    return h
+
+
+def _side(proj, scales, songs):
+    """One playable position (one stage) and one song: the song's bars go beside the diagram."""
+    return (len(scales) == 1 and len(songs) == 1 and scales[0]["stage"] != "both"
+            and bool(proj.scales[scales[0]["scale"]].get("run")))
+
+
+def _songs_h(proj, songs, side):
+    """Height of the song strips: side by side (each song one column) or stacked (each song in two columns)."""
+    if not side:
+        return sum(_estimate(proj, i) for i in songs)
+    cols = []
+    for sg in songs:
+        s = proj.songs[sg["song"]]
+        form = 0.2 * (1 + len(" → ".join(s["form"])) // 50) if s.get("form") and len(sg["sections"]) == len(s["sections"]) else 0
+        cols.append(sum(0.26 + 0.3 * ((len(sec["bars"]) + 3) // 4) + (0.15 * (1 + len(sec["note"]) // 45) if sec["note"] else 0)
+                        + 0.06 for sec in s["sections"] if sec["name"] in sg["sections"]) + 0.34 + form)
+    return max(cols)
+
+
+def _plain(html_text):
+    import re as _re
+    from html import unescape
+    # inline emphasis joins up; any other tag ends a run of chord symbols (a paragraph, a list item, a span)
+    t = _re.sub(r"</?(?:strong|em|b|i)>", "", html_text)
+    return _re.sub(r"[ \t\n]+", " ", unescape(_re.sub(r"<[^>]+>", " ¦ ", t)))
 
 
 def _host(url):

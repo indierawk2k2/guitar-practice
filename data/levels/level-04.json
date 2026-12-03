@@ -239,12 +239,12 @@
     {
      "chords": [
       "G_open",
-      "Ddim7_open",
+      "Gsharpdim7_open",
       "Am7_open",
       "D7_open"
      ],
-     "label": "G → G♯°7 (xx0101, the Ddim7 shape) → Am7 → D7",
-     "how": "two beats each; the dim7 is a passing chord."
+     "label": "G → G♯°7 → Am7 → D7",
+     "how": "two beats each; G♯°7 (xx0101) is a passing chord."
     }
    ],
    "scale": "A_minor_pent_pos1",
@@ -505,7 +505,13 @@
      "shapes": [
       "Fdim7_s4_3",
       "Csharpdim7_s4_2",
-      "Ddim7_open"
+      "Gsharpdim7_open",
+      "C_open",
+      "Dm_open",
+      "G7_open",
+      "G_open",
+      "Am7_open",
+      "D7_open"
      ],
      "steps": [
       {
@@ -571,12 +577,6 @@
     {
      "minutes": 5,
      "title": "Line clichés",
-     "shapes": [
-      "Ammaj7_over_Gsharp_open",
-      "Am_over_G",
-      "D9_over_Fsharp_open",
-      "C7_open"
-     ],
      "steps": [
       {
        "drill": "line-cliche"
@@ -586,7 +586,11 @@
      "metronome": {
       "start": 60,
       "target": 80
-     }
+     },
+     "lines": [
+      "minor-cliche",
+      "major-cliche"
+     ]
     },
     {
      "minutes": 5,
@@ -661,7 +665,13 @@
       }
      ],
      "drill": "tritone",
-     "record": "Pairs found"
+     "record": "Pairs found",
+     "shapes": [
+      "E7_open",
+      "A7_open",
+      "D7_open",
+      "G7_open"
+     ]
     },
     {
      "minutes": 9,
@@ -669,7 +679,7 @@
      "scale": "week",
      "steps": [
       "{v:scale_note}",
-      "One note per click at 60 in the order beside the diagram (back), alternate picking, saying the numbers.",
+      "One note per click at 60: {route}. Alternate picking, saying the numbers (the TAB on the back spells it out).",
       {
        "drill": "box-connect",
        "weeks": [
@@ -690,10 +700,16 @@
      "title": "Passing and secondary chords",
      "shapes": [
       "Csharpdim7_s4_2",
-      "Ddim7_open",
+      "Gsharpdim7_open",
+      "C_open",
+      "Dm_open",
+      "G7_open",
+      "G_open",
+      "Am7_open",
+      "D7_open",
       "A7_open",
       "E7_open",
-      "D7_open"
+      "Am_open"
      ],
      "steps": [
       "Dim7 as a passing chord, two beats each: C → C♯°7 xx2323 → Dm → G7; G → G♯°7 xx0101 → Am7 → D7.",
@@ -719,7 +735,15 @@
       "Then the verse in G by numbers: G Gmaj7 G7 C A D."
      ],
      "drill": "line-cliche",
-     "metronome": "song"
+     "metronome": "song",
+     "shapes": [
+      "G_open",
+      "Gmaj7_open",
+      "G7_open",
+      "C_open",
+      "A_open",
+      "D_open"
+     ]
     },
     {
      "minutes": 3,
@@ -889,10 +913,12 @@
       "G_tri123_inv1",
       "G_tri123_inv2",
       "G_tri123_root",
-      "C_over_E_tri123_8"
+      "C_over_E_tri123_8",
+      "Em_tri123_7",
+      "D_tri123_5"
      ],
      "steps": [
-      "Triad climb in G on strings 1-2-3 (G/B 4-3-3 → G/D 7-8-7 → G 12-12-10) and the nearest inversion G – Em – C – D (7-8-7, 9-8-7, 9-8-8, 7-7-5).",
+      "Triad climb in G on strings 1-2-3 (G/B 4-3-3 → G/D 7-8-7 → G 12-12-10) and the nearest inversion G/D – Em – C/E – D (7-8-7, 9-8-7, 9-8-8, 7-7-5).",
       "Then one-minute changes on **G/D (7-8-7) ↔ C/E (9-8-8)** — or the pair you carried from Level 3."
      ],
      "record": "Count"
@@ -966,6 +992,38 @@
       "Notes"
      ]
     }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "minor-cliche",
+   "label": "Minor line cliché",
+   "chords": [
+    "Am_open",
+    "Ammaj7_over_Gsharp_open",
+    "Am_over_G",
+    "D9_over_Fsharp_open"
+   ],
+   "moves": [
+    "little finger on string 6 fret 4; stop playing string 5",
+    "little finger slides down string 6 to fret 3",
+    "little finger off; thumb on string 6 fret 2"
+   ]
+  },
+  {
+   "id": "major-cliche",
+   "label": "Major line cliché",
+   "chords": [
+    "C_open",
+    "Cmaj7_open",
+    "C7_open",
+    "F_barre_E1"
+   ],
+   "moves": [
+    "lift index finger, string 2 open",
+    "index back on string 2 fret 1; little finger on string 3 fret 3",
+    "the whole hand moves to the F barre at fret 1 (the little finger's B♭ falls to A)"
    ]
   }
  ]

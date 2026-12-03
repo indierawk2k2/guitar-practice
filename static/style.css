@@ -110,13 +110,36 @@ figure.scale figcaption { margin-bottom: .3rem; }
 .scale-body { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: flex-start; }
 .scale-body > .scroll { flex: 1 1 17rem; max-width: 26rem; }
 .scale-body > .scroll .dg { width: 100%; height: auto; }
-.order { flex: 1 1 15rem; font-size: .92rem; line-height: 1.35; }
-.order-t { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 0 0 .25rem; }
-.order-t th, .order-t td { border: 0; padding: .08rem .9rem .08rem 0; vertical-align: top; white-space: nowrap; }
-.order-t th { font-size: .78rem; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--rule); white-space: normal; }
-.order-t td b { display: inline-block; min-width: .8em; }
-.order p { margin: 0 0 .25rem; }
-.order-key, .map-note { font-size: .8rem; color: var(--muted); }
+/* staged scale positions: one octave (numbers = order), whole position (solid octave, hollow rest), each with TAB */
+figure.scale.run .stage { margin: 0 0 .6rem; }
+.stage-h { margin: 0 0 .2rem; font-size: .92rem; line-height: 1.35; }
+.stage-body { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; align-items: flex-start; }
+.stage-body > .neckwrap { flex: 0 1 24rem; }
+.stage-body > .neckwrap .dg { width: 100%; height: auto; }
+.tabwrap { flex: 0 1 auto; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tabwrap .dg.tab { max-width: none; height: auto; display: block; }
+.staves { display: flex; flex-wrap: wrap; gap: 0 .25in; align-items: flex-start; }
+.tab-h { margin: .2rem 0 0; font-size: .85rem; font-weight: 700; }
+.sfoot p { margin: 0 0 .2rem; font-size: .9rem; }
+.findnote { font-size: .9rem; font-style: italic; }
+.lref { font-weight: 400; color: var(--muted); }
+.moves { list-style: none; padding: 0; margin: 2px 0 0; font-size: .85rem; line-height: 1.25; max-width: 30rem; }
+.moves li { margin: 0 0 1px; }
+.cgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 8px;
+  margin: 0 0 .6rem; align-items: stretch; }
+.cgrid .cell { min-width: 0; display: flex; }
+.cgrid .cgrp { flex: 1 1 auto; }
+@media screen and (max-width: 700px) { .cgrid { display: flex; flex-wrap: wrap; } }
+.cgrp.l { max-width: none; }
+.mk-ring, .mk-ghost { display: inline-block; width: .85em; height: .85em; border-radius: 50%; vertical-align: -1px; }
+.mk-ring { background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 3px var(--ink); margin: 0 2px; }
+.mk-ghost { border: 1.3px dashed var(--ink); }
+figure.chord.compact { width: 74px; }
+.chordbox.compact { width: 74px; }
+.cgrp.x figure.chord.compact, .cgrp.x .chordbox.compact { width: 92px; }
+.bmix.side { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: flex-start; }
+.bmix.side > * { flex: 1 1 18rem; min-width: 0; }
+.map-note { font-size: .8rem; color: var(--muted); }
 .map-note { margin: .2rem 0 0; font-style: italic; }
 .practise-box { border: 1.5px solid var(--ink); border-radius: 6px; padding: .5rem .9rem .3rem; margin: .6rem 0 1rem; }
 .practise-box h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
@@ -283,9 +306,9 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
 .bres .tgt { white-space: nowrap; }
 .writein .wl { min-height: 1.7em; }
 .back-head .legend { margin: 0 0 .4rem; }
-.xgroups, .sgroups { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 .6rem; }
 .cgrp { border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px 6px; flex: 0 1 auto; max-width: 100%; display: flex; flex-direction: column; }
-.cgrp .gnote2 { width: 0; min-width: 100%; }
+.cgrp .gnote2, .cgrp.x .moves { width: 0; min-width: 100%; }
+.glabel { line-height: 1.25; }
 .cgrp.x { border: 1.5px solid var(--ink); }
 .glabel { font-weight: 700; margin: 0 0 2px; }
 .cgrp.s .glabel { font-weight: 600; font-size: .85rem; }
@@ -361,14 +384,16 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .scale-sheet > .legend { font-size: 9.5pt; margin: 0 0 4pt; }
   .scale-sheet figure.scale { margin: 0 0 14pt; }
   .scale-sheet figure.scale figcaption { font-size: 12pt; margin-bottom: 2pt; }
-  figure.scale.run .scale-body { flex-wrap: nowrap; gap: 0 12pt; }
-  figure.scale.run .scroll { flex: 0 0 4.1in; max-width: none; }
-  .ref-sheet figure.scale.run .dg.neck, figure.scale.run .dg.neck { width: 4.1in; max-width: 4.1in; }
-  .order { font-size: 10.5pt; line-height: 1.32; }
-  .order-t th { font-size: 9pt; color: #000; }
-  .order-t td { padding: 1pt 9pt 1pt 0; }
-  .order-key { font-size: 8.5pt; }
-  .map-note { font-size: 10pt; }
+  figure.scale.run .stage-body { flex-wrap: nowrap; gap: 0 14pt; }
+  figure.scale.run .neckwrap { flex: 0 0 3.6in; max-width: none; }
+  .ref-sheet figure.scale.run .dg.neck, figure.scale.run .dg.neck { width: 3.6in; max-width: 3.6in; }
+  figure.scale.run .stage-h { font-size: 10pt; margin-bottom: 2pt; }
+  figure.scale.run .stage { margin-bottom: 6pt; break-inside: avoid; }
+  figure.scale.run .sfoot p { font-size: 10pt; margin-bottom: 1pt; }
+  .face.back figure.scale.run .sfoot p { font-size: 9pt; }
+  .face.back figure.scale.run .stage-h { font-size: 9.5pt; line-height: 1.22; }
+  .tabwrap { overflow: visible; }
+        .map-note { font-size: 10pt; }
   .song-sheet { font-size: 9.5pt; line-height: 1.32; }
   .song-sheet .song-title { font-size: 19pt; margin: 0 0 2pt; }
   .song-sheet .meta { font-size: 9.5pt; margin-bottom: 4pt; }
@@ -459,20 +484,57 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .face.front .sheet-foot { padding-top: 4pt; }
   .face.back .back-head .kicker { margin-bottom: 1pt; }
   .face.back .legend { font-size: 9pt; margin-bottom: 5pt; }
-  .face.back .xgroups { gap: 6pt 8pt; margin-bottom: 6pt; }
-  .face.back .sgroups { gap: 5pt 7pt; margin-bottom: 6pt; }
   .face.back .cgrp { padding: 2pt 6pt 4pt; break-inside: avoid; }
   .face.back .glabel { font-size: 11.5pt; }
   .face.back .cgrp.s .glabel { font-size: 9.5pt; }
-  .face.back .cgrp.x figure.chord { width: 1.14in; }
-  .face.back .cgrp.x .chordbox { width: 1.14in; }
-  .face.back .cgrp.x .cname { font-size: 13pt; }
-  .face.back .cgrp.s figure.chord { width: .78in; }
-  .face.back .cgrp.s .chordbox { width: .78in; }
-  .face.back .bscale figure.scale.run .scroll { flex: 0 0 3.5in; }
-  .face.back .bscale figure.scale.run .dg.neck { width: 3.5in; max-width: 3.5in; }
-  .face.back .bscale figure.scale:not(.run) .dg.neck { width: 100%; max-width: 7.5in; }
-  .face.back .cgrp.s .cname { font-size: 10.5pt; }
+  .face.back .cgrp.x figure.chord, .face.back .cgrp.x .chordbox { width: .92in; }
+  .face.back .cgrp.x .cname { font-size: 12pt; }
+  .face.back .cgrp.s figure.chord, .face.back .cgrp.s .chordbox { width: .72in; }
+  .face.back .cgrp.l figure.chord, .face.back .cgrp.l .chordbox { width: .76in; }
+  .face.back.dense1 .cgrp.x figure.chord, .face.back.dense1 .cgrp.x .chordbox { width: .84in; }
+  .face.back.dense1 .cgrp.s figure.chord, .face.back.dense1 .cgrp.s .chordbox { width: .66in; }
+  .face.back.dense1 .cgrp.l figure.chord, .face.back.dense1 .cgrp.l .chordbox { width: .68in; }
+  .face.back.dense2 .cgrp.x figure.chord, .face.back.dense2 .cgrp.x .chordbox { width: .76in; }
+  .face.back.dense2 .cgrp.s figure.chord, .face.back.dense2 .cgrp.s .chordbox { width: .6in; }
+  .face.back.dense2 .cgrp.l figure.chord, .face.back.dense2 .cgrp.l .chordbox { width: .6in; }
+  .face.back .cfigs { gap: 2pt 5pt; }
+  .face.back .cgrp.x.pool figure.chord, .face.back .cgrp.x.pool .chordbox { width: .72in; }
+  .face.back.dense1 .cgrp.x.pool figure.chord, .face.back.dense1 .cgrp.x.pool .chordbox { width: .66in; }
+  .face.back.dense2 .cgrp.x.pool figure.chord, .face.back.dense2 .cgrp.x.pool .chordbox { width: .6in; }
+  .face.back .cgrp.x.pool .glabel { font-size: 10.5pt; }
+  .face.back .cgrp.x.pool .cname { font-size: 10pt; }
+  .face.back .cgrid { gap: 5pt; margin-bottom: 5pt; }
+  .face.back .cgrp.l.x { border: 1.5px solid #000; }
+  .face.back .cgrp.l.x .glabel { font-size: 11.5pt; }
+  .face.back   .face.back .cgrp.l .glabel { font-size: 10.5pt; }
+  .face.back .moves { font-size: 8.8pt; line-height: 1.2; max-width: none; color: #000; }
+  .face.back .lref { font-size: 9pt; color: #000; }
+  .face.back .bscale figure.scale.run .neckwrap { flex: 0 0 3.1in; }
+  .face.back .bscale figure.scale.run .dg.neck { width: 3.1in; max-width: 3.1in; }
+  /* one scale stage + one song: the diagram with the song's bars beside it, the TAB and the number key below */
+  .face.back .bmix.side { display: grid; grid-template-columns: 3.05in 1fr; column-gap: .22in;
+    grid-template-areas: "cap song" "sh song" "neck song" "neck tab" "neck foot"; align-items: start;
+    grid-template-rows: auto auto auto auto 1fr; }
+  .face.back .bmix.side figure.scale.run .dg.neck { width: 3.05in; max-width: 3.05in; }
+  .face.back .bmix.side-position { grid-template-areas: "cap song" "sh song" "neck song" "tab tab" "foot foot";
+    grid-template-rows: auto auto 1fr auto auto; }
+  .face.back .bmix.side > .bscale, .face.back .bmix.side figure.scale.run, .face.back .bmix.side .stage,
+  .face.back .bmix.side .stage-body { display: contents; }
+  .face.back .bmix.side figcaption { grid-area: cap; }
+  .face.back .bmix.side .stage-h { grid-area: sh; }
+  .face.back .bmix.side .neckwrap { grid-area: neck; }
+  .face.back .bmix.side .tabwrap { grid-area: tab; margin-top: 3pt; }
+  .face.back .bmix.side .sfoot { grid-area: foot; margin-top: 3pt; }
+  .face.back .bmix.side > .bsong { grid-area: song; }
+  .face.back .bmix.side .strips { columns: 1; }
+  .face.back .bsongs { display: flex; gap: 0 .22in; align-items: flex-start; }
+  .face.back .bsongs > .bsong { flex: 1 1 0; min-width: 0; }
+  .face.back .bsongs:not(.n1) .strips { columns: 1; }
+  .face.back .bscale figure.scale.run .stage-body { flex-wrap: nowrap; gap: 0 .2in; }
+  .tab-h { font-size: 9pt; margin: 2pt 0 0; }
+  .face.back .bscale figure.scale:not(.run) .dg.neck { width: 5.6in; max-width: 100%; }
+  .face.back .cgrp.s .cname, .face.back .cgrp.l .cname { font-size: 10pt; }
+  .face.back .cname.long { font-size: 8.5pt; }
   .face.back .gnote2 { font-size: 9.5pt; line-height: 1.22; max-width: 4.6in; }
   .face.back .cgrp.s .gnote2 { font-size: 8.5pt; line-height: 1.15; }
   .face.back .bscale figure.scale { margin: 0 0 6pt; }

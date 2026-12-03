@@ -76,6 +76,15 @@ A standing requirement for every level, new or revised (details in
 - Every block says what to play, how (strum/picking), how fast (metronome), for
   how long, and what to record.
 - No abbreviations for song names.
+- Every chord named on a sheet's front is drawn on its back, open chords the
+  player already knows included (`build.py` fails otherwise). The one
+  exemption is a block whose exercise is finding the shapes (`find_chords`),
+  and the sheet says so.
+- One-finger exercises (colour lines, shape-family walks, line clichés) show
+  which finger moves: the chords in playing order with the moving finger
+  ringed, and a one-line caption per change checked against the fingerings.
+- Scales show the play order explicitly: degree numbers in the dots and the
+  route as TAB, one octave first (stage 1), the whole position after (stage 2).
 
 Song picks come from the player's own mixes (`/Volumes/Music Drive/Mixes`,
 one `.m3u8` per mix; the drive is usually unplugged) and their album index in
