@@ -90,10 +90,19 @@ def build_pdfs():
     errors = []
     try:
         for lv in proj.levels.values():
+            errors += check_sheets(browser, w, lv)
             target = os.path.join(out_dir, lv["id"] + ".pdf")
             pdf.print_pdf(browser, os.path.join(SITE, "practice", lv["id"] + ".html"), target)
             print("  %s  (%d pages)" % (os.path.relpath(target, ROOT), pdf.page_count(target)))
-            errors += check_sessions(browser, w, lv)
+            for n in range(1, len(lv["week_plan"]) + 1):
+                name = "%s-week-%d" % (lv["id"], n)
+                target = os.path.join(out_dir, name + ".pdf")
+                pdf.print_pdf(browser, os.path.join(SITE, "practice", name + ".html"), target)
+                k = pdf.page_count(target)
+                print("  %s  (%d pages)" % (os.path.relpath(target, ROOT), k))
+                if k != 2 * len(lv["sessions"]):
+                    errors.append("%s week %d prints on %d pages (must be %d: a front and a back per session)"
+                                  % (lv["where"], n, k, 2 * len(lv["sessions"])))
         for s in proj.songs.values():
             target = os.path.join(out_dir, "song-%s.pdf" % s["id"])
             pdf.print_pdf(browser, os.path.join(SITE, "songs", s["id"] + ".html"), target)
@@ -107,34 +116,39 @@ def build_pdfs():
     if errors:
         for e in errors:
             print("  ERROR " + e, file=sys.stderr)
-        print("\nPDF check failed: shorten the text of the sessions above.", file=sys.stderr)
+        print("\nPDF check failed: shorten the sheets above (see AUTHORING.md, \"Fitting a sheet\").", file=sys.stderr)
         sys.exit(1)
     shutil.copytree(out_dir, os.path.join(SITE, "pdf"))
     print("OK  PDFs in out/pdf/ and copied to site/pdf/")
 
 
-def check_sessions(browser, w, lv):
-    """Every session must print on exactly one Letter page."""
+def check_sheets(browser, w, lv):
+    """The cover and the month-at-a-glance page are one page each (so week 1 Session A's front is page 3, an odd,
+    right-hand page), and every session sheet prints as exactly two pages: one front, one back."""
     tmp_html = os.path.join(SITE, "practice", ".check-%s.html" % lv["id"])
-    tmp_pdf = os.path.join(OUT, "check", lv["id"] + "-sessions.pdf")
+    tmp_pdf = os.path.join(OUT, "check", lv["id"] + "-sheets.pdf")
     errors = []
 
-    def pages_for(sessions_body):
+    def pages_for(body):
         with open(tmp_html, "w", encoding="utf-8") as fh:
-            fh.write(layout(w.site, "check", sessions_body, 1, "practice", "wide packet"))
+            fh.write(layout(w.site, "check", body, 1, "practice", "wide packet"))
         pdf.print_pdf(browser, tmp_html, tmp_pdf)
         return pdf.page_count(tmp_pdf)
 
     try:
-        n = pages_for(w.level_body(lv, sessions_only=True))
-        if n != len(lv["sessions"]):
-            kicker = "Level %d" % lv["number"]
-            for s in lv["sessions"]:
-                k = pages_for(w.session_sheet(lv, s, kicker))
-                if k != 1:
-                    errors.append("%s session %s prints on %d pages (must be 1)" % (lv["where"], s["name"], k))
+        n = pages_for(w.front_matter(lv))
+        if n != 2:
+            errors.append("%s: the cover and the month at a glance print on %d pages (must be 2: one each)" % (lv["where"], n))
+        n = pages_for(w.sheets(lv))
+        if n != 2 * len(lv["sheets"]):
+            for sh in lv["sheets"]:
+                for face in ("front", "back"):
+                    k = pages_for(w.sheets(lv, only=(sh["week"], sh["session"], face)))
+                    if k != 1:
+                        errors.append("%s week %d session %s: the %s prints on %d pages (must be 1)"
+                                      % (lv["where"], sh["week"], sh["session"], face, k))
             if not errors:
-                errors.append("%s: sessions print on %d pages instead of %d" % (lv["where"], n, len(lv["sessions"])))
+                errors.append("%s: the sheets print on %d pages instead of %d" % (lv["where"], n, 2 * len(lv["sheets"])))
     finally:
         if os.path.exists(tmp_html):
             os.remove(tmp_html)

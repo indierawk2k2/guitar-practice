@@ -15,6 +15,7 @@ from . import theory as T
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 SESSION_MINUTES = 45
 SESSION_NAMES = ["A", "B", "C", "D"]
+WEEKS_PLANNED = 4  # every level is planned as four weeks; weeks 5-6 repeat week 4
 
 
 class Report:
@@ -119,23 +120,47 @@ SCHEMAS = {
         "chords": (False, _t_strlist), "scales": (False, _t_strlist),
         "songs": (False, _t_strlist), "weeks": (False, _t_int), "sample": (False, _t_bool),
         "status": (False, _t_str), "reading": (False, _t_list), "song_plan": (False, _t_str),
-        "week_plan": (False, _t_list), "chord_groups": (False, _t_list),
+        "week_plan": (True, _t_list), "chord_groups": (False, _t_list), "lines": (False, _t_list),
         "stuck": (False, _t_str), "skip_ahead": (False, _t_str), "checkin": (False, _t_strlist),
     },
     "reading": {"chapter": (True, _t_str), "note": (False, _t_str)},
-    "week": {"chords": (True, _t_str), "fretboard": (True, _t_str), "song": (True, _t_str),
-             "tempo": (False, _t_str)},
+    # one week of the level: the literal content its four session sheets are resolved with
+    "week": {"theme": (False, _t_str), "pairs": (True, _t_list), "scale": (False, _t_str),
+             "key_chords": (False, _t_str), "songs": (False, _t_list), "vars": (False, _t_dict)},
+    "pair": {"chords": (False, _t_strlist), "label": (False, _t_str), "join": (False, _t_str),
+             "anchor": (False, _t_str), "how": (False, _t_str), "song": (False, _t_str),
+             "loop": (False, _t_str), "where": (False, _t_str),
+             "weakest": (False, _t_strlist), "pool": (False, _t_list), "random": (False, _t_strlist)},
+    "week_song": {"song": (True, _t_str), "sections": (False, _t_strlist), "tempo": (False, _t_int),
+                  "record": (False, _t_bool), "note": (False, _t_str)},
+    "line": {"id": (True, _t_str), "label": (False, _t_str), "chords": (True, _t_strlist),
+             "note": (False, _t_str)},
     "drill": {"id": (True, _t_str), "title": (True, _t_str), "instructions": (True, _t_str),
-              "chords": (False, _t_strlist), "scales": (False, _t_strlist),
+              "step": (False, _t_str), "chords": (False, _t_strlist), "scales": (False, _t_strlist),
               "metronome": (False, _t_int_or_dict)},
-    "benchmark": {"name": (True, _t_str), "target": (True, _t_str)},
+    "benchmark": {"name": (True, _t_str), "target": (True, _t_str), "chords": (False, _t_strlist),
+                  "label": (False, _t_str), "scale": (False, _t_str),
+                  "anchor": (False, _t_str)},
     "session": {"name": (True, _t_str), "title": (True, _t_str), "focus": (False, _t_str),
                 "blocks": (True, _t_list)},
     "block": {"minutes": (True, _t_int), "title": (True, _t_str),
-              "instructions": (True, _t_str_or_list), "chords": (False, _t_strlist),
-              "scales": (False, _t_strlist), "songs": (False, _t_strlist),
-              "drill": (False, _t_str), "metronome": (False, _t_int_or_dict),
-              "record": (False, _t_str)},
+              "instructions": (False, _t_str_or_list), "steps": (False, _t_list),
+              "pairs": (False, _t_list), "shapes": (False, _t_strlist), "lines": (False, _t_strlist),
+              "scale": (False, _t_str), "song": (False, _t_any), "sections": (False, _t_strlist),
+              "show": (False, _t_str), "benchmarks": (False, _t_list), "drill": (False, _t_str),
+              "metronome": (False, _t_any), "record": (False, _t_str),
+              "record_each": (False, _t_bool), "target": (False, _t_str),
+              "writein": (False, _t_strlist), "answer": (False, _t_str), "weeks": (False, _t_dict)},
+    "block_override": {"minutes": (False, _t_int), "title": (False, _t_str),
+              "instructions": (False, _t_str_or_list), "steps": (False, _t_list),
+              "pairs": (False, _t_list), "shapes": (False, _t_strlist), "lines": (False, _t_strlist),
+              "scale": (False, _t_str), "song": (False, _t_any), "sections": (False, _t_strlist),
+              "show": (False, _t_str), "benchmarks": (False, _t_list), "drill": (False, _t_str),
+              "metronome": (False, _t_any), "record": (False, _t_str),
+              "record_each": (False, _t_bool), "target": (False, _t_str),
+              "writein": (False, _t_strlist), "answer": (False, _t_str)},
+    "step": {"text": (False, _t_str), "drill": (False, _t_str), "count": (False, _t_str),
+             "if": (False, _t_str), "weeks": (False, _t_list)},
     "metronome": {"start": (False, _t_int), "target": (False, _t_int)},
 }
 
@@ -843,6 +868,8 @@ def _metronome(v, where, rep):
 
 
 def normalize_level(raw, rel, rep):
+    """Shape checks for a level. The session templates are expanded into the per-week
+    sheets (and cross-checked against chords, songs and scales) by engine/sheets.py."""
     where = _where(rel, "level", raw)
     if not check_fields(raw, "level", where, rep):
         return None
@@ -862,11 +889,36 @@ def normalize_level(raw, rel, rep):
     lv["reading"] = reading
     plan = []
     for n, w in enumerate(raw.get("week_plan", [])):
-        if check_fields(w, "week", "%s week_plan #%d" % (where, n + 1), rep):
-            plan.append(dict(w, tempo=w.get("tempo", "")))
+        ww = "%s week %d" % (where, n + 1)
+        if not check_fields(w, "week", ww, rep):
+            continue
+        w = dict(w)
+        pairs = []
+        for pn, p in enumerate(w["pairs"]):
+            if check_fields(p, "pair", "%s pair %d" % (ww, pn + 1), rep):
+                pairs.append(dict(p))
+        w["pairs"] = pairs
+        songs = []
+        for sn, ws in enumerate(w.get("songs", [])):
+            if check_fields(ws, "week_song", "%s song #%d" % (ww, sn + 1), rep):
+                songs.append(dict(ws))
+        w["songs"] = songs
+        w.setdefault("vars", {})
+        for k, v in w["vars"].items():
+            if not isinstance(v, str):
+                rep.error(ww, "vars['%s'] must be a string" % k)
+        plan.append(w)
     lv["week_plan"] = plan
-    if plan and len(plan) > lv["weeks"]:
-        rep.error(where, "week_plan has %d rows but the level has only %d weeks" % (len(plan), lv["weeks"]))
+    if len(plan) != WEEKS_PLANNED:
+        rep.error(where, "week_plan must have exactly %d weeks (one session sheet per week and session); got %d"
+                  % (WEEKS_PLANNED, len(plan)))
+    if lv["weeks"] < WEEKS_PLANNED:
+        rep.error(where, "weeks (log rows) must be at least %d" % WEEKS_PLANNED)
+    lines = []
+    for n, ln in enumerate(raw.get("lines", [])):
+        if check_fields(ln, "line", "%s lines #%d" % (where, n + 1), rep):
+            lines.append({"id": ln["id"], "label": ln.get("label", ""), "chords": ln["chords"], "note": ln.get("note", "")})
+    lv["lines"] = lines
     groups = []
     for n, g in enumerate(raw.get("chord_groups", [])):
         if check_fields(g, "voicing_group", "%s chord_groups #%d" % (where, n + 1), rep):
@@ -881,11 +933,14 @@ def normalize_level(raw, rel, rep):
         d["metronome"] = _metronome(d.get("metronome"), dw, rep)
         d.setdefault("chords", [])
         d.setdefault("scales", [])
+        d.setdefault("step", "")
         drills.append(d)
     lv["drills"] = drills
     benches = []
     for n, b in enumerate(raw.get("benchmarks", [])):
         if check_fields(b, "benchmark", "%s benchmark #%d" % (where, n + 1), rep):
+            b = dict(b)
+            b.setdefault("chords", [])
             benches.append(b)
     lv["benchmarks"] = benches
     sessions = []
@@ -902,33 +957,38 @@ def normalize_level(raw, rel, rep):
             b = dict(b)
             if b["minutes"] <= 0:
                 rep.error(bw, "minutes must be positive")
-            if isinstance(b["instructions"], list):
-                if not all(isinstance(x, str) for x in b["instructions"]):
-                    rep.error(bw, "instructions list must contain only strings")
-                    continue
-            else:
-                b["instructions"] = [b["instructions"]]
-            b["metronome"] = _metronome(b.get("metronome"), bw, rep)
-            for k in ("chords", "scales", "songs"):
-                b.setdefault(k, [])
-            blocks.append(b)
-        total = sum(b["minutes"] for b in blocks)
-        if total != SESSION_MINUTES:
-            rep.error(sw, "blocks add up to %d minutes; a session must be exactly %d (%s)" % (
-                total, SESSION_MINUTES, " + ".join(str(b["minutes"]) for b in blocks)))
-        text = sum(len(" ".join(b["instructions"])) + len(b["title"]) for b in blocks)
-        if len(blocks) > 8:
-            rep.warn(sw, "%d blocks; more than 8 rarely fits on one printed page" % len(blocks))
-        if text > 1500:
-            rep.warn(sw, "about %d characters of text; over ~1500 may not fit on one printed page "
-                     "(`python3 build.py pdf` checks this exactly)" % text)
+            ok = True
+            for wk, ov in b.get("weeks", {}).items():
+                if not check_fields(ov, "block_override", "%s weeks['%s']" % (bw, wk), rep):
+                    ok = False
+                elif week_keys(wk) is None:
+                    rep.error(bw, "weeks key '%s' must be a week number, a range like '3-4' or a list like '1,3'" % wk)
+                    ok = False
+            if ok:
+                blocks.append(b)
         sessions.append({"name": sraw["name"], "title": sraw["title"],
                          "focus": sraw.get("focus", ""), "blocks": blocks})
     got = [s["name"] for s in sessions]
     if got != SESSION_NAMES:
         rep.error(where, "sessions must be exactly A, B, C, D in that order; got %s" % (", ".join(got) or "none"))
     lv["sessions"] = sessions
+    lv["sheets"] = []  # filled in by sheets.resolve_level once every chord, song and scale is loaded
     return lv
+
+
+def week_keys(key):
+    """'3' -> [3]; '3-4' -> [3, 4]; '1,3' -> [1, 3]; anything else -> None."""
+    out = []
+    for part in str(key).split(","):
+        part = part.strip()
+        m = re.match(r"^(\d+)(?:-(\d+))?$", part)
+        if not m:
+            return None
+        a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+        if not 1 <= a <= b <= WEEKS_PLANNED:
+            return None
+        out += list(range(a, b + 1))
+    return out
 
 
 # ------------------------------------------------------------------ project
@@ -1016,8 +1076,8 @@ class Project:
                 if ch and [T.pc(x) for x in ch["tuning"]] != [T.pc(x) for x in s["tuning"]]:
                     self.rep.error(s["where"], "chord '%s' is for tuning %s but the song is in %s"
                                    % (cid, " ".join(ch["tuning"]), " ".join(s["tuning"])))
+        from . import sheets  # noqa: E402  (sheets imports this module)
         for lv in self.levels.values():
-            drill_ids = {d["id"] for d in lv["drills"]}
             for d in lv["drills"]:
                 for c in d["chords"]:
                     self.ref("chord", c, "%s drill '%s'" % (lv["where"], d["id"]))
@@ -1029,32 +1089,38 @@ class Project:
             for g in lv["chord_groups"]:
                 for i in g["chords"]:
                     self.ref("chord", i, "%s chord_groups '%s'" % (lv["where"], g["label"]))
-            for s in lv["sessions"]:
-                for bn, b in enumerate(s["blocks"]):
-                    bw = "%s session %s block #%d '%s'" % (lv["where"], s["name"], bn + 1, b["title"])
-                    for k, kind in (("chords", "chord"), ("scales", "scale"), ("songs", "song")):
-                        for i in b[k]:
-                            self.ref(kind, i, bw)
-                    if b.get("drill") and b["drill"] not in drill_ids:
-                        self.rep.error(bw, "unknown drill id '%s' (this level defines: %s)" % (b["drill"], ", ".join(sorted(drill_ids)) or "none"))
+            sheets.resolve_level(self, lv)
 
     def level_refs(self, lv):
         """Chord/scale/song ids for a level's reference pages: the level's own
-        lists first (chord_groups, then chords), then everything its blocks and
-        drills mention, de-duplicated. Song chords are not added: every song
-        chart in the packet prints its own chord row."""
+        lists first (chord_groups, then chords), then everything its sheets and
+        drills name, de-duplicated. Song chords are not added: every song chart
+        in the packet prints its own chord row."""
+        ids = {"chords": [i for g in lv["chord_groups"] for i in g["chords"]] + list(lv.get("chords", [])),
+               "scales": list(lv.get("scales", [])), "songs": list(lv.get("songs", []))}
+        for d in lv["drills"]:
+            ids["chords"] += d.get("chords", [])
+            ids["scales"] += d.get("scales", [])
+        for sh in lv["sheets"]:
+            for b in sh["blocks"]:
+                for p in b["pairs"]:
+                    for g in p["groups"]:
+                        ids["chords"] += g["ids"]
+                ids["chords"] += b["shapes"]
+                for ln in b["lines"]:
+                    ids["chords"] += ln["chords"]
+                for _, bm in b["benchmarks"]:
+                    ids["chords"] += bm["chords"]
+                    if bm.get("scale"):
+                        ids["scales"].append(bm["scale"])
+                if b["scale"]:
+                    ids["scales"].append(b["scale"])
+                if b["song"]:
+                    ids["songs"].append(b["song"]["id"])
         out = {}
-        for k in ("chords", "scales", "songs"):
-            ids = [i for g in lv["chord_groups"] for i in g["chords"]] if k == "chords" else []
-            ids += list(lv.get(k, []))
-            for d in lv["drills"]:
-                ids += d.get(k, []) if k != "songs" else []
-            for s in lv["sessions"]:
-                for b in s["blocks"]:
-                    ids += b[k]
-            store = {"chords": self.chords, "scales": self.scales, "songs": self.songs}[k]
+        for k, store in (("chords", self.chords), ("scales", self.scales), ("songs", self.songs)):
             seen = []
-            for i in ids:
+            for i in ids[k]:
                 if i in store and i not in seen:
                     seen.append(i)
             out[k] = seen

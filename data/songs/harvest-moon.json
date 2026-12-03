@@ -7,6 +7,7 @@
   "role": "core",
   "mix": false,
   "confidence": "high",
+  "tempo": 110,
   "key": "D",
   "tuning": "D A D G B E",
   "feel": "Brushed strum, about 110 bpm (estimate)",

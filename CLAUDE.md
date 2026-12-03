@@ -62,6 +62,21 @@ practice log, or just notes), do this:
 3. Add any new chords, scales, songs or chapters the revision needs, rebuild,
    check the PDF packet page by page, commit and push.
 
+### Packet design rules
+
+A standing requirement for every level, new or revised (details in
+`AUTHORING.md` §6):
+
+- One self-contained sheet per session per week (16 per level): instructions
+  on the front, every diagram that session needs on the back.
+- The exact chord transitions are named in large bold type at the start of
+  each chord-change block.
+- No "see page X" and no "this week's …" on a sheet: the week's pairs, scale,
+  section and tempo are written out literally (the engine resolves templates).
+- Every block says what to play, how (strum/picking), how fast (metronome), for
+  how long, and what to record.
+- No abbreviations for song names.
+
 Song picks come from the player's own mixes (`/Volumes/Music Drive/Mixes`,
 one `.m3u8` per mix; the drive is usually unplugged) and their album index in
 `~/iPodOS/Research/rerip-priority.csv`, plus the Beatles and Radiohead.

@@ -2,7 +2,6 @@
  "id": "level-03",
  "number": 3,
  "title": "Triads and inversions",
- "status": "First draft, written before you started Level 1. Before printing, re-tune it from your Level 2 check-in sheet and practice log: pairs, targets and tempos are best guesses.",
  "summary": "Three-note chords on the top strings: every major and minor triad in its three inversions on strings 1-2-3 (and the major ones on 2-3-4). Triads turn slash chords into something you can read, give you a second, higher voicing for every chord you know, and let a bass line move under a held chord. Street Spirit trains an even arpeggio over one-finger figure changes; While My Guitar Gently Weeps walks its bass down under Am and moves to A major for the bridge.",
  "goals": [
   "Play any major or minor triad in all three inversions on strings 1-2-3, and major triads on 2-3-4, from the chord name.",
@@ -11,6 +10,7 @@
   "While My Guitar Gently Weeps with the record, the descending bass clean.",
   "A natural minor (fret 5) and A minor pentatonic box 1 in eighths at 100; the seven triads of G up strings 1-2-3."
  ],
+ "status": "First draft, written before you started Level 1. Before printing, re-tune it from your Level 2 check-in sheet and practice log: pairs, targets and tempos are best guesses.",
  "reading": [
   {
    "chapter": "triads-and-inversions",
@@ -39,28 +39,233 @@
  "weeks": 6,
  "week_plan": [
   {
-   "chords": "**1** G triad climb on 1-2-3: G/B 4-3-3 → G/D 7-8-7 → G 12-12-10 · **2** the Gm climb: 3-3-3 → 7-8-6 → 12-11-10 · **3** Am → Asus4 → Am → Asus2 (Street Spirit figure 1)",
-   "fretboard": "A minor pentatonic box 1, with the Am E-shape barre inside it",
-   "song": "Street Spirit: figure 1 and the intro",
-   "tempo": "SS 83 (60%) · WMGGW 70 (60%)"
+   "theme": "Triad climbs on strings 1-2-3; Street Spirit's figure 1",
+   "pairs": [
+    {
+     "chords": [
+      "G_tri123_inv1",
+      "G_tri123_inv2",
+      "G_tri123_root"
+     ],
+     "label": "G triad climb: G/B → G/D → G (strings 1-2-3)",
+     "anchor": "The finger on string 1 guides: G/B 3 (index) → G/D 7 → G 10; the shape changes, the top note climbs B → D → G."
+    },
+    {
+     "chords": [
+      "Gm_tri123_inv1",
+      "Gm_tri123_inv2",
+      "Gm_tri123_root"
+     ],
+     "label": "Gm climb: 3-3-3 → 7-8-6 → 12-11-10"
+    },
+    {
+     "chords": [
+      "Am_open",
+      "Asus4_open",
+      "Am_open",
+      "Asus2_open"
+     ],
+     "song": "street-spirit",
+     "loop": "[1/4] Am | Asus4 | Am | Asus2",
+     "where": "Street Spirit, figure 1",
+     "anchor": "Am stays fretted; only string 3 moves: little finger on fret 3 (Asus4), then lift the middle (Asus2)."
+    }
+   ],
+   "scale": "A_minor_pent_pos1",
+   "key_chords": "A minor pentatonic box 1 (A C D E G), with the Am E-shape barre at fret 5 inside it",
+   "vars": {
+    "scale_note": "Box 1: play the Am barre at fret 5 (577555) first — the box sits around it."
+   },
+   "songs": [
+    {
+     "song": "street-spirit",
+     "sections": [
+      "Figure 1 (Am)",
+      "Intro"
+     ],
+     "tempo": 83
+    },
+    {
+     "song": "while-my-guitar-gently-weeps",
+     "sections": [
+      "Verse a"
+     ],
+     "tempo": 70
+    }
+   ]
   },
   {
-   "chords": "**1** G/D (7-8-7) ↔ C/E (9-8-8): string 2 stays at fret 8 · **2** Em → Em7 → C/E → Em (figure 2) · **3** C → Cadd9 → C → Cmaj7 (figure 3)",
-   "fretboard": "A natural minor, fret 5; then in 3rds",
-   "song": "Street Spirit: verse (Am Em C)",
-   "tempo": "SS 97 (70%) → 110 (80%)"
+   "theme": "Triads around a held note; Street Spirit's figures 2 and 3",
+   "pairs": [
+    {
+     "chords": [
+      "G_tri123_inv2",
+      "C_over_E_tri123_8"
+     ],
+     "anchor": "The string-2 note at fret 8 stays (G/D 7-8-7 → C/E 9-8-8): strings 3 and 1 move up two frets around it."
+    },
+    {
+     "chords": [
+      "Em_open_arp",
+      "Em7_open_arp",
+      "C_over_E_open_arp",
+      "Em_open_arp"
+     ],
+     "song": "street-spirit",
+     "loop": "[1/4] Em | Em7 | C/E | Em",
+     "where": "Street Spirit, figure 2",
+     "anchor": "The bass E (open string 6) and string 4 fret 2 stay; only the string-2 note moves: open → fret 3 → fret 1 → open."
+    },
+    {
+     "chords": [
+      "C_open",
+      "Cadd9_open_x32030",
+      "C_open",
+      "Cmaj7_open"
+     ],
+     "song": "street-spirit",
+     "loop": "[1/4] C | Cadd9 | C | Cmaj7",
+     "where": "Street Spirit, figure 3",
+     "anchor": "C stays fretted except the string-2 note: index off and little finger on string 2 fret 3 (Cadd9); back; lift the index (Cmaj7)."
+    }
+   ],
+   "scale": "A_natural_minor_pos5",
+   "key_chords": "A natural minor at fret 5 (A B C D E F G); then in 3rds",
+   "vars": {
+    "scale_note": "A natural minor, fret 5, then in 3rds."
+   },
+   "songs": [
+    {
+     "song": "street-spirit",
+     "sections": [
+      "Verse"
+     ],
+     "tempo": 97,
+     "note": "→ 110 when clean"
+    },
+    {
+     "song": "while-my-guitar-gently-weeps",
+     "sections": [
+      "Verse a"
+     ],
+     "tempo": 70
+    }
+   ]
   },
   {
-   "chords": "**1** Am/F♯ (thumb, 2x2210) ↔ Fmaj7 · **2** Am → Am/G → Am/F♯ → Fmaj7 (bass walks down) · **3** G triads on strings 2-3-4: 5-4-3 → 9-7-8 → 12-12-12",
-   "fretboard": "G major whole neck: the seven triads of G up strings 1-2-3",
-   "song": "WMGGW: verses a and b",
-   "tempo": "WMGGW 81 (70%) · SS 124 (90%)"
+   "theme": "The bass walks under a held Am; triads on strings 2-3-4",
+   "pairs": [
+    {
+     "chords": [
+      "Am_over_Fsharp",
+      "Fmaj7_open"
+     ],
+     "song": "while-my-guitar-gently-weeps",
+     "loop": "Am/F# | Fmaj7",
+     "where": "While My Guitar Gently Weeps, verse bars 3–4",
+     "anchor": "Am's top fingers stay down; the thumb lets go of string 6 fret 2 and the ring lands on string 4 fret 3."
+    },
+    {
+     "chords": [
+      "Am_open",
+      "Am_over_G",
+      "Am_over_Fsharp",
+      "Fmaj7_open"
+     ],
+     "song": "while-my-guitar-gently-weeps",
+     "loop": "Am | Am/G | Am/F# | Fmaj7",
+     "where": "While My Guitar Gently Weeps, verse bars 1–4",
+     "anchor": "The Am fingers never move; only the bass walks down string 6 (G at fret 3, F♯ at fret 2 with the thumb) into Fmaj7."
+    },
+    {
+     "chords": [
+      "G_tri234_root",
+      "G_tri234_inv1",
+      "G_tri234_inv2"
+     ],
+     "label": "G triads on strings 2-3-4: 5-4-3 → 9-7-8 → 12-12-12"
+    }
+   ],
+   "scale": "G_major_neck",
+   "key_chords": "G major whole neck: the seven triads of G up strings 1-2-3",
+   "vars": {
+    "scale_note": "The triads of G up strings 1-2-3 (the key-triads list below)."
+   },
+   "songs": [
+    {
+     "song": "while-my-guitar-gently-weeps",
+     "sections": [
+      "Verse a",
+      "Verse b"
+     ],
+     "tempo": 81
+    },
+    {
+     "song": "street-spirit",
+     "sections": [
+      "all"
+     ],
+     "tempo": 124
+    }
+   ]
   },
   {
-   "chords": "**1** A → C♯m (A4) → F♯m (E2) → C♯m (bridge) · **2** Bm (A2) ↔ E · **3** your weakest benchmark pair",
-   "fretboard": "Nearest inversion: G Em C D, then Am F C G, frets 4–10",
-   "song": "WMGGW: bridge. Both songs with the record",
-   "tempo": "WMGGW 93 → record (≈116) · SS record (138)"
+   "theme": "The bridge's minor barres; your weakest pair",
+   "pairs": [
+    {
+     "chords": [
+      "A_open",
+      "Csharpm_barre_A4",
+      "Fsharpm_barre_E2",
+      "Csharpm_barre_A4"
+     ],
+     "song": "while-my-guitar-gently-weeps",
+     "loop": "A | C#m | F#m | C#m",
+     "where": "While My Guitar Gently Weeps, bridge"
+    },
+    {
+     "chords": [
+      "Bm_barre_A2",
+      "E_open"
+     ],
+     "song": "while-my-guitar-gently-weeps",
+     "loop": "Bm | % | E",
+     "where": "While My Guitar Gently Weeps, bridge bars 5–7"
+    },
+    {
+     "weakest": [
+      "G_tri123_inv2",
+      "C_over_E_tri123_8"
+     ],
+     "pool": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "scale": "A_natural_minor_pos5",
+   "key_chords": "Nearest inversion on strings 1-2-3, frets 4–10: G Em C D, then Am F C G",
+   "vars": {
+    "scale_note": "A natural minor, fret 5."
+   },
+   "songs": [
+    {
+     "song": "while-my-guitar-gently-weeps",
+     "sections": [
+      "Bridge"
+     ],
+     "tempo": 93,
+     "record": true
+    },
+    {
+     "song": "street-spirit",
+     "sections": [
+      "all"
+     ],
+     "record": true
+    }
+   ]
   }
  ],
  "chord_groups": [
@@ -119,77 +324,98 @@
   {
    "id": "one-minute",
    "title": "One-minute changes",
-   "instructions": "Timer at 1:00. One down-strum per chord, change, strum the other, as fast as you can while staying clean. Count clean landings only. Two rounds per pair; write the better count."
+   "instructions": "Timer at 1:00. One down-strum per chord, change, strum the other, as fast as you can while staying clean. Count clean landings only. Two rounds per pair; write the better count.",
+   "step": "1:00 timer, a down-strum per chord, clean landings only; best of two."
   },
   {
    "id": "air-shape",
    "title": "Air shapes",
-   "instructions": "Hand off the neck. Form the whole shape an inch above the strings, land all fingers at once, strum, check every string, lift. Ten per shape."
+   "instructions": "Hand off the neck. Form the whole shape an inch above the strings, land all fingers at once, strum, check every string, lift. Ten per shape.",
+   "step": "form it above the strings, land all fingers at once, strum, check."
   },
   {
    "id": "place-lift",
    "title": "Place and lift",
-   "instructions": "Fret the shape, relax until the fingers just touch, press again. Twenty presses, one per click at 60, no strumming."
+   "instructions": "Fret the shape, relax until the fingers just touch, press again. Twenty presses, one per click at 60, no strumming.",
+   "step": "press, relax till the fingers just touch, press again — one per click."
   },
   {
    "id": "anchor",
    "title": "Anchor hunt",
-   "instructions": "Before a new pair, say what stays (anchor), what slides along its string (guide) and what jumps. Then ten changes keeping anchors down. This level: G/D (7-8-7) ↔ C/E (9-8-8) = the string-2 note at fret 8 stays; the bass walk under Am = the Am fingers never move; triad climbs = the finger on string 1 guides."
+   "instructions": "Before a new pair, say what stays (anchor), what slides along its string (guide) and what jumps. Then ten changes keeping anchors down. This level: G/D (7-8-7) ↔ C/E (9-8-8) = the string-2 note at fret 8 stays; the bass walk under Am = the Am fingers never move; triad climbs = the finger on string 1 guides.",
+   "step": "{anchor} Then 10 slow changes keeping them down."
+  },
+  {
+   "id": "slow-motion",
+   "title": "Slow motion",
+   "instructions": "Make the change over a slow count of five, every finger moving at once on the shortest path. Watch the fingers. Five slow, then five at normal speed.",
+   "step": "the change over a count of five, all fingers at once; then ×5 at speed."
   },
   {
    "id": "change-loop",
    "title": "Change loop",
-   "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero."
+   "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero.",
+   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0). A chain: play it through."
   },
   {
    "id": "tempo-ladder",
    "title": "Tempo ladder",
-   "instructions": "One chord per bar, four down-strums (or the song's figure). Start where it is perfect (try 50). Three clean passes: +4 bpm. A miss: −8 bpm. Write the top clean tempo in today's blank."
+   "instructions": "One chord per bar, four down-strums (or the song's figure). Start where it is perfect (try 50). Three clean passes: +4 bpm. A miss: −8 bpm. Write the top clean tempo in today's blank.",
+   "step": "a bar per chord, four down-strums; 3 clean passes +4, a miss −8."
   },
   {
    "id": "eyes-closed",
    "title": "Eyes closed",
-   "instructions": "Make the change without looking; open your eyes after landing to check. Ten times."
+   "instructions": "Make the change without looking; open your eyes after landing to check. Ten times.",
+   "step": "change without looking; look only after landing."
   },
   {
    "id": "song-loop",
    "title": "Song loop",
-   "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo. Then add a bar either side. Then the whole section."
+   "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo. Then add a bar either side. Then the whole section.",
+   "step": "{loop} at {slow} bpm, in the song's rhythm, until 5 clean in a row; then a bar either side."
   },
   {
    "id": "random-pairs",
    "title": "Random pairs",
-   "instructions": "Write the 14 chord names from the chord page on scraps. Draw two, do one-minute changes, write the pair and count on the back of the sheet. Draw again."
+   "instructions": "Write the 14 chord names from the chord page on scraps. Draw two, do one-minute changes, write the pair and count on the back of the sheet. Draw again.",
+   "step": "eyes closed, point twice at the chord page. Write the pair below."
   },
   {
    "id": "triad-climb",
    "title": "Triad climb",
-   "instructions": "One triad per beat at 60, up and back, saying “first, second, root”. **G on 1-2-3:** G/B 4-3-3 → G/D 7-8-7 → G 12-12-10. **Gm:** 3-3-3 → 7-8-6 → 12-11-10. **G on 2-3-4:** G 5-4-3 → G/B 9-7-8 → G/D 12-12-12. Then move each climb: A (+2 frets), F (−2: F/A 2-1-1, F/C 5-6-5, F 10-10-8)."
+   "instructions": "One triad per beat at 60, up and back, saying “first, second, root”. **G on 1-2-3:** G/B 4-3-3 → G/D 7-8-7 → G 12-12-10. **Gm:** 3-3-3 → 7-8-6 → 12-11-10. **G on 2-3-4:** G 5-4-3 → G/B 9-7-8 → G/D 12-12-12. Then move each climb: A (+2 frets), F (−2: F/A 2-1-1, F/C 5-6-5, F 10-10-8).",
+   "step": "one triad per beat at 60, up and back, saying “first, second, root”."
   },
   {
    "id": "nearest-inversion",
    "title": "Nearest inversion",
-   "instructions": "Strings 1-2-3 only, staying within frets 4–10. **G – Em – C – D:** G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5. **Am – F – C – G:** Am/C 5-5-5 → F/C 5-6-5 → C 5-5-3 → G/B 4-3-3. One per bar at 70, then two beats each. Listen to the top note move by step."
+   "instructions": "Strings 1-2-3 only, staying within frets 4–10. **G – Em – C – D:** G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5. **Am – F – C – G:** Am/C 5-5-5 → F/C 5-6-5 → C 5-5-3 → G/B 4-3-3. One per bar at 70, then two beats each. Listen to the top note move by step.",
+   "step": "strings 3-2-1, frets 4–10: G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5; then Am/C 5-5-5 → F/C 5-6-5 → C 5-5-3 → G/B 4-3-3. A bar each at 70, then two beats each."
   },
   {
    "id": "key-triads",
    "title": "Triads up the key",
-   "instructions": "G major, all in first inversion on strings 1-2-3: G/B 4-3-3 · Am 5-5-5 · Bm 7-7-7 · C 9-8-8 · D 11-10-10 · Em 12-12-12 · F♯° 14-13-14 · G 16-15-15. One per beat, saying I ii iii IV V vi vii° I."
+   "instructions": "G major, all in first inversion on strings 1-2-3: G/B 4-3-3 · Am 5-5-5 · Bm 7-7-7 · C 9-8-8 · D 11-10-10 · Em 12-12-12 · F♯° 14-13-14 · G 16-15-15. One per beat, saying I ii iii IV V vi vii° I.",
+   "step": "first inversion on strings 3-2-1: G/B 4-3-3 · Am 5-5-5 · Bm 7-7-7 · C 9-8-8 · D 11-10-10 · Em 12-12-12 · F♯° 14-13-14 · G 16-15-15, one per beat, saying I ii iii IV V vi vii° I."
   },
   {
    "id": "bass-walk",
    "title": "Walking bass under a held chord",
-   "instructions": "Hold the top of Am (x02210) and walk the bass: Am → Am/G♯ 4x2210 → Am/G 3x2210 → Am/F♯ 2x2210 (thumb) → Fmaj7 xx3210. One per bar at 60, then two beats each. Then D xx0232 with the bass walking D – C♯ – B – A on string 5 (open D, x4, x2, x0)."
+   "instructions": "Hold the top of Am (x02210) and walk the bass: Am → Am/G♯ 4x2210 → Am/G 3x2210 → Am/F♯ 2x2210 (thumb) → Fmaj7 xx3210. One per bar at 60, then two beats each. Then D xx0232 with the bass walking D – C♯ – B – A on string 5 (open D, x4, x2, x0).",
+   "step": "hold Am's top; walk the bass: Am → Am/G♯ 4x2210 → Am/G 3x2210 → Am/F♯ 2x2210 (thumb) → Fmaj7 xx3210, a bar each at 60, then two beats each."
   },
   {
    "id": "triad-notes",
    "title": "Name the triad's notes",
-   "instructions": "For each triad in this week's pairs: pick each string alone and say its job and name (“G/B: B is the 3rd, D the 5th, G the root”). Then say the inversion: lowest note root = root position, 3rd = first, 5th = second."
+   "instructions": "For each triad in this week's pairs: pick each string alone and say its job and name (“G/B: B is the 3rd, D the 5th, G the root”). Then say the inversion: lowest note root = root position, 3rd = first, 5th = second.",
+   "step": "pick each string of each triad alone; say its name and job (root, 3rd, 5th), then the inversion (bass = root: root position; 3rd: first; 5th: second)."
   },
   {
    "id": "scale-3rds",
    "title": "Scale in 3rds",
-   "instructions": "Start on the START root and play pairs a 3rd apart, by scale step 1–♭3, 2–4, ♭3–5, 4–♭6 … (in A natural minor: A–C, B–D, C–E, D–F …). Go up until the upper note is the position's top note, then come down in 3rds from the top (C–A, B–G, A–F …) and end on the root. Quarters (one note per click) at 60 until clean, then eighths."
+   "instructions": "Start on the START root and play pairs a 3rd apart, by scale step 1–♭3, 2–4, ♭3–5, 4–♭6 … (in A natural minor: A–C, B–D, C–E, D–F …). Go up until the upper note is the position's top note, then come down in 3rds from the top (C–A, B–G, A–F …) and end on the root. Quarters (one note per click) at 60 until clean, then eighths.",
+   "step": "pairs a 3rd apart from START — A–C, B–D, C–E, D–F … — to the top; down C–A, B–G, A–F …; end on A. Quarters at 60, then eighths."
   },
   {
    "id": "make-something",
@@ -200,19 +426,36 @@
  "benchmarks": [
   {
    "name": "1 · G triad climb 1-2-3, up and back, one per beat, bpm",
-   "target": "80"
+   "target": "80",
+   "chords": [
+    "G_tri123_inv1",
+    "G_tri123_inv2",
+    "G_tri123_root"
+   ]
   },
   {
    "name": "2 · G/D (7-8-7) ↔ C/E (9-8-8), changes/min",
-   "target": "40"
+   "target": "40",
+   "chords": [
+    "G_tri123_inv2",
+    "C_over_E_tri123_8"
+   ]
   },
   {
    "name": "3 · Am/F♯ (thumb) ↔ Fmaj7, changes/min",
-   "target": "30"
+   "target": "30",
+   "chords": [
+    "Am_over_Fsharp",
+    "Fmaj7_open"
+   ]
   },
   {
    "name": "4 · C♯m (A4) ↔ F♯m (E2), changes/min",
-   "target": "35"
+   "target": "35",
+   "chords": [
+    "Csharpm_barre_A4",
+    "Fsharpm_barre_E2"
+   ]
   },
   {
    "name": "5 · Triads up the key of G (8), one per beat, bpm",
@@ -220,7 +463,8 @@
   },
   {
    "name": "6 · A natural minor, fret 5, eighths, bpm",
-   "target": "100"
+   "target": "100",
+   "scale": "A_natural_minor_pos5"
   },
   {
    "name": "7 · Street Spirit with the record: stops",
@@ -239,19 +483,56 @@
   {
    "name": "A",
    "title": "Chord day",
-   "focus": "New shapes and this week's three pairs (week plan, column 1). Pair 1 is the hard one.",
    "blocks": [
     {
      "minutes": 5,
-     "title": "Primer: today's shapes",
-     "instructions": "Triad climb in G and Gm at 60 (2 min). Then air shapes ×10 on both chords of pair 1. Carried a weak pair from Level 2? Change-loop it for the last minute.",
-     "drill": "triad-climb",
+     "title": "Primer: today's shapes and pair 1",
+     "pairs": [
+      1
+     ],
+     "shapes": [
+      "G_tri123_inv1",
+      "G_tri123_inv2",
+      "G_tri123_root",
+      "Gm_tri123_inv1",
+      "Gm_tri123_inv2",
+      "Gm_tri123_root"
+     ],
+     "steps": [
+      {
+       "drill": "triad-climb",
+       "count": "in G and Gm (2 min)"
+      },
+      {
+       "drill": "air-shape",
+       "count": "×10 on each chord of pair 1"
+      },
+      "Weak pair carried from Level 2? Change-loop it for the last minute."
+     ],
      "metronome": 60
     },
     {
      "minutes": 12,
      "title": "Pair 1: the full recipe",
-     "instructions": "Anchor hunt (say what stays, slides, jumps) → slow motion ×5 → change loop to 10 clean → tempo ladder from 50, one chord per bar. A chain of chords? Ladder the whole chain. Stop at the clock.",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "anchor"
+      },
+      {
+       "drill": "slow-motion",
+       "count": "×5"
+      },
+      {
+       "drill": "change-loop"
+      },
+      {
+       "drill": "tempo-ladder",
+       "count": "from 50"
+      }
+     ],
      "drill": "tempo-ladder",
      "metronome": {
       "start": 50,
@@ -261,125 +542,226 @@
     {
      "minutes": 8,
      "title": "Pairs 2 and 3",
-     "instructions": "Change loop to 10 clean on each, then one-minute changes: two rounds each. Write the better count.",
+     "pairs": [
+      2,
+      3
+     ],
+     "steps": [
+      {
+       "drill": "change-loop",
+       "count": "on each"
+      },
+      {
+       "drill": "one-minute",
+       "count": "on each"
+      }
+     ],
      "drill": "one-minute",
-     "record": "Pair 2 ____ / pair 3"
+     "record_each": true
     },
     {
+     "minutes": 5,
      "title": "Nearest inversion",
-     "instructions": "G – Em – C – D, then Am – F – C – G, all on strings 1-2-3 between frets 4 and 10 (frets on the drill page). One per bar.",
+     "steps": [
+      {
+       "drill": "nearest-inversion"
+      }
+     ],
      "drill": "nearest-inversion",
      "metronome": {
       "start": 60,
       "target": 90
-     },
-     "minutes": 5
+     }
     },
     {
+     "minutes": 5,
      "title": "Fretboard: name the notes",
-     "instructions": "For each triad in this week's pairs, pick each string and say its note and job (root, 3rd, 5th), then the inversion.",
-     "drill": "triad-notes",
-     "scales": [
-      "G_major_neck"
+     "scale": "G_major_neck",
+     "steps": [
+      {
+       "drill": "triad-notes",
+       "count": "on every triad in this week's pairs"
+      }
      ],
-     "minutes": 5
+     "drill": "triad-notes"
     },
     {
      "minutes": 7,
      "title": "Song: put pair 1 back in",
-     "instructions": "In this week's song section: song loop on the two bars with pair 1, then the section ×2 at this week's tempo.",
-     "songs": [
-      "street-spirit",
-      "while-my-guitar-gently-weeps"
+     "song": 1,
+     "steps": [
+      {
+       "text": "Song loop on {loop} at {slow} bpm, in the song's rhythm, until 5 clean in a row; then a bar either side.",
+       "if": "pair_song"
+      },
+      "Then {sections} ×2."
      ],
-     "drill": "song-loop"
+     "drill": "song-loop",
+     "metronome": "song",
+     "weeks": {}
     },
     {
      "minutes": 3,
      "title": "Log",
-     "instructions": "Log page: tick A, write the minutes. In Notes: the change that felt worst today."
+     "writein": [
+      "Minutes",
+      "Worst change",
+      "Notes"
+     ]
     }
    ]
   },
   {
    "name": "B",
    "title": "Fretboard day",
-   "focus": "Scales as the source of the chords: positions, 3rds, and the triads of a key (week plan, column 2).",
    "blocks": [
     {
      "minutes": 4,
-     "title": "Primer",
-     "instructions": "Air shapes ×10 on the two chords of pair 1, then the change with eyes closed ×10.",
+     "title": "Primer: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "air-shape",
+       "count": "×10 on each chord"
+      },
+      {
+       "drill": "eyes-closed",
+       "count": "×10"
+      }
+     ],
      "drill": "eyes-closed"
     },
     {
+     "minutes": 8,
      "title": "Triads on the map",
-     "instructions": "On the G major whole-neck diagram, find every G, B and D on strings 1–3 from fret 3 to 15. Each group of three neighbouring notes is a G triad: play and name its inversion.",
-     "scales": [
-      "G_major_neck"
+     "scale": "G_major_neck",
+     "steps": [
+      "On the G major map (back) find every G, B and D on strings 1–3 from fret 3 to 15.",
+      "Each group of three neighbouring notes is a G triad: play it and name its inversion."
      ],
-     "record": "Inversions found",
-     "minutes": 8
+     "record": "Inversions found"
     },
     {
-     "title": "This week's scale",
-     "instructions": "Week 1 box 1; weeks 2 and 4 A natural minor at fret 5 (week 2 in 3rds); week 3 the triads of G. Scale-page order, saying each number; one note per click at 60, then eighths on the tempo ladder.",
-     "scales": [
-      "A_minor_pent_pos1",
-      "A_natural_minor_pos5"
+     "minutes": 9,
+     "title": "Scale: {scale}",
+     "scale": "week",
+     "steps": [
+      "{v:scale_note}",
+      "One note per click at 60 in the order beside the diagram (back), alternate picking, saying the numbers.",
+      {
+       "drill": "scale-3rds",
+       "weeks": [
+        2
+       ]
+      },
+      "Then eighths, tempo ladder: three clean passes +4, a miss −8."
      ],
      "drill": "scale-3rds",
      "metronome": {
       "start": 60,
       "target": 100
      },
-     "minutes": 9
+     "weeks": {
+      "3": {
+       "steps": [
+        "{v:scale_note}",
+        {
+         "drill": "key-triads"
+        },
+        "Then eighths' worth: two triads per click, tempo ladder."
+       ]
+      }
+     }
     },
     {
-     "title": "Triads up the key",
-     "instructions": "G/B 4-3-3 up to G 16-15-15, one per beat, saying the numbers. Then I–vi–IV–V (G Em C D) using only these shapes, then with the nearest inversions instead.",
+     "minutes": 9,
+     "title": "Triads up the key of G",
+     "steps": [
+      {
+       "drill": "key-triads"
+      },
+      "Then I–vi–IV–V (G Em C D) using only these shapes; then with the nearest inversions: G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5."
+     ],
      "drill": "key-triads",
      "metronome": {
       "start": 60,
       "target": 72
-     },
-     "minutes": 9
+     }
     },
     {
+     "minutes": 12,
      "title": "Song by numbers: While My Guitar Gently Weeps",
-     "instructions": "Verse a in Am: i, i/♭7, i/6, ♭VImaj7, i, ♭VII, IV, V (Am Am/G Am/F♯ Fmaj7 Am G D E). Play it ×4 at this week's WMGGW tempo saying the numbers, then verse b, where ♭III (C) replaces IV (D).",
-     "songs": [
-      "while-my-guitar-gently-weeps"
+     "song": "while-my-guitar-gently-weeps",
+     "sections": [
+      "Verse a",
+      "Verse b"
+     ],
+     "instructions": "Verse a in Am: **i, i/♭7, i/6, ♭VImaj7, i, ♭VII, IV, V** (Am Am/G Am/F♯ Fmaj7 Am G D E). Verse b: ♭III (C) replaces IV (D).",
+     "steps": [
+      "Verse a ×4, a steady quarter-note strum, saying the numbers.",
+      "Then verse b ×2."
      ],
      "drill": "bass-walk",
-     "metronome": {
-      "start": 70,
-      "target": 116
-     },
-     "minutes": 12
+     "metronome": "song"
     },
     {
      "minutes": 3,
      "title": "Log",
-     "instructions": "Log page: tick B, write the minutes. Notes: what on the fretboard is still slow."
+     "writein": [
+      "Minutes",
+      "Still slow",
+      "Notes"
+     ]
     }
    ]
   },
   {
    "name": "C",
    "title": "Song day",
-   "focus": "Longest song block: isolate this week's hard change (pair 1), then play the section and the song in time. Weeks 1–2 Street Spirit, weeks 3–4 While My Guitar Gently Weeps.",
    "blocks": [
     {
      "minutes": 4,
-     "title": "Primer",
-     "instructions": "Place-and-lift ×20 and air shapes ×10 on the two chords of pair 1. Street Spirit weeks: 2 minutes of the picking pattern on Am alone, metronome at this week's tempo.",
-     "drill": "place-lift"
+     "title": "Primer: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "text": "Street Spirit weeks: 2 minutes of the picking pattern on Am alone (bass, then open G, open E, the moving B-string note), metronome at this week's Street Spirit tempo.",
+       "weeks": [
+        1,
+        2
+       ]
+      },
+      {
+       "drill": "place-lift",
+       "count": "×20 on each chord"
+      },
+      {
+       "drill": "air-shape",
+       "count": "×10 on each chord"
+      }
+     ],
+     "drill": "place-lift",
+     "metronome": 60
     },
     {
      "minutes": 8,
-     "title": "The hard change",
-     "instructions": "Change loop to 10 clean, then tempo ladder one chord per bar from 50.",
+     "title": "The hard change: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "change-loop"
+      },
+      {
+       "drill": "tempo-ladder",
+       "count": "from 50"
+      }
+     ],
      "drill": "change-loop",
      "metronome": {
       "start": 50,
@@ -387,90 +769,194 @@
      }
     },
     {
+     "minutes": 4,
      "title": "Fretboard: the bass line",
-     "instructions": "Read this week's section. Play only the lowest note of every chord, in time, one per bar, naming it — that is the bass line you are holding up.",
-     "scales": [
-      "A_natural_minor_pos5"
-     ],
-     "minutes": 4
+     "song": 1,
+     "steps": [
+      "Read {sections} on the back. Play only the lowest note of every chord, in time, one per bar, naming it — the bass line you are holding up."
+     ]
     },
     {
      "minutes": 18,
-     "title": "This week's song",
-     "instructions": "Song loop round the hard change (5 min). The week's section ×3 at this week's tempo. Then the whole form without stopping — fumble through. Weeks 3–4: the last 5 minutes with the record.",
-     "songs": [
-      "street-spirit",
-      "while-my-guitar-gently-weeps"
+     "title": "This week's song: {song1}",
+     "song": 1,
+     "show": "all",
+     "steps": [
+      {
+       "text": "Song loop (5 min) on {loop} at {slow} bpm, until 5 clean in a row; then a bar either side.",
+       "if": "pair_song"
+      },
+      "{sections} ×3.",
+      "Then the whole song without stopping — fumble through."
      ],
      "drill": "song-loop",
-     "metronome": {
-      "start": 70,
-      "target": 138
-     },
-     "record": "Stops in the whole form"
+     "metronome": "song",
+     "record": "Stops in the whole song",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        {
+         "text": "Song loop (5 min) on {loop} at {slow} bpm, until 5 clean in a row; then a bar either side.",
+         "if": "pair_song"
+        },
+        "{sections} ×3.",
+        "Then the whole song without stopping; the last 5 minutes with the record."
+       ]
+      }
+     }
     },
     {
      "minutes": 8,
-     "title": "The other core song",
-     "instructions": "Once through at this week's tempo for it. Mark any bar that broke and give it one song loop.",
-     "songs": [
-      "while-my-guitar-gently-weeps",
-      "street-spirit"
-     ]
+     "title": "The other core song: {song2}",
+     "song": 2,
+     "show": "all",
+     "steps": [
+      "Once through. Mark any bar that broke on the back and give it one song loop (10 bpm slower, 5 clean)."
+     ],
+     "metronome": "song",
+     "weeks": {
+      "4": {
+       "steps": [
+        "Once through with the record. Mark any bar that broke on the back and give it one song loop."
+       ],
+       "metronome": null
+      }
+     }
     },
     {
      "minutes": 3,
      "title": "Log",
-     "instructions": "Log page: tick C, write the minutes. Notes: the bar where you stopped, if any."
+     "writein": [
+      "Minutes",
+      "Stopped at",
+      "Notes"
+     ]
     }
    ]
   },
   {
    "name": "D",
    "title": "Mix and measure",
-   "focus": "Short versions of everything, the benchmarks with numbers, one review from Level 2, and five minutes of your own music.",
    "blocks": [
     {
      "minutes": 3,
      "title": "Primer",
-     "instructions": "Air shapes ×5 on every chord in benchmarks 2–4. The tests are taken cold.",
+     "shapes": [
+      "G_tri123_inv2",
+      "C_over_E_tri123_8",
+      "Am_over_Fsharp",
+      "Fmaj7_open",
+      "Csharpm_barre_A4",
+      "Fsharpm_barre_E2"
+     ],
+     "steps": [
+      {
+       "drill": "air-shape",
+       "count": "×5 on each chord, nothing more (the tests are taken cold)"
+      }
+     ],
      "drill": "air-shape"
     },
     {
      "minutes": 12,
      "title": "Benchmarks",
-     "instructions": "One-minute changes, one round each: **2** G/D 7-8-7 ↔ C/E 9-8-8 · **3** Am/F♯ ↔ Fmaj7 · **4** C♯m ↔ F♯m. Tempo ladder from 60 for **1** the G triad climb, **5** triads up the key and **6** A natural minor in eighths. Write all six numbers in the log.",
-     "drill": "one-minute",
-     "scales": [
-      "A_natural_minor_pos5"
-     ]
+     "benchmarks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "steps": [
+      "**One-minute changes, 2, 3 and 4:** one round each, cold; a down-strum per chord, clean landings only.",
+      "**Tempo ladders** from 60 (three clean passes +4, a miss −8) for 1 the G triad climb, 5 triads up the key of G (8 shapes, one per beat) and 6 A natural minor in eighths (diagram on the back)."
+     ],
+     "drill": "one-minute"
     },
     {
      "minutes": 5,
      "title": "Review from Level 2",
-     "instructions": "One-minute changes on Bm (A2) ↔ F♯m (E2) and Gm7 (E3) ↔ C7 (A3) — or the pair you carried from Level 2. Then five chords from the chord-call list.",
+     "shapes": [
+      "Bm_barre_A2",
+      "Fsharpm_barre_E2",
+      "Gm7_barre_E3",
+      "C7_barre_A3"
+     ],
+     "steps": [
+      "One-minute changes on **Bm (A-shape, fret 2) ↔ F♯m (E-shape, fret 2)** and **Gm7 (E3) ↔ C7 (A3)** — or the pair you carried from Level 2.",
+      "Then five chords from this list, each as an E-shape and an A-shape: B♭m, E♭7, F♯m7, Cm, D7, G♯m, A7, Fm7, B7, C♯m, Gm7, E♭m, Bmaj7, Am7."
+     ],
      "record": "Count"
     },
     {
-     "minutes": 17,
-     "title": "Songs, measured",
-     "instructions": "Street Spirit, then While My Guitar Gently Weeps — with the record from week 3, at this week's tempo before that. Write benchmarks 7 and 8 in the log.",
-     "songs": [
-      "street-spirit",
-      "while-my-guitar-gently-weeps"
+     "minutes": 9,
+     "title": "Street Spirit, measured",
+     "song": "street-spirit",
+     "show": "all",
+     "benchmarks": [
+      7
      ],
-     "record": "Stops: SS ____ / WMGGW"
+     "steps": [
+      "The whole song at that tempo, no stopping; count every stop."
+     ],
+     "metronome": "song",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        "The whole song with the record, no stopping; count every stop."
+       ],
+       "metronome": null
+      }
+     },
+     "sections": [
+      "all"
+     ]
+    },
+    {
+     "minutes": 8,
+     "title": "While My Guitar Gently Weeps, measured",
+     "song": "while-my-guitar-gently-weeps",
+     "show": "all",
+     "benchmarks": [
+      8
+     ],
+     "steps": [
+      "The whole song at that tempo, no stopping; count every stop."
+     ],
+     "metronome": "song",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        "The whole song with the record, no stopping; count every stop."
+       ],
+       "metronome": null
+      }
+     },
+     "sections": [
+      "all"
+     ]
     },
     {
      "minutes": 5,
      "title": "Make something",
-     "instructions": "Am or G: four chords as 1-2-3 triads within five frets, plus one bass walk under a held chord. Loop, change one thing per pass, write the keeper in Notes.",
-     "drill": "make-something"
+     "steps": [
+      "Am or G: four chords as triads on strings 1-2-3 within five frets, plus one bass walk under a held chord. Four beats each, looped.",
+      "Each pass change one thing: the order, an inversion, or the strum."
+     ],
+     "drill": "make-something",
+     "writein": [
+      "The keeper"
+     ]
     },
     {
      "minutes": 3,
      "title": "Log and exit check",
-     "instructions": "Tick D in the log. Tick any exit box you passed today. Week 6 or all boxes ticked? Fill in the check-in sheet."
+     "instructions": "Copy today's numbers into the week {week} column of the practice log; tick any exit box on the cover you passed. All ticked, or week 6 done? Fill in the check-in sheet.",
+     "writein": [
+      "Minutes",
+      "Notes"
+     ]
     }
    ]
   }

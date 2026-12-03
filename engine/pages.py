@@ -6,6 +6,7 @@ import os
 from html import escape
 
 from . import components as C
+from . import sheets as sheets_mod
 from . import theory as T
 
 # The named drills of the "Changing chords" Learn chapter; a level drill with one of these ids is marked
@@ -287,73 +288,88 @@ class SiteWriter:
         self.page("practice/index.html", "Practice", body, "practice", "prose")
         for lv in self.proj.levels.values():
             self.page("practice/%s.html" % lv["id"], "Level %d: %s" % (lv["number"], lv["title"]),
-                      self.level_body(lv), "practice", "wide packet")
-
-    def level_body(self, lv, sessions_only=False):
-        refs = self.proj.level_refs(lv)
-        kicker = "Level %d%s · %s" % (lv["number"], " · SAMPLE" if lv["sample"] and "SAMPLE" not in lv["title"] else "", lv["title"])
-        out = []
-        if not sessions_only:
-            pdf = (' &middot; <a href="../pdf/%s.pdf">Download PDF</a>' % lv["id"]) if self.pdf_links else ""
-            out.append('<div class="noprint level-head"><p class="crumb"><a href="index.html">Practice</a></p>'
-                       '<h1>Level %d: %s%s</h1><p class="lede">%s</p>'
-                       '<p class="print-hint"><strong>Print this packet</strong> for the music stand: '
-                       '<button type="button" onclick="window.print()">Print…</button>%s<br>'
-                       '<span class="muted">US Letter, default margins, “Headers and footers” off. '
-                       'One page per session, then reference pages and a practice log.</span></p></div>'
-                       % (lv["number"], escape(lv["title"]), C.sample_badge(lv), C.inline(lv["summary"]), pdf))
-            out.append(self.overview_sheet(lv, kicker))
-            if self._has_plan(lv):
-                out.append(self.plan_sheet(lv, kicker))
-            if lv["drills"]:
-                out.append(self.drills_sheet(lv, kicker))
-        for s in lv["sessions"]:
-            out.append(self.session_sheet(lv, s, kicker))
-        if sessions_only:
-            return "\n".join(out)
-        legend = ('<p class="legend">Low E left, nut on top · numbers = fingers (T = thumb) · square = root · '
-                  'under strings = intervals</p>')
-        if lv["chord_groups"]:
-            # grouped reference: a heading per group; the browser breaks pages between rows
-            grouped = {i for g in lv["chord_groups"] for i in g["chords"]}
-            groups = [(g["label"], g["note"], g["chords"]) for g in lv["chord_groups"]]
-            rest = [i for i in refs["chords"] if i not in grouped]
-            if rest:
-                groups.append(("Also in the sessions", "", rest))
-            body = []
-            for label, note, ids in groups:
-                body.append('<div class="cgroup"><h3>%s%s</h3><div class="chord-row big">%s</div></div>' % (
-                    C.inline(label), (' <span class="gnote">%s</span>' % C.inline(note)) if note else "",
-                    "".join(C.chord_figure(self.proj.chords[i], 1, "intervals", "large", link=False, detail=True)
-                            for i in ids if i in self.proj.chords)))
-            out.append('<section class="sheet ref-sheet grouped"><p class="kicker">%s</p><h2>Chord shapes</h2>%s%s</section>'
-                       % (escape(kicker), legend, "".join(body)))
-        else:
-            chords = [self.proj.chords[i] for i in refs["chords"]]
-            for n in range(0, len(chords), 9):  # 3 x 3 large diagrams per printed page
-                part = chords[n:n + 9]
-                out.append('<section class="sheet ref-sheet"><p class="kicker">%s</p><h2>Chord shapes%s</h2>%s'
-                           '<div class="chord-row big">%s</div></section>'
-                           % (escape(kicker), " (cont.)" if n else "", legend,
-                              "".join(C.chord_figure(c, 1, "intervals", "large", link=False, detail=True) for c in part)))
-        scales = [self.proj.scales[i] for i in refs["scales"]]
-        if scales:
-            # runnable positions first, then the whole-neck maps; the browser breaks pages between figures
-            scales = [sc for sc in scales if sc["run"]] + [sc for sc in scales if not sc["run"]]
-            out.append('<section class="sheet ref-sheet scale-sheet"><p class="kicker">%s</p><h2>Scales &amp; fretboard</h2>'
-                       '%s<p class="legend">%s</p>%s</section>'
-                       % (escape(kicker), C.practise_box(), SCALE_LEGEND, "".join(C.scale_figure(sc, 1) for sc in scales)))
-        for sid in refs["songs"]:
-            out.append('<section class="sheet song-sheet"><p class="kicker">%s</p>%s</section>'
-                       % (escape(kicker), self.song_sheet(self.proj.songs[sid], 1, heading_level=2)))
-        out.append(self.log_sheet(lv, kicker))
-        out.append(self.checkin_sheet(lv, kicker))
-        return "\n".join(out)
+                      self.level_page(lv), "practice", "wide packet")
+            for w in range(1, len(lv["week_plan"]) + 1):
+                self.page("practice/%s-week-%d.html" % (lv["id"], w),
+                          "Level %d, week %d" % (lv["number"], w), self.week_page(lv, w), "practice", "wide packet")
 
     @staticmethod
-    def _has_plan(lv):
-        """Levels with a week plan or advancement rules get a second front page for them."""
-        return bool(lv["week_plan"] or lv["stuck"] or lv["skip_ahead"])
+    def kicker(lv):
+        return "Level %d%s · %s" % (lv["number"], " · SAMPLE" if lv["sample"] and "SAMPLE" not in lv["title"] else "", lv["title"])
+
+    # ---------------------------------------------------------------- level page (screen) and packet (print)
+
+    def weeks_nav(self, lv):
+        """On screen only: the four weeks, each with its changes and a link to that week's sheets and PDF."""
+        items = []
+        for rw in lv["weeks_resolved"]:
+            n = rw["n"]
+            pdf = (' &middot; <a href="../pdf/%s-week-%d.pdf">PDF of week %d</a>' % (lv["id"], n, n)) if self.pdf_links else ""
+            changes = " &middot; ".join(("<strong>%s</strong>" % escape(p["text"])) if i == 0 else escape(p["text"])
+                                        for i, p in enumerate(rw["pairs"]))
+            songs = " &middot; ".join("%s: %s" % (escape(x["song"]["title"]),
+                                                   escape(" + ".join(x["sections"]) if len(x["sections"]) < len(x["song"]["sections"]) else "whole song"))
+                                      for x in rw["songs"])
+            sess = " ".join('<a href="#w%d-%s">%s</a>' % (n, s["name"], s["name"]) for s in lv["sessions"])
+            items.append('<li><strong>Week %d</strong>%s — sheets %s &middot; <a href="%s-week-%d.html">week %d only</a>%s'
+                         '<br><span class="muted">Changes: %s%s%s</span></li>'
+                         % (n, (" · " + C.inline(rw["theme"])) if rw["theme"] else "", sess, lv["id"], n, n, pdf, changes,
+                            ("<br>Scale: %s" % escape(self.proj.scales[rw["scale"]]["name"])) if rw["scale"] else "",
+                            ("<br>Songs: %s" % songs) if songs else ""))
+        return '<h2>The four weeks</h2><ol class="weeks-nav">%s</ol>' % "".join(items)
+
+    def level_page(self, lv):
+        pdf = (' <a href="../pdf/%s.pdf">Download the whole packet (PDF)</a>' % lv["id"]) if self.pdf_links else ""
+        head = ('<div class="noprint level-head"><p class="crumb"><a href="index.html">Practice</a></p>'
+                '<h1>Level %d: %s%s</h1><p class="lede">%s</p>'
+                '<p class="print-hint"><strong>Print for the music stand</strong>, double-sided (flip on the long edge): '
+                'one sheet per session — what to do on the front, every diagram it needs on the back.%s '
+                '<button type="button" onclick="window.print()">Print…</button><br>'
+                '<span class="muted">Or print one week at a time (links below). US Letter, default margins, '
+                '“Headers and footers” off. The packet: cover, the month at a glance, 16 session sheets '
+                '(weeks 1–4 × A–D), then the songs, chords, scales and drills for reference, the practice log and '
+                'the check-in sheet.</span></p>%s</div>'
+                % (lv["number"], escape(lv["title"]), C.sample_badge(lv), C.inline(lv["summary"]), pdf, self.weeks_nav(lv)))
+        return head + self.packet(lv)
+
+    def week_page(self, lv, w):
+        pdf = (' <a href="../pdf/%s-week-%d.pdf">Download week %d (PDF)</a>' % (lv["id"], w, w)) if self.pdf_links else ""
+        head = ('<div class="noprint level-head"><p class="crumb"><a href="index.html">Practice</a> &rsaquo; '
+                '<a href="%s.html">Level %d</a></p><h1>Level %d, week %d</h1>'
+                '<p class="print-hint">Four sheets, one per session: print double-sided (flip on the long edge).%s '
+                '<button type="button" onclick="window.print()">Print…</button></p></div>'
+                % (lv["id"], lv["number"], lv["number"], w, pdf))
+        return head + self.sheets(lv, week=w)
+
+    def packet(self, lv):
+        k = self.kicker(lv)
+        out = [self.cover_sheet(lv, k), self.glance_sheet(lv, k), self.sheets(lv)]
+        out.append(self.reference(lv, k))
+        out.append(self.log_sheet(lv, k))
+        out.append(self.checkin_sheet(lv, k))
+        return "\n".join(out)
+
+    def front_matter(self, lv):
+        k = self.kicker(lv)
+        return self.cover_sheet(lv, k) + self.glance_sheet(lv, k)
+
+    def sheets(self, lv, week=None, only=None):
+        """The session sheets (front + back each), for one week or all four. `only` = (week, session, face)
+        prints a single page (used by the PDF check)."""
+        k = self.kicker(lv)
+        out = []
+        for sh in lv["sheets"]:
+            if week and sh["week"] != week:
+                continue
+            if only and (sh["week"], sh["session"]) != only[:2]:
+                continue
+            if not only or only[2] == "front":
+                out.append(self.sheet_front(lv, sh, k))
+            if not only or only[2] == "back":
+                out.append(self.sheet_back(lv, sh, k))
+        return "\n".join(out)
+
+    # ---------------------------------------------------------------- cover + month at a glance
 
     def _exit_list(self, lv):
         return '<ul class="checklist">%s</ul>' % "".join(
@@ -367,13 +383,40 @@ class SiteWriter:
             out += '<p class="rule"><strong>Too easy?</strong> %s</p>' % C.inline(lv["skip_ahead"])
         return out
 
-    def overview_sheet(self, lv, kicker):
+    def _weakest(self, lv):
+        """The weakest-pair pair of week 4 (the rule for weeks 5-6 is built from it)."""
+        if not lv["weeks_resolved"]:
+            return None
+        return next((p for p in lv["weeks_resolved"][-1]["pairs"] if p["kind"] == "weakest"), None)
+
+    def weeks56_rule(self, lv):
+        wp = self._weakest(lv)
+        last = len(lv["week_plan"])
+        txt = ("<strong>Weeks %d–%d</strong> (only if boxes are still open after week %d): use the week-%d sheets again. "
+               % (last + 1, lv["weeks"], last, last))
+        if wp:
+            pool = wp.get("pool") or []
+            txt += ("Your pair is the weakest benchmark pair — the lowest of benchmarks %s on last week's Session D "
+                    "sheet; write it on the “My pair this week” line (no numbers yet: %s). "
+                    % (_range_text(pool), escape(wp["default"])))
+        txt += "After week %d, move on anyway." % lv["weeks"]
+        return '<p class="rule">%s</p>' % txt
+
+    def cover_sheet(self, lv, kicker):
         days = " · ".join("<strong>%s</strong> %s" % (escape(s["name"]), escape(s["title"])) for s in lv["sessions"])
-        how = ('<div class="howto"><p><strong>Level %d.</strong> Four 45-minute sessions a week: %s — '
-               'any order, but A before C.</p><p>At the top of each session page circle the week and write the date. '
-               'Do the blocks in order; tick each box; write tempos and counts in the blanks. '
-               '“This week’s …” means the week-plan row for the week you circled. '
-               'After each session tick it in the practice log at the back.</p></div>' % (lv["number"], days))
+        how = [
+            "<strong>Print double-sided</strong> (flip on the long edge): each session is one sheet — what to do on the "
+            "front, every diagram it needs on the back. Single-sided? Lay each session's two pages side by side.",
+            "<strong>Four sessions a week</strong> — %s — any order, but A before C. Take one sheet, a timer and a "
+            "metronome to the stand; nothing else, except a full song chart (Songs, at the back) when a block plays a "
+            "whole song." % days,
+            "<strong>Do the blocks in order</strong> at the clock times. Tick each box; write every tempo, count and stop "
+            "in its blank.",
+            "<strong>Session D measures</strong> the benchmarks on its own sheet: copy the numbers into the practice "
+            "log at the back, and tick the boxes below as you pass them.",
+            "<strong>After week %d</strong>, not every box ticked? Weeks %d–%d repeat the week-%d sheets (rule below)."
+            % (len(lv["week_plan"]), len(lv["week_plan"]) + 1, lv["weeks"], len(lv["week_plan"])),
+        ]
         status = ('<p class="status">%s</p>' % C.inline(lv["status"])) if lv["status"] else ""
         reading = ""
         if lv["reading"]:
@@ -384,7 +427,7 @@ class SiteWriter:
                     num, c = idx[r["chapter"]]
                     items.append("<li>%s <strong>Ch. %d</strong> %s%s</li>" % (
                         C.checkbox(), num, escape(c["title"]), (" — " + C.inline(r["note"])) if r["note"] else ""))
-            reading = ('<h3>Read this month — away from the guitar, on the site</h3><ul class="checklist reading">%s</ul>'
+            reading = ('<h3>Read this month, on the site</h3><ul class="checklist reading">%s</ul>'
                        % "".join(items))
         songs = ""
         sids = [i for i in (lv.get("songs") or self.proj.level_refs(lv)["songs"]) if i in self.proj.songs]
@@ -395,35 +438,289 @@ class SiteWriter:
                 role = {"core": "Core", "alternate": "Alternate"}.get(s.get("role"), "")
                 items.append("<li>%s<strong>%s</strong> — %s</li>" % (
                     ('<span class="role">%s</span> ' % role) if role else "", escape(s["title"]), escape(s["artist"])))
-            plan_here = lv["song_plan"] and not self._has_plan(lv)
-            songs = '<h3>Songs</h3><ul class="songlist">%s</ul>%s' % (
-                "".join(items), ('<p>%s</p>' % C.inline(lv["song_plan"])) if plan_here else
-                ('<p class="muted">When to switch songs: next page.</p>' if lv["song_plan"] else ""))
-        tail = ""
-        if not self._has_plan(lv):
-            tail = '<h3>Ready to move on when…</h3>%s' % self._exit_list(lv)
-        return ('<section class="sheet overview"><p class="kicker">%s</p><h2>Level %d: %s</h2>%s<p>%s</p>%s'
-                '<h3>Goals</h3><ul>%s</ul>%s%s%s</section>'
-                % (escape(kicker), lv["number"], escape(lv["title"]), status, C.inline(lv["summary"]), how,
-                   "".join("<li>%s</li>" % C.inline(g) for g in lv["goals"]), reading, songs, tail))
+            songs = '<h3>Songs</h3><ul class="songlist">%s</ul>' % "".join(items)
+        return ('<section class="sheet cover"><p class="kicker">%s · practice packet</p><h2>Level %d: %s</h2>%s'
+                '<p class="summary">%s</p><div class="howto"><h3>How to use the sheets</h3><ol>%s</ol></div>'
+                '<div class="cover-cols"><div><h3>Goals</h3><ul>%s</ul>%s</div>'
+                '<div><h3>Ready to move on when…</h3>%s%s<p class="muted">Stuck after week 6, or finding it too easy: '
+                'the rules are overleaf.</p></div></div>%s</section>'
+                % (escape(kicker), lv["number"], escape(lv["title"]), status, C.inline(lv["summary"]),
+                   "".join("<li>%s</li>" % x for x in how),
+                   "".join("<li>%s</li>" % C.inline(g) for g in lv["goals"]), songs,
+                   self._exit_list(lv), self.weeks56_rule(lv), reading))
 
-    def plan_sheet(self, lv, kicker):
-        table = ""
-        if lv["week_plan"]:
-            rows = "".join('<tr><th>Week %d</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
-                           % (n + 1, C.inline(w["chords"]), C.inline(w["fretboard"]), C.inline(w["song"]), C.inline(w["tempo"]))
-                           for n, w in enumerate(lv["week_plan"]))
-            more = ""
-            if len(lv["week_plan"]) < lv["weeks"]:
-                more = ('<p class="muted">Weeks %d–%d (only if needed): repeat the week-%d row, starting each session with '
-                        'the benchmark you are furthest from.</p>' % (len(lv["week_plan"]) + 1, lv["weeks"], len(lv["week_plan"])))
-            table = ('<table class="weekplan"><thead><tr><th></th><th>Changes &amp; shapes</th>'
-                     '<th>Fretboard</th><th>Song focus</th><th>Song tempo</th></tr></thead><tbody>%s</tbody></table>%s'
-                     % (rows, more))
+    def glance_sheet(self, lv, kicker):
+        rows = []
+        for rw in lv["weeks_resolved"]:
+            changes = "".join('<li>%s%s</li>' % (("<strong>%s</strong>" % escape(p["text"])) if i == 0 else escape(p["text"]),
+                                                  "" if p["kind"] != "weakest" else " (default %s)" % escape(p["default"]))
+                              for i, p in enumerate(rw["pairs"]))
+            fret = escape(self.proj.scales[rw["scale"]]["name"]) if rw["scale"] else ""
+            songs = "".join("<li><strong>%s</strong>: %s%s</li>" % (
+                escape(x["song"]["title"]),
+                escape(" + ".join(x["sections"]) if len(x["sections"]) < len(x["song"]["sections"]) else "whole song"),
+                (" · " + escape(sheets_mod.song_tempo_text(x["song"], x["spec"]))) if sheets_mod.song_tempo_text(x["song"], x["spec"]) else "")
+                for x in rw["songs"])
+            rows.append('<tr><th>Week %d%s</th><td><ol class="pairs">%s</ol></td><td>%s</td><td><ul class="plain">%s</ul></td></tr>'
+                        % (rw["n"], ('<br><span class="theme">%s</span>' % C.inline(rw["theme"])) if rw["theme"] else "",
+                           changes, fret, songs))
+        table = ('<table class="weekplan glance"><colgroup><col style="width:17%%"><col style="width:33%%"><col style="width:17%%">'
+                 '<col style="width:33%%"></colgroup><thead><tr><th></th><th>Changes (pair 1 = the hard one)</th><th>Fretboard</th>'
+                 '<th>Songs: section · tempo</th></tr></thead><tbody>%s</tbody></table>' % "".join(rows))
         songs = ('<h3>Songs: when to switch</h3><p>%s</p>' % C.inline(lv["song_plan"])) if lv["song_plan"] else ""
-        return ('<section class="sheet plan"><p class="kicker">%s</p><h2>The month, week by week</h2>%s%s'
-                '<h3>Ready to move on when…</h3>%s%s</section>'
-                % (escape(kicker), table, songs, self._exit_list(lv), self._rules(lv)))
+        return ('<section class="sheet plan"><p class="kicker">%s</p><h2>The month at a glance</h2>'
+                '<p class="muted">Each session sheet already has its week written out; this page is the overview. '
+                'Week 1 Session A starts overleaf.</p>%s%s%s</section>' % (escape(kicker), table, songs, self._rules(lv)))
+
+    # ---------------------------------------------------------------- the session sheet: front
+
+    @staticmethod
+    def rich(text):
+        """inline() plus the loop-bars marker from sheets.py."""
+        h = C.inline(text)
+        return h.replace("⟦", '<span class="bars">').replace("⟧", "</span>")
+
+    def setup_line(self, sh):
+        setups = []
+        for b in sh["blocks"]:
+            sg = b["song"]
+            if sg and sg["setup"] and (sg["title"], sg["setup"]) not in setups:
+                setups.append((sg["title"], sg["setup"]))
+        if not setups:
+            return "No capo today."
+        parts = []
+        for title, setup in setups:
+            if "tuning" in setup and "tune down" not in setup:
+                parts.append("<strong>%s</strong> all session, unless a block says otherwise" % escape(setup[0].upper() + setup[1:]))
+            else:
+                parts.append("<strong>%s</strong> for %s only" % (escape(setup[0].upper() + setup[1:]), escape(title)))
+        parts = list(dict.fromkeys(parts))
+        return " · ".join(parts) + "."
+
+    def sheet_front(self, lv, sh, kicker):
+        self._weak_done = None
+        rows = []
+        t = 0
+        for b in sh["blocks"]:
+            body = []
+            body.append(self.pair_heads(lv, b["pairs"]))
+            sg = b["song"]
+            if sg:
+                bits = ["<strong>%s</strong>" % escape(sg["title"])]
+                if sg["sections"]:
+                    bits.append(escape(" + ".join(sg["sections"]) if len(sg["sections"]) < len(self.proj.songs[sg["id"]]["sections"]) else "the whole song"))
+                if sg["tempo"]:
+                    bits.append(escape(sg["tempo"]))
+                if sg["setup"]:
+                    bits.append("<strong>%s</strong>" % escape(sg["setup"][0].upper() + sg["setup"][1:]))
+                body.append('<p class="songline">%s</p>' % " · ".join(bits))
+            body += ["<p>%s</p>" % self.rich(x) for x in b["paras"]]
+            if b["lines"]:
+                body.append('<ul class="clines">%s</ul>' % "".join(
+                    '<li><span class="lid">%s</span> %s</li>' % (escape(ln["id"]),
+                                                           escape(" → ".join(sheets_mod.cname(self.proj.chords[c]) for c in ln["chords"] if c in self.proj.chords)))
+                    for ln in b["lines"]))
+            if b["steps"]:
+                body.append('<ol class="steps">%s</ol>' % "".join("<li>%s</li>" % self.rich(x) for x in b["steps"]))
+            if len(b["benchmarks"]) == 1:
+                bm = b["benchmarks"][0][1]
+                body.append('<p class="bres1"><strong>Benchmark %s</strong> · target %s · today %s</p>'
+                            % (C.inline(bm["name"]), C.inline(bm["target"]), C.blank("4em")))
+            elif b["benchmarks"]:
+                body.append('<table class="bres"><thead><tr><th>Benchmark</th><th>Target</th><th>Today</th></tr></thead>'
+                            '<tbody>%s</tbody></table>' % "".join(
+                                '<tr><td>%s</td><td class="tgt">%s</td><td class="today"></td></tr>'
+                                % (C.inline(bm["name"]), C.inline(bm["target"])) for _, bm in b["benchmarks"]))
+            fill = []
+            met = ""
+            if b["metronome"]:
+                m = b["metronome"]
+                met = '<span class="b-met">♩ %s · top today %s</span>' % (
+                    " → ".join(str(x) for x in (m.get("start"), m.get("target")) if x), C.blank("2.4em", "today's tempo"))
+            if b["record"]:
+                fill.append('<span class="rec">%s %s</span>' % (C.inline(b["record"]), C.blank("3.4em")))
+            if b["target"]:
+                fill.append('<span class="rec">Target: %s</span>' % C.inline(b["target"]))
+            if b["record_each"]:
+                for p in b["pairs"]:
+                    if p["kind"] == "random":
+                        fill.append('<span class="rec">Pair %s ↔ %s: %s a minute</span>'
+                                    % (C.blank("3.6em"), C.blank("3.6em"), C.blank("2.4em")))
+                    elif len(p["chords"]) < 2:
+                        fill.append('<span class="rec">%s: %s %s</span>' % (escape(p["text"]), "seconds" if not p["chords"] else "done", C.blank("2.6em")))
+                    else:
+                        fill.append('<span class="rec">%s: clean %s in 1 min %s</span>'
+                                    % (escape(p["text"]), "passes" if p.get("line") else "changes", C.blank("2.6em")))
+            if fill:
+                body.append('<p class="metro">%s</p>' % " &nbsp;·&nbsp; ".join(fill))
+            if b["writein"]:
+                body.append('<div class="writein">%s</div>' % "".join(
+                    '<p class="wl"><span class="wl-lbl">%s</span>%s</p>' % (C.inline(x), C.blank("100%")) for x in b["writein"]))
+            inline_w = ""
+            if b["writein"] and len(b["writein"]) <= 3 and not (b["steps"] or b["pairs"] or b["song"] or b["benchmarks"] or b["lines"]):
+                inline_w = '<span class="b-w">%s</span>' % "".join(
+                    '<span class="wl-lbl">%s</span>%s' % (C.inline(x), C.blank("6.5em")) for x in b["writein"])
+                body = [x for x in body if not x.startswith('<div class="writein">')]
+            rows.append('<li class="block"><div class="b-head">%s<h3>%s</h3>%s%s<span class="b-clock"><b>%d min</b> %d:%02d–%d:%02d</span></div>'
+                        '<div class="b-body">%s</div></li>'
+                        % (C.checkbox(), C.inline(b["title"]), inline_w, met, b["minutes"], t // 60, t % 60, (t + b["minutes"]) // 60,
+                           (t + b["minutes"]) % 60, "".join(body)))
+            t += b["minutes"]
+        return ('<section class="sheet face front session" id="%s"><header class="sheet-head"><p class="kicker">%s</p>'
+                '<div class="sh-row"><h2>Week %d · Session %s <span>%s</span></h2><p class="date">Date %s</p></div>'
+                '<p class="setup">%s Timer and metronome. <strong>Every diagram you need is on the back.</strong></p>'
+                '</header><ol class="blocks">%s</ol></section>'
+                % (sh["id"], escape(kicker), sh["week"], escape(sh["session"]), escape(sh["title"]), C.blank("6em", "date"),
+                   self.setup_line(sh), "".join(rows)))
+
+    def pair_heads(self, lv, pairs):
+        """All of a block's transitions: plain ones side by side on one large bold line, then their notes."""
+        if not pairs:
+            return ""
+        plain = [p for p in pairs if p["kind"] == "chords"]
+        randoms = [p for p in pairs if p["kind"] == "random"]
+        if len(randoms) > 1:
+            pairs = [p for p in pairs if p["kind"] != "random" or p is randoms[0]]
+        if len(plain) < 2:
+            return "".join(self.pair_head(lv, p, len(randoms)) for p in pairs)
+        out = '<p class="xfer">%s</p>' % '<span class="xsep"> · </span>'.join(escape(p["text"]) for p in plain)
+        notes = []
+        for p in plain:
+            bits = [x for x in (("<em>%s</em>" % escape(p["where"])) if p["where"] else "", C.inline(p["how"]) if p["how"] else "") if x]
+            if bits:
+                notes.append("<strong>%s:</strong> %s" % (escape(p["text"]), " ".join(bits)))
+        if notes:
+            out += "".join('<p class="pnote">%s</p>' % n for n in notes)
+        return out + "".join(self.pair_head(lv, p, len(randoms)) for p in pairs if p["kind"] != "chords")
+
+    def pair_head(self, lv, p, nrandom=1):
+        """The transition, large and bold, as the first thing in its block."""
+        if p["kind"] == "weakest":
+            if getattr(self, "_weak_done", None) == id(p):
+                return '<p class="xfer">My pair this week <span class="where">(written above)</span></p>'
+            self._weak_done = id(p)
+            return ('<p class="xfer">My pair this week: %s ↔ %s</p><p class="pnote">Pick it: the lowest of benchmark '
+                    'counts %s on last week’s Session D sheet. No numbers yet? Use <strong>%s</strong>.</p>'
+                    % (C.blank("4.6em"), C.blank("4.6em"), _range_text(p.get("pool") or []), escape(p["default"])))
+        if p["kind"] == "random":
+            names = " · ".join(sheets_mod.cname(self.proj.chords[c]) for c in p["chords"] if c in self.proj.chords)
+            return ('<p class="xfer">%s</p><p class="pnote">Draw two at a time from: <strong>%s</strong></p>'
+                    % ("Random pairs ×%d" % nrandom if nrandom > 1 else "Random pair", escape(names)))
+        out = '<p class="xfer">%s%s</p>' % (escape(p["text"]), (' <span class="where">%s</span>' % escape(p["where"])) if p["where"] else "")
+        if p["how"]:
+            out += '<p class="pnote">%s</p>' % C.inline(p["how"])
+        return out
+
+    # ---------------------------------------------------------------- the session sheet: back
+
+    BACK_BUDGET = 9.55  # inches of diagrams below the back's header
+
+    def back_plan(self, lv, sh):
+        """The back's items after dropping the least essential ones that would not fit, plus pointers for them."""
+        items = sheets_mod.back_items(self.proj, lv, sh)
+        pointers = []
+
+        def est(it):
+            return _estimate(self.proj, it)
+
+        def pointer_h():
+            return (0.25 + 0.155 * (sum(len(x) + 6 for x in pointers) // 115)) if pointers else 0
+        while sum(est(i) for i in items) + pointer_h() > self.BACK_BUDGET:
+            cands = [i for i in items if i["prio"] > 1]
+            if not cands:
+                break
+            worst = max(cands, key=lambda i: (i["prio"], items.index(i)))
+            if worst["kind"] == "shapes" and len(worst["groups"]) > max(1, worst.get("keep", 1)):
+                g = worst["groups"].pop()
+                pointers.append("%s: %s" % (C.inline(g["label"]), escape(" · ".join(
+                    "%s %s" % (sheets_mod.cname(self.proj.chords[c]), sheets_mod.frets_text(self.proj.chords[c])) for c in g["ids"]))))
+                continue
+            items.remove(worst)
+            if worst["kind"] == "song":
+                s = self.proj.songs[worst["song"]]
+                what = ("the whole song" if len(worst["sections"]) == len(s["sections"]) and not
+                        (worst["focus"] and len(worst["focus"]) < len(s["sections"])) else " + ".join(worst["focus"] or worst["sections"]))
+                pointers.append("Chart of <strong>%s</strong> (%s): Songs section at the back of the packet."
+                                % (escape(s["title"]), escape(what)))
+            elif worst["kind"] == "shapes":
+                for g in worst["groups"]:
+                    pointers.append("%s: %s" % (C.inline(g["label"]), escape(" · ".join(
+                        "%s %s" % (sheets_mod.cname(self.proj.chords[c]), sheets_mod.frets_text(self.proj.chords[c])) for c in g["ids"]))))
+            elif worst["kind"] == "scale":
+                pointers.append("%s: the Scales pages at the back of the packet." % escape(self.proj.scales[worst["scale"]]["name"]))
+        return items, pointers
+
+    def sheet_back(self, lv, sh, kicker):
+        items, pointers = self.back_plan(lv, sh)
+        out = []
+        for it in items:
+            if it["kind"] == "changes":
+                out.append('<div class="xgroups">%s</div>' % "".join(self.chord_group(g, "x") for g in it["groups"]))
+            elif it["kind"] == "shapes":
+                out.append('<div class="sgroups">%s</div>' % "".join(self.chord_group(g, "s") for g in it["groups"]))
+            elif it["kind"] == "scale":
+                out.append('<div class="bscale">%s</div>' % C.scale_figure(self.proj.scales[it["scale"]], 1))
+            elif it["kind"] == "song":
+                s = self.proj.songs[it["song"]]
+                secs = [sec for sec in s["sections"] if sec["name"] in it["sections"]]
+                grids = "".join(bar_strip(sec, s, sec["name"] in it["focus"] and len(it["focus"]) < len(s["sections"]))
+                                for sec in secs)
+                meta = " · ".join(x for x in [it["setup"][0].upper() + it["setup"][1:] if it["setup"] else "", "Key of %s" % T.pretty_acc(s["key"]),
+                                              s["time"]] if x)
+                form = ""
+                if s.get("form") and len(it["sections"]) == len(s["sections"]):
+                    form = '<p class="bform"><strong>Form:</strong> %s</p>' % " → ".join(escape(f) for f in s["form"])
+                out.append('<div class="bsong"><h3>%s <span class="gnote">%s</span></h3>%s<div class="strips">%s</div></div>'
+                           % (escape(s["title"]), escape(meta), form, grids))
+            elif it["kind"] == "answer":
+                out.append('<div class="answer"><strong>Answers:</strong> %s</div>' % " ".join(C.inline(x) for x in it["text"]))
+        if pointers:
+            out.append('<div class="pointers"><strong>Not drawn here (no room):</strong> %s</div>'
+                       % " &nbsp;·&nbsp; ".join(pointers))
+        return ('<section class="sheet face back" id="%s-back"><header class="back-head"><p class="kicker">%s · week %d · '
+                'session %s · back</p><p class="legend">Chord boxes: low E on the left, nut on top · numbers = fingers '
+                '(T = thumb) · <span class="sq"></span> square = root · x = don’t play, o = open</p></header>%s</section>'
+                % (sh["id"], escape(kicker), sh["week"], escape(sh["session"]), "".join(out)))
+
+    def chord_group(self, g, kind):
+        figs = "".join(C.chord_figure(self.proj.chords[i], 1, "none", "large" if kind == "x" else "normal", link=False)
+                       for i in g["ids"])
+        note = ('<p class="gnote2">%s</p>' % C.inline(g["note"])) if g.get("note") else ""
+        return ('<div class="cgrp %s"><p class="glabel">%s</p><div class="cfigs">%s</div>%s</div>'
+                % (kind, escape(g["label"]), figs, note))
+
+    # ---------------------------------------------------------------- reference section
+
+    def reference(self, lv, kicker):
+        refs = self.proj.level_refs(lv)
+        out = []
+        for sid in refs["songs"]:
+            out.append('<section class="sheet song-sheet"><p class="kicker">%s</p>%s</section>'
+                       % (escape(kicker), self.song_sheet(self.proj.songs[sid], 1, heading_level=2)))
+        legend = ('<p class="legend">Low E left, nut on top · numbers = fingers (T = thumb) · square = root · '
+                  'under strings = intervals</p>')
+        grouped = {i for g in lv["chord_groups"] for i in g["chords"]}
+        groups = [(g["label"], g["note"], g["chords"]) for g in lv["chord_groups"]]
+        rest = [i for i in refs["chords"] if i not in grouped]
+        if rest:
+            groups.append(("Also on the session sheets", "", rest))
+        body = []
+        for label, note, ids in groups:
+            body.append('<div class="cgroup"><h3>%s%s</h3><div class="chord-row big">%s</div></div>' % (
+                C.inline(label), (' <span class="gnote">%s</span>' % C.inline(note)) if note else "",
+                "".join(C.chord_figure(self.proj.chords[i], 1, "intervals", "large", link=False, detail=True)
+                        for i in ids if i in self.proj.chords)))
+        out.append('<section class="sheet ref-sheet grouped"><p class="kicker">%s · reference</p><h2>Chord shapes</h2>%s%s</section>'
+                   % (escape(kicker), legend, "".join(body)))
+        scales = [self.proj.scales[i] for i in refs["scales"]]
+        if scales:
+            scales = [sc for sc in scales if sc["run"]] + [sc for sc in scales if not sc["run"]]
+            out.append('<section class="sheet ref-sheet scale-sheet"><p class="kicker">%s · reference</p><h2>Scales &amp; fretboard</h2>'
+                       '%s<p class="legend">%s</p>%s</section>'
+                       % (escape(kicker), C.practise_box(), SCALE_LEGEND, "".join(C.scale_figure(sc, 1) for sc in scales)))
+        if lv["drills"]:
+            out.append(self.drills_sheet(lv, kicker))
+        return "\n".join(out)
 
     def drills_sheet(self, lv, kicker):
         num = next((n + 1 for n, c in enumerate(self.chapters) if c["slug"] == DRILLS_CHAPTER), None)
@@ -442,48 +739,11 @@ class SiteWriter:
                          % (escape(d["title"]), (' <span class="drill-id">%s</span>' % tag) if d["id"] in NAMED_DRILLS else "",
                             C.inline(d["instructions"]),
                             ('<br><span class="muted">%s</span>' % escape(" · ".join(extra))) if extra else ""))
-        return ('<section class="sheet drills-sheet"><p class="kicker">%s</p><h2>Drills</h2>'
-                '<p class="muted">The session pages name these drills; this is exactly how to do each one at this level. '
-                '%s = one of the named drills in the Learn chapter on changing chords.</p><ol class="drills">%s</ol></section>'
+        return ('<section class="sheet drills-sheet"><p class="kicker">%s · reference</p><h2>Drill glossary</h2>'
+                '<p class="muted">Every drill the sheets use, in full. The sheets already print the steps you need, so '
+                'this page is for reading away from the guitar. %s = one of the named drills in the Learn chapter on '
+                'changing chords.</p><ol class="drills">%s</ol></section>'
                 % (escape(kicker), tag, "".join(items)))
-
-    def session_sheet(self, lv, s, kicker):
-        drills = {d["id"]: d for d in lv["drills"]}
-        rows = []
-        t = 0
-        for b in s["blocks"]:
-            refs = []
-            if b["chords"]:
-                refs.append("Chords: " + ", ".join(T.pretty_symbol(self.proj.chords[c]["name"]) for c in b["chords"] if c in self.proj.chords))
-            if b["scales"]:
-                refs.append("Scale: " + ", ".join(self.proj.scales[c]["name"] for c in b["scales"] if c in self.proj.scales))
-            if b["songs"]:
-                refs.append("Song: " + ", ".join(self.proj.songs[c]["title"] for c in b["songs"] if c in self.proj.songs))
-            if b.get("drill") and b["drill"] in drills:
-                refs.append("Drill: %s" % drills[b["drill"]]["title"])
-            instr = "".join("<p>%s</p>" % C.inline(x) for x in b["instructions"])
-            extra = ""
-            if refs:
-                extra += '<p class="refs">%s</p>' % escape(" · ".join(refs))
-            fill = []
-            if b.get("metronome"):
-                fill.append(C.metronome_line(b["metronome"]).replace('<p class="metro">', "").replace("</p>", ""))
-            if b.get("record"):
-                fill.append('<span class="rec">%s: %s</span>' % (C.inline(b["record"]), C.blank("3.6em")))
-            if fill:
-                extra += '<p class="metro">%s</p>' % " &nbsp;·&nbsp; ".join(fill)
-            rows.append('<li class="block"><div class="b-time">%s<span class="mins">%d<small> min</small></span>'
-                        '<span class="clock">%d:%02d–%d:%02d</span></div><div class="b-body"><h3>%s</h3>%s%s</div></li>'
-                        % (C.checkbox(), b["minutes"], t // 60, t % 60, (t + b["minutes"]) // 60, (t + b["minutes"]) % 60,
-                           escape(b["title"]), instr, extra))
-            t += b["minutes"]
-        weeks = "".join('<span class="wk">%d</span>' % (n + 1) for n in range(lv["weeks"]))
-        return ('<section class="sheet session" id="session-%s"><header class="sheet-head"><p class="kicker">%s</p>'
-                '<div class="sh-row"><h2>Session %s <span>%s</span></h2><p class="date">Week %s &nbsp; Date %s</p></div>%s</header>'
-                '<ol class="blocks">%s</ol><p class="sheet-foot">Notes %s</p><p class="sheet-foot2">%s</p></section>'
-                % (s["name"], escape(kicker), escape(s["name"]), escape(s["title"]), weeks, C.blank("6em", "date"),
-                   ('<p class="focus">%s</p>' % C.inline(s["focus"])) if s["focus"] else "",
-                   "".join(rows), C.blank("90%"), C.blank("97%")))
 
     def log_sheet(self, lv, kicker):
         weeks = lv["weeks"]
@@ -500,11 +760,8 @@ class SiteWriter:
             br = "".join('<tr><th>%s</th><td class="tgt">%s</td>%s</tr>' % (C.inline(b["name"]), C.inline(b["target"]), "<td></td>" * weeks)
                          for b in lv["benchmarks"])
             out.append('<h3>Benchmarks — Session D, every week</h3><table class="bench"><thead><tr><th>Benchmark</th><th>Target</th>%s</tr></thead><tbody>%s</tbody></table>' % (bh, br))
-        if self._has_plan(lv):
-            out.append('<p class="muted">Exit checklist: on the week-plan page at the front. Leaving the level? '
-                       'Fill in the check-in sheet overleaf.</p>')
-        else:
-            out.append('<h3>Exit checklist — ready for the next level when every box is ticked</h3>%s' % self._exit_list(lv))
+        out.append('<p class="muted">Copy each Session D sheet’s numbers into its week’s column. The exit checklist is '
+                   'on the cover. Leaving the level? Fill in the check-in sheet overleaf.</p>')
         out.append("</section>")
         return "".join(out)
 
@@ -530,6 +787,97 @@ class SiteWriter:
                    line("Songs I loved"), line("Songs I disliked, and why"),
                    line("Sessions really took about %s min. Blocks that ran long or got skipped" % C.blank("2.5em")),
                    line("I want more of"), line("I want less of"), extra + line("Anything else")))
+
+
+def bar_strip(sec, song, focus=False):
+    """A song section as a compact strip of bar cells (four to a row): chord names, % repeats, meter changes."""
+    cells = []
+    for bar in sec["bars"]:
+        meter = ""
+        toks = list(bar)
+        if toks and toks[0].startswith("["):
+            m = toks.pop(0)[1:-1]
+            meter = '<span class="meter">%s</span>' % escape(m.split("=")[0])
+        if toks == ["%"]:
+            txt, n = '<span class="pct">%</span>', 1
+        else:
+            names = [("N.C." if t in ("NC", "N.C.") else T.pretty_symbol(t)) for t in toks if t != "."]
+            txt = escape(" ".join(names))
+            n = len(" ".join(names)) + (4 if meter else 0)
+        cls = "bar" + (" l" if n > 7 else "") + (" xl" if n > 11 else "")
+        cells.append('<span class="%s">%s%s</span>' % (cls, meter, txt))
+    rep = (' <span class="rep">×%d</span>' % sec["repeat"]) if sec["repeat"] > 1 else ""
+    note = ('<p class="snote">%s</p>' % C.inline(sec["note"])) if sec["note"] else ""
+    return ('<div class="strip"><p class="stitle">%s%s%s</p><div class="bars4">%s</div>%s</div>'
+            % (escape(sec["name"]), rep, ' <span class="wk-mark">★ this week</span>' if focus else "", "".join(cells), note))
+
+
+def _range_text(nums):
+    """[1, 2, 3, 4] -> '1–4'; [1, 3] -> '1 and 3'; [1, 2, 5] -> '1, 2 and 5'."""
+    nums = list(nums)
+    if not nums:
+        return ""
+    if len(nums) > 2 and nums == list(range(nums[0], nums[-1] + 1)):
+        return "%d–%d" % (nums[0], nums[-1])
+    if len(nums) == 1:
+        return str(nums[0])
+    return ", ".join(str(n) for n in nums[:-1]) + " and %d" % nums[-1]
+
+
+# rough printed heights (inches) of the back-page items; the PDF check is the real test
+PAGE_W = 7.5
+
+
+def _pack(widths, page=PAGE_W):
+    rows, cur = 0, page + 1
+    for w in widths:
+        if cur + w > page:
+            rows += 1
+            cur = 0
+        cur += w
+    return rows
+
+
+def _estimate(proj, it):
+    if it["kind"] == "changes":
+        rows, cur, h = [], PAGE_W + 1, 0.08
+        for g in it["groups"]:
+            w = max(max(len(g["ids"]), 1) * 1.2 + 0.24, len(g["label"]) * 0.095 + 0.3)
+            if cur + w > PAGE_W:
+                rows.append([])
+                cur = 0
+            cur += w
+            rows[-1].append((g, w))
+        for row in rows:
+            note = max([0.0] + [0.17 * (1 + int(len(g.get("note", "")) * 0.07 / max(min(w, PAGE_W) - 0.3, 1.0))) for g, w in row if g.get("note")])
+            fig = 1.68 if any(g["ids"] for g, _ in row) else 0.3
+            wraps = max(int((w - 0.01) // PAGE_W) for _, w in row)  # a group wider than the page wraps its boxes
+            h += fig * (1 + wraps) + note
+        return h
+    if it["kind"] == "shapes":
+        rows, cur, h = [], PAGE_W + 1, 0.08
+        for g in it["groups"]:
+            w = max(len(g["ids"]) * 0.84 + 0.2, len(g["label"]) * 0.075 + 0.2)
+            if cur + w > PAGE_W:
+                rows.append([])
+                cur = 0
+            cur += w
+            rows[-1].append((g, w))
+        for row in rows:
+            note = max([0.0] + [0.14 * (1 + int(len(g.get("note", "")) * 0.055 / max(w - 0.2, 0.8))) for g, w in row if g.get("note")])
+            h += 1.12 + note
+        return h
+    if it["kind"] == "scale":
+        return 2.5
+    if it["kind"] == "song":
+        s = proj.songs[it["song"]]
+        hs = [0.24 + 0.29 * ((len(sec["bars"]) + 3) // 4) + (0.15 * (1 + len(sec["note"]) // 60) if sec["note"] else 0) + 0.06
+              for sec in s["sections"] if sec["name"] in it["sections"]]
+        form = 0.2 * (1 + len(" → ".join(s["form"])) // 95) if s.get("form") and len(it["sections"]) == len(s["sections"]) else 0
+        return max(sum(hs) / 2.0 + 0.25, max(hs) if hs else 0) + 0.34 + form
+    if it["kind"] == "answer":
+        return 0.45
+    return 0
 
 
 def _host(url):

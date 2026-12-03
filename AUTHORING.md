@@ -5,7 +5,7 @@ scales, songs, Learn chapters, practice levels. Everything is plain files;
 `python3 build.py` validates them and generates the site. If the build passes,
 the content is structurally and musically consistent (chord frets really make
 the named chord, scale dots really are in the scale, every reference exists,
-every session is exactly 45 minutes).
+every resolved session sheet is exactly 45 minutes).
 
 Python 3 standard library only. No packages to install.
 
@@ -17,7 +17,7 @@ Python 3 standard library only. No packages to install.
 |---|---|
 | `python3 build.py` | Validate everything, then build the website into `site/`. |
 | `python3 build.py check` | Validate only (including chapter shortcodes); writes nothing. |
-| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf` and every song chart to `out/pdf/song-<song-id>.pdf`, copy them into `site/pdf/`, and add "Download PDF" links to level and song pages. **Fails if any session prints on more than one page.** |
+| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does). |
 | `python3 build.py serve [PORT]` | Serve `site/` at `http://localhost:8000/` (builds first if `site/` is missing). |
 | `python3 build.py samples` | List every entry still marked as a sample. |
 | `python3 build.py clean` | Delete `site/` and `out/`. |
@@ -32,7 +32,7 @@ If none is found it stops with a message listing what it tried.
 
 **Deploy.** `.github/workflows/pages.yml` runs `python3 build.py pdf` on every
 push to `main` (the Ubuntu runner has Chrome) and publishes `site/`, PDFs
-included, to GitHub Pages. A validation error or an over-long session fails the
+included, to GitHub Pages. A validation error or an over-long sheet fails the
 workflow, and nothing is deployed.
 
 ---
@@ -351,7 +351,7 @@ for lyrics and unknown fields are rejected.
 | `key` | yes | The key you hear (as on the recording). |
 | `capo` | no | Capo fret (default 0). Chord shapes in `chords` are what you **finger** with the capo on. |
 | `tuning` | no | As for chords. Every chord used must declare the same tuning. |
-| `tempo` | no | BPM (shown as ♩ = N). |
+| `tempo` | no | BPM of the record (shown as ♩ = N). Session sheets print each week's practice tempo as a percentage of it, so give every core song one. |
 | `feel` | no | "Straight eighths", "Shuffle", "Ballad"… |
 | `time` | no | `"4/4"` (default), `"3/4"`, `"6/8"`… The top number = beat slashes per bar. |
 | `level` | no | Level number this song belongs to (informational). |
@@ -440,108 +440,179 @@ warning.
 
 ## 6. Practice levels — `data/levels/<id>.json`
 
-A level = one printable packet. It must have **exactly four sessions named
-A, B, C, D, in that order, each exactly 45 minutes** (sum of block minutes).
+A level = one printable packet. Its heart is **sixteen session sheets**: weeks
+1–4 × sessions A, B, C, D, each printed on one sheet of paper.
+
+### The design rule: one self-contained sheet per session
+
+The player practises from paper on a music stand. **Everything one session
+needs is on one sheet** — what to do on the front, every diagram it needs on the
+back — so nothing else is opened during the 45 minutes (the one exception: the
+full song chart in the Songs section when a block plays a *whole* song through;
+the bars being drilled are always on the sheet). Concretely:
+
+- **No indirection.** A sheet never says "this week's pair", "see the drill
+  page", "lines 1–5 from page 3". Templates may say "this week's…"; the engine
+  resolves it into literal chords, scale, section and tempo for each week.
+- **The exact chord changes come first, in large bold type**, as the first thing
+  in every chord-change block (`A ↔ Dmaj9/F♯`, `D → Dsus4 → D → Dsus2`).
+- **The method is printed as short numbered steps** (the drill's own `step`
+  text, inline), including the answer for this pair where a drill asks a
+  question (the anchor hunt prints what stays, slides and jumps).
+- **Every block answers: what exactly do I play, how (strum / picking), how
+  fast (metronome), for how long (minutes and clock times), and what do I
+  record (a blank).** Capo or tuning for the day is printed at the top of the
+  sheet and in the song's line.
+- **No abbreviations for song names** (write *Fake Plastic Trees*, never *FPT*).
+- **The back holds every diagram the front names and nothing else**: chord
+  boxes grouped by transition in the order used (pairs side by side), the
+  primer and colour-line shapes, the scale position with its finger row and
+  START/order panel, the bar strips of the song sections worked that day, and
+  any answers. When the back would overflow, the engine drops the least
+  essential item and prints an explicit pointer instead (colour-line shapes
+  become a fret list, e.g. `Asus4 x02230`; a whole-song chart becomes "Chart of
+  … : Songs section at the back of the packet") — it never shrinks diagrams.
+
+### Fields
 
 ```json
 {
-  "id": "level-02",
-  "number": 2,
-  "title": "Minor chords and the I–vi–IV–V",
-  "summary": "One paragraph for the roadmap and the overview page.",
-  "goals": ["…", "…"],
-  "exit_criteria": ["30 clean G ↔ Em changes in a minute.", "…"],
-  "drills": [
-    {"id": "one-minute", "title": "One-minute changes",
-     "instructions": "Set a one-minute timer…", "chords": ["G_open", "Em_open"],
-     "metronome": {"start": 60, "target": 80}}
-  ],
-  "benchmarks": [{"name": "G ↔ Em changes in 1 min", "target": "30"}],
-  "chords": [], "scales": [], "songs": [],
-  "weeks": 4,
-  "sessions": [
-    {"name": "A", "title": "Short title", "focus": "One-line focus (optional)",
-     "blocks": [
-       {"minutes": 5, "title": "Warm-up", "instructions": "…"},
-       {"minutes": 10, "title": "Changes", "instructions": "…",
-        "chords": ["G_open", "Em_open"], "drill": "one-minute",
-        "metronome": {"start": 60, "target": 80}, "record": "Changes in 1 minute"}
-     ]},
-    {"name": "B", "…": "…"}, {"name": "C", "…": "…"}, {"name": "D", "…": "…"}
-  ]
+  "id": "level-02", "number": 2, "title": "…", "summary": "…",
+  "goals": ["…"], "exit_criteria": ["…"], "weeks": 6,
+  "drills": [{"id": "change-loop", "title": "Change loop", "instructions": "Full text for the glossary.",
+              "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0)."}],
+  "benchmarks": [{"name": "1 · Bm (A2) ↔ F♯m (E2), changes/min", "target": "35",
+                  "chords": ["Bm_barre_A2", "Fsharpm_barre_E2"]}],
+  "lines": [{"id": "E3", "label": "E-shape family, fret 3", "chords": ["G_barre_E3", "Gm_barre_E3"], "note": "barre never lifts"}],
+  "week_plan": [ {week 1}, {week 2}, {week 3}, {week 4} ],
+  "sessions": [ {A}, {B}, {C}, {D} ]
 }
 ```
 
 | Field | Req. | Meaning |
 |---|---|---|
-| `id` | yes | Becomes `practice/<id>.html` and `pdf/<id>.pdf`. Use `level-01`, `level-02`… |
-| `number` | yes | Unique; the roadmap is sorted by it. |
-| `title`, `summary` | yes | |
-| `goals` | yes | List of strings (overview page). |
-| `exit_criteria` | yes | "Ready to move on when…" — 4–6 checkable items, printed as a checklist (on the week-plan page if the level has one, otherwise on the overview and the log page). |
-| `status` | no | One line shown in a bar under the title, e.g. "First draft — re-tune from the Level 2 check-in". |
-| `reading` | no | Learn chapters to read that month, in order: a chapter slug (`"changing-chords"`) or `{"chapter": slug, "note": "week 1 — …"}`. Validated against the chapters; printed as "Ch. 8 Changing chords — note" (the number is the chapter's current position, computed at build time) with a tick box. |
-| `song_plan` | no | When to switch from a core song to an alternate (printed on the week-plan page). |
-| `week_plan` | no | List of weeks (row 1 = week 1), each `{"chords", "fretboard", "song", "tempo"}` (strings; `tempo` optional; `**bold**` allowed). Printed as the week-by-week table. Sessions say "this week's pair / scale / section" and the table supplies it, so the same four pages stay fresh for a month. At most `weeks` rows; extra log weeks get a "repeat the last row" note. |
-| `chord_groups` | no | `[{"label", "chords", "note"?}]`: the curated chord reference, printed group by group (4 large diagrams per row). Any chord a drill or block uses that is not in a group is added under "Also in the sessions". |
-| `stuck`, `skip_ahead` | no | The rules for "still not there after 6 weeks" and "too easy", printed under the exit checklist. |
-| `checkin` | no | Extra level-specific questions for the check-in sheet. |
-| `drills` | no | Reusable exercises `{id, title, instructions, chords?, scales?, metronome?}`; printed on their own Drills page(s); blocks point at them with `"drill": "<id>"`. Drill ids are local to the level. A drill whose id is one of the named drills in the "Changing chords" chapter (`one-minute`, `air-shape`, `place-lift`, `slow-motion`, `anchor`, `bass-first`, `leave-early`, `change-loop`, `tempo-ladder`, `eyes-closed`, `barre-pulse`, `random-pairs`, `song-loop`) is marked "(Ch. N)" with that chapter's current number (computed, so inserting a chapter never needs a fix here); keep its title the chapter's name. |
-| `benchmarks` | no | `{name, target}` rows of the log page's benchmark table and the check-in sheet (target is text: `"30"`, `"84 bpm"`). Session D measures them. |
-| `chords`, `scales`, `songs` | no | Extra ids to include on the reference pages. `songs` is also the overview's song list (with Core/Alternate from each song's `role`). |
-| `weeks` | no | Rows in the practice log, benchmark columns and the "Week 1 2 3 …" strip on each session page (default 4; the six levels use 6 so a stuck level has room). |
-| `sessions` | yes | Exactly A, B, C, D. |
+| `id`, `number`, `title`, `summary`, `goals` | yes | As before; `id` becomes `practice/<id>.html` and `pdf/<id>.pdf`. |
+| `exit_criteria` | yes | 4–6 checkable items, printed as a checklist on the cover. |
+| `weeks` | no | Rows in the practice log (default 4; the six levels use 6). Must be ≥ 4. Weeks 5–6 repeat week 4's sheets (rule printed on the cover). |
+| `week_plan` | yes | **Exactly four weeks** of structured content (below). |
+| `sessions` | yes | Exactly A, B, C, D: the session **templates** (below). |
+| `drills` | no | `{id, title, instructions, step?}`. `instructions` is the full text printed in the drill glossary; `step` is the one-line version printed inline on the sheets (it may use `{anchor}`, `{pair}`, `{how}`, `{loop}`, `{song}`, `{sections}`, `{tempo}`, `{bpm}`, `{slow}`). Named drills of the "Changing chords" chapter are marked "(Ch. N)" in the glossary. |
+| `benchmarks` | no | `{name, target, chords?, label?, scale?, anchor?}`. Session D measures them; `chords` (ids) puts the pair's diagrams on the back of the sheets that measure or primer it, and lets a "weakest pair" refer to it; `anchor` is its stays/slides/jumps note (default: the hand-written anchor of a week pair with the same chords, else computed). |
+| `lines` | no | Named chord lines (colour lines, shape-family walks): `{id, label?, chords, note?}`. A block lists them by id; the front prints the chord names in order, the back their shapes (with the note). |
+| `chord_groups`, `chords`, `scales`, `songs` | no | Reference-section content: the curated chord page and the overview's song list. |
+| `reading`, `song_plan`, `stuck`, `skip_ahead`, `checkin`, `status` | no | As before (cover, glance page, check-in sheet). |
 
-Session: `name` (A–D), `title`, optional `focus`, `blocks`.
+#### A week — `week_plan[n]`
 
-Block:
+```json
+{"theme": "One line for the at-a-glance page",
+ "pairs": [
+   {"chords": ["A_open", "Dmaj9_over_Fsharp_open"],
+    "anchor": "Middle and ring stay (strings 3 and 2, fret 2); the index lifts; the thumb comes over…",
+    "song": "fake-plastic-trees", "loop": "Asus4 A | Dmaj9/F# | %", "where": "Fake Plastic Trees, Section A bars 4–6"},
+   {"chords": ["D_open", "Dsus4_open", "D_open", "Dsus2_open"], "how": "hammer-ons in a held D: …"},
+   {"chords": ["Cmaj7_open", "G7_open"]}],
+ "scale": "C_major_open",
+ "key_chords": "C = **I** · Dm = **ii** · …",
+ "vars": {"key": "C", "prog": "C Am F G"},
+ "songs": [{"song": "fake-plastic-trees", "sections": ["Section A (the verse)"], "tempo": 52},
+           {"song": "here-comes-the-sun", "sections": ["Intro / Verse"], "tempo": 77}]}
+```
 
-| Field | Req. | Meaning |
-|---|---|---|
-| `minutes` | yes | Positive whole number. Blocks must total 45. |
-| `title` | yes | |
-| `instructions` | yes | A string, or a list of strings (one paragraph each). `**bold**`/`*italic*` allowed. |
-| `chords`, `scales`, `songs` | no | Ids; listed by name under the block and pulled into the reference pages. |
-| `drill` | no | Id of one of this level's drills. |
-| `metronome` | no | `{"start": 60, "target": 80}` (either key optional) or just `80` (target). Prints "Metronome: start 60 → target 80 · today ____ bpm". |
-| `record` | no | Label for a write-in blank, e.g. `"Changes in 1 minute"`. |
+- `pairs` — **exactly three**; pair 1 is the hard one. Each pair is one of:
+  - `{"chords": [ids…]}` — two chords print as `A ↔ B`, three or more as a line
+    `A → B → C` (or set `"join"`). Optional: `label` (display text instead of
+    the names; a pair with no chords needs one — e.g. a retuning task),
+    `anchor` (what stays / slides / jumps; computed from the fingerings if
+    omitted — write it by hand for the pairs that matter), `how` (the strum or
+    technique, printed under the name), `song` + `loop` (the song it comes from
+    and the bars around it, in bar syntax, validated against the song's chord
+    symbols), `where` (where it sits, printed beside the name).
+  - `{"weakest": [default ids], "pool": [benchmark numbers]}` — "your weakest
+    pair": the sheet prints a write-in line *My pair this week: ____ ↔ ____*,
+    how to pick it (the lowest of those benchmarks on last week's Session D
+    sheet) and the default when there is no data; the back draws every pool
+    benchmark's chords with its anchor.
+  - `{"random": [ids]}` — random pairs drawn from the pool (listed on the front,
+    drawn on the back).
+- `scale` — the week's scale id (blocks use it with `"scale": "week"`).
+- `key_chords`, `vars` — free text placeholders (`{key_chords}`, `{v:name}`).
+- `songs` — the week's songs in order (`song: 1` in a block = the first), each
+  `{song, sections?, tempo?, record?, note?}`. `sections` are section names
+  (validated) or `["all"]`; `tempo` is this week's bpm, printed with its
+  percentage of the song's own `tempo` (give every core song a `tempo` = the
+  record's); `record: true` = play with the record.
 
-**Reference pages** contain, de-duplicated and in this order: the level's own
-`chord_groups`, `chords`/`scales`/`songs` lists, then everything the drills and
-blocks reference. Song chords are **not** added to the chord pages (every song
-chart in the packet prints its own chord row) — put the hard ones in a
-`chord_group` so they are drilled from the reference page.
+#### A session template — `sessions[n]`
 
-### The printed packet (and on-screen page)
+`{name, title, focus?, blocks}`. Every block, after the week is applied, must
+leave the session at **exactly 45 minutes**.
 
-1. Overview — level, `status`, summary, a fixed "how to use this packet" box
-   (the four day types from the session titles, circle the week, tick, log),
-   goals, reading list, songs.
-2. The month, week by week (if `week_plan`, `stuck` or `skip_ahead` is set) —
-   week-plan table, `song_plan`, exit checklist, stuck / too-easy rules.
-3. Drills — every drill's full instructions.
-4. Session A, B, C, D — **one Letter page each**, checkbox + clock times per
-   block, a "Week 1 2 3 4 …" strip to circle, Date, metronome/record blanks,
-   two Notes lines.
-5. Chord shapes — grouped (`chord_groups`), or 9 per page.
-6. Scales & fretboard (if any) — the "How to practise a scale" box, then the
-   playable positions (fingering and order beside each), then the maps; runs
-   to a second page when it needs to.
-7. One page per song chart (the level kicker is hidden on song pages so the
-   chart fits as it does on its own).
-8. Practice log — weeks × sessions grid (tick, date, minutes), benchmark table.
-9. Check-in sheet — finished / weeks / sessions / exit boxes, final benchmark
-   numbers, chords that still feel bad, songs loved and disliked, real session
-   length, more of / less of, plus the level's `checkin` questions. It is what
-   the next level is re-tuned from.
+| Block field | Meaning |
+|---|---|
+| `minutes`, `title` | Required. Title may use placeholders (`"Fretboard: {scale}"`). |
+| `pairs` | Week pair numbers this block works on, e.g. `[1]` or `[2, 3]`: their names are printed first, large and bold; their chords go on the back. |
+| `steps` | The method as numbered steps. Each item is text, `{"drill": id, "count": "×10 on each chord"}` (the drill's `step` inline, headed by its title and count; a drill already spelled out earlier on the sheet prints "— as above"), or `{"text": …}`. Any step may carry `"if"` (`thumb`, `no_thumb`, `line`, `two`, `pair_song`, `not_pair_song`, `record`, `no_record`) and/or `"weeks": [2, 3]`. |
+| `instructions` | Plain paragraph(s) before the steps. |
+| `shapes` | Chord ids named on the front (primer grips…); drawn on the back. |
+| `lines` | Line ids (from the level's `lines`). |
+| `scale` | `"week"` or a scale id: drawn on the back with fingering and order. |
+| `song` | `1`/`2` (the week's songs), `"pair1"` (the song pair 1 comes from) or a song id. Prints the song line (title · section · tempo · capo/tuning); the back gets the section's bar strip. `sections` overrides the week's sections; `"show": "all"` puts the whole chart on the back (a whole-song play-through). |
+| `benchmarks` | Benchmark numbers measured here: printed with target and a *today* blank. |
+| `metronome` | `{"start", "target"}`, a number, or `"song"` (this week's song tempo). Printed in the block's title row with a *top today* blank. |
+| `record` | A write-in label. `record_each: true` prints one blank per pair (clean changes, or passes for a line, in a minute). |
+| `writein` | Labels of write-in lines (minutes, notes, the keeper…). |
+| `answer` | Text printed at the foot of the back (e.g. keys from memory). |
+| `weeks` | Per-week overrides of any field: `{"4": {…}, "3-4": {…}}`. `"song": null` removes the song; `"minutes": 0` drops the block. |
+| `drill` | The drill the block is built on (validated; informational). |
 
-**Fitting a session on one page.** Plan on at most ~6–7 blocks and ~1,200
-characters of instructions per session. `build.py` warns above 8 blocks or
-~1,500 characters; `build.py pdf` prints each level's sessions on their own and
-**fails** if any session takes more than one page, naming the session. Shorten
-instructions (move detail into a drill, which prints on the Drills page)
-rather than fighting the layout. Song charts should also fit one page (`pdf`
-warns if not): keep sections, notes and tips short; use `%` and `repeat`.
+**Placeholders** (text, titles, step texts): `{week}`, `{session}`, `{pair1}`
+`{pair2}` `{pair3}` (bold names), `{pair}` `{anchor}` `{how}` `{where}` `{loop}`
+(the block's first pair, or pair 1), `{scale}`, `{key_chords}`, `{song}`
+`{sections}` `{tempo}` `{bpm}` `{slow}` (= tempo − 10) `{capo}` (the block's song),
+`{song1}` `{song1.tempo}` … (the week's songs), `{v:name}`. An unknown or empty
+placeholder is a build error, so nothing can print unresolved.
+
+### What validation checks (`python3 build.py`)
+
+Every chord named in a pair, line, shape list or benchmark exists; every song,
+section, scale and drill exists; loop bars use the song's chord symbols; every
+placeholder resolves in every week; every one of the 16 resolved sheets totals
+exactly 45 minutes; four weeks, three pairs a week, sessions A–D.
+`python3 build.py pdf` then **fails unless** the cover and the at-a-glance page
+are one page each and **every sheet's front prints on one page and its back on
+one page** (it names the week, session and face that overflow), and each
+per-week PDF is exactly eight pages.
+
+### The printed packet
+
+1. **Cover** (one page): purpose, *How to use the sheets* (5 lines, including
+   "print double-sided"), goals, songs, exit checklist, the weeks 5–6 rule,
+   stuck / too-easy rules, reading list.
+2. **The month at a glance** (the cover's back): each week's three changes,
+   scale and song sections with tempos; when to switch songs.
+3. **The 16 session sheets**, W1-A … W4-D. Pages 1–2 are the cover sheet, so
+   every session front is an odd (right-hand) page and double-sided printing
+   gives one sheet per session; printed single-sided, each session is two
+   pages to lay side by side. Front: header (level, week, session, date, the
+   day's capo/tuning), then the timed blocks. Back: the diagrams.
+4. **Reference**: every song chart, the chord page (`chord_groups` first), the
+   scale pages with the *How to practise a scale* box, the drill glossary.
+5. **Practice log** (weekly ticks and the benchmark table the Session D
+   numbers are copied into) and the **check-in sheet**.
+
+Per-week PDFs `pdf/<id>-week-<n>.pdf` (that week's four sheets) are built
+alongside and linked from the level page, which lists the four weeks with
+their changes.
+
+### Fitting a sheet
+
+The front keeps the session type size (12 pt). Budget roughly 45 printed lines:
+seven blocks, one line per step. Keep drill `step` texts to one line, anchors
+to two, and put long explanations in the drill's glossary `instructions`.
+`build.py pdf` names any face that overflows; shorten its text (or trim a
+`how`) rather than fighting the layout. The back is fitted automatically (see
+the design rule) — keep the number of chords a session names reasonable.
 
 ---
 
@@ -676,12 +747,11 @@ one page with `python3 build.py pdf`.
 **Add a chapter.** Create `content/learn/NN-slug.html` with front matter;
 choose `order` to slot it between existing chapters (use gaps of 10). Build.
 
-**Add a level.** Copy `data/levels/level-02.json` (hand-written) to
-`data/levels/level-NN.json`, change `id`, `number`, text, sessions. (Levels
-3–6 were generated once from a script and are now ordinary files: edit them
-directly.) Keep every
-session at 45 minutes. Run `python3 build.py`, then `python3 build.py pdf` and
-open `out/pdf/level-NN.pdf` to confirm each session is one page.
+**Add a level.** Copy `data/levels/level-02.json` to `data/levels/level-NN.json`;
+change `id`, `number`, the text, the four weeks of `week_plan` (three pairs each,
+as chord ids) and the session templates. Run `python3 build.py`, then
+`python3 build.py pdf`, and look at `out/pdf/level-NN-week-1.pdf` page by page:
+each session must be one sheet that a player can use without any other page.
 
 ---
 
@@ -703,8 +773,11 @@ open `out/pdf/level-NN.pdf` to confirm each session is one page.
   should change in dark mode, and never distinguish things by colour alone
   (roots are squares).
 - Print layout → `@media print` in `static/style.css`; each `.sheet` is one
-  printed page (`break-after: page`). After any change run
-  `python3 build.py pdf` and look at the PDF.
+  printed page (`break-after: page`); session faces use the `facepage` page
+  box. Week resolution and the back-page contents → `engine/sheets.py`;
+  rendering and the back-page fitting estimate (`_estimate`, `BACK_BUDGET`) →
+  `engine/pages.py`. After any change run `python3 build.py pdf` and look at
+  the PDF.
 - Constraints: Python standard library only; no JS frameworks, CDNs or web
   fonts (system font stacks); all links relative (the site must work from
   `file://` and under `https://USER.github.io/REPO/`).

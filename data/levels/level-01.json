@@ -1,214 +1,1148 @@
 {
-  "id": "level-01",
-  "number": 1,
-  "title": "Colour the open chords",
-  "summary": "Small, unfamiliar shapes are the bottleneck, not knowledge. This level works the colours one finger away from the open chords you own — sus2, sus4, add9, maj7, 7, m7, 6 — and the few grips that will feel foreign at first: two thumb-over chords, Bm7(add11), Em7/G and the open sevenths. Fake Plastic Trees holds one grip while the bass moves under it, slowly; Here Comes the Sun (capo 7) adds sus hammer-ons and odd-meter bars. Session B starts numbers in C, G and D.",
-  "goals": [
-    "Fake Plastic Trees with the record in the colour voicings (Dmaj9/F♯, Bm7(add11)).",
-    "Here Comes the Sun with the record (capo 7), sus hammer-ons on D and A, the 11/8 bridge counted.",
-    "Turn any open A, D, C or Am into its sus2, sus4, add9, maj7, 7, m7 or 6 relative by moving one finger, without looking.",
-    "Land the new grips — the two thumb chords, Bm7(add11), Em7/G, G7 and D7 — in one movement: 30+ clean changes a minute into each.",
-    "Play C, G and D major in open position, and name the six chords of each key (and the sevenths of C and G) by number."
-  ],
-  "status": "",
-  "reading": [
-    {"chapter": "changing-chords", "note": "read first, before Session A."},
-    {"chapter": "start-here", "note": "week 1 — how to read the diagrams in this packet."},
-    {"chapter": "the-vocabulary", "note": "week 1 — the map of the theory words."},
-    {"chapter": "the-raw-material", "note": "week 1."},
-    {"chapter": "how-chords-are-built", "note": "week 2."},
-    {"chapter": "open-colour-chords", "note": "week 2 — the one-finger variations."},
-    {"chapter": "chord-name-decoder", "note": "week 2 — skim; keep the table for reference."},
-    {"chapter": "keys-and-numbers", "note": "weeks 1–2 — Session B uses it from week 1."}
-  ],
-  "songs": ["fake-plastic-trees", "here-comes-the-sun", "good-feeling", "book-of-love", "first-cut-is-the-deepest"],
-  "song_plan": "Core: **Fake Plastic Trees** (slow; one grip with the bass moving under it) and **Here Comes the Sun** (capo 7; faster, with odd-meter bars). A week's section already solid? Take the next week's. Swap a core song for an alternate only when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks; keep that hard change in Session A either way. Alternates, easiest first: *Good Feeling* (sus decorations), *The Book of Love* (thumb D/F♯), *The First Cut Is the Deepest* (rock-G anchors).",
-  "weeks": 6,
-  "week_plan": [
-    {"chords": "**1** A ↔ Dmaj9/F♯ (thumb, 2x0220): middle and ring stay · **2** D → Dsus4 → D → Dsus2 as hammer-ons and pull-offs · **3** Cmaj7 ↔ G7: ring and middle cross a string together",
-     "fretboard": "C major, open position. Chords of C: C Dm Em F G Am = I ii iii IV V vi",
-     "song": "FPT section A. HCTS intro / verse",
-     "tempo": "FPT 52 (70%) · HCTS 77 (60%)"},
-    {"chords": "**1** Em7/G (322030) → D/F♯ (thumb) → Em, HCTS refrain bar 6 · **2** Bm7(add11) ↔ A: the middle finger stays · **3** colour line 3: D → Dmaj7 → D7 → D6",
-     "fretboard": "C major in 3rds. Sevenths of C: Cmaj7 Dm7 Em7 Fmaj7 G7 Am7",
-     "song": "FPT section B, then A and B in order. HCTS refrain",
-     "tempo": "FPT 59 (80%) · HCTS 90 (70%)"},
-    {"chords": "**1** Dmaj9/F♯ → E → Dsus2, FPT bars 7–9 · **2** F → C → G → D, HCTS bridge, one chord per click · **3** C → Cmaj7 → C7 → Fmaj7",
-     "fretboard": "G major, open position. Chords of G: G Am Bm C D Em; sevenths Gmaj7 Am7 Bm7 Cmaj7 D7 Em7",
-     "song": "FPT whole song, in the record's order. HCTS bridge, 3+3+3+2",
-     "tempo": "FPT 67 (90%) · HCTS 103 (80%)"},
-    {"chords": "**1** your weakest benchmark pair (log page) · **2–3** random pairs from the chord page",
-     "fretboard": "D major, open position (HCTS's shapes). Chords of D: D Em F♯m G A Bm",
-     "song": "Both songs with the record",
-     "tempo": "FPT record (≈74) · HCTS 116 (90%) → record (≈129)"}
-  ],
-  "chord_groups": [
-    {"label": "Fake Plastic Trees — one grip, the bass moves", "note": "from A, middle and ring stay put for Dmaj9/F♯ and Bm7(add11)",
-     "chords": ["Asus4_open", "Dmaj9_over_Fsharp_open", "Bm7add11_open", "Dsus2_open"]},
-    {"label": "Here Comes the Sun — capo 7", "note": "thumb over for D/F♯; hammer the sus notes inside D and A",
-     "chords": ["D_over_Fsharp", "Em7_over_G_open", "Dsus4_open", "A7_open"]},
-    {"label": "Sevenths of C — maj7 · m7 · dominant 7", "note": "Session B, week 2; Am7 is below, Em7 (022030) on the drill page",
-     "chords": ["Cmaj7_open", "Dm7_open", "Fmaj7_open", "G7_open"]},
-    {"label": "Colour lines — maj7, 7, 6 on D; m7 on A", "note": "line 3: only the string-2 note falls, D C♯ C B",
-     "chords": ["Dmaj7_open", "D7_open", "D6_open", "Am7_open"]}
-  ],
-  "scales": ["C_major_open", "G_major_pos_G", "D_major_open"],
-  "exit_criteria": [
-    "Benchmark pairs 1–4 at target (30 / 35 / 30 / 30 a minute) in two Session Ds in a row.",
-    "Fake Plastic Trees with the record, colour voicings, thumb chords clean, no stops.",
-    "Here Comes the Sun with the record, capo 7, bridge counted, no stops.",
-    "Colour lines 1–5 one bar per chord at 80 with eyes closed, every string clean.",
-    "G major open position in eighths at 80 (START → top → bottom → root), from memory; then the six chords of C, G and D saying the numbers, no hesitation.",
-    "Chapters 1–8 read."
-  ],
-  "stuck": "Not every box ticked after 6 weeks? Move on anyway. Keep one song from this level (Fake Plastic Trees, or an easier alternate) as a 5-minute play-through in Level 2's Session D, and open every Level 2 Session A primer with your weakest pair until it reaches 30.",
-  "skip_ahead": "Pass every benchmark cold (first attempt, no practice that day) in week 1's Session D? Go straight to Level 2 and keep both songs as Session D play-throughs.",
-  "drills": [
-    {"id": "grip-primer", "title": "New-grip primer",
-     "instructions": "The level's genuinely new grips, each chosen because it breaks a habit your hand already has. **1 Thumb over:** Dmaj9/F♯ 2x0220 and D/F♯ 2x0232 — the thumb frets string 6 at fret 2 and its tip mutes string 5. **2 Spread grip:** Bm7(add11) x20230 — index on string 5, open strings between the fingers. **3 Back-to-front G:** Em7/G 322030 — ring on string 6, index on 5, little finger on 2. **4 Mirror sevenths:** G7 320001 and D7 xx0212 — the fingers sit in a different order from the G and D you know, so old habits pull them to the wrong strings. Each shape: air shape ×5, then place-and-lift ×10 at 60. About a minute per grip."},
-    {"id": "one-minute", "title": "One-minute changes",
-     "instructions": "Timer at 1:00. One down-strum per chord, change, strum the other, as fast as you can while staying clean. Count clean landings only: every string of the shape rings, no stray strings. Two rounds per pair; write the better count."},
-    {"id": "air-shape", "title": "Air shapes",
-     "instructions": "Hand off the neck. Form the whole shape an inch above the strings, land all fingers at once, strum once, check every string, lift. Ten per shape. On the thumb chords the thumb lands with the fingers, not after them."},
-    {"id": "place-lift", "title": "Place and lift",
-     "instructions": "Fret the shape, relax until the fingers just touch the strings, press again. Twenty presses, one per click at 60, no strumming. Use it on the new grips: the two thumb chords, Bm7(add11), Em7/G, G7 and D7."},
-    {"id": "anchor", "title": "Anchor hunt",
-     "instructions": "Before a new pair, say aloud what stays (anchor), what slides along its string (guide) and what jumps. Then ten changes keeping anchors down and guides touching. This level: **A ↔ Dmaj9/F♯** = finger A index–middle–ring; middle and ring stay on strings 3–2, the index lifts, the thumb comes over. **A ↔ Bm7(add11)** = middle stays, index hops from string 4 to string 5, ring slides up to fret 3. **G7 ↔ Cmaj7** = ring and middle cross one string together, index lifts. **Em7/G → D/F♯** = string 2 fret 3 sounds in both: try keeping the little finger on it."},
-    {"id": "slow-motion", "title": "Slow motion",
-     "instructions": "Make the change over a slow count of five, every finger moving at once on the shortest path. Watch the fingers. Five slow, then five at normal speed."},
-    {"id": "change-loop", "title": "Change loop",
-     "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero. For a line of three or four chords, loop the whole line."},
-    {"id": "tempo-ladder", "title": "Tempo ladder",
-     "instructions": "One chord per bar, four down-strums. Start where the change is perfect (try 50). Three clean passes: +4 bpm. A miss: −8 bpm. Write the top clean tempo in today's blank."},
-    {"id": "bass-first", "title": "Bass first",
-     "instructions": "For the thumb chords (Dmaj9/F♯, D/F♯): on beat 1 play only the thumb's F♯ (string 6, fret 2), then strum the rest on beat 2. Ten times; then land the thumb first inside a single full strum."},
-    {"id": "eyes-closed", "title": "Eyes closed",
-     "instructions": "Make the change without looking. Open your eyes after landing to check. Ten times."},
-    {"id": "leave-early", "title": "Leave early",
-     "instructions": "Down-up eighths, four bars per chord. On the last “and” of each bar let go and strum the open strings while travelling. In Here Comes the Sun do it on every change; in Fake Plastic Trees, into the thumb chord."},
-    {"id": "song-loop", "title": "Song loop",
-     "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo. Then add a bar either side. Then the whole section."},
-    {"id": "random-pairs", "title": "Random pairs",
-     "instructions": "Write the 16 chord names from the chord page on scraps of paper. Draw two, do one-minute changes, write the pair and the count on the back of the sheet. Draw again."},
-    {"id": "one-finger", "title": "Colour lines",
-     "instructions": "One bar per chord, four down-strums, metronome 70 → 90; only the named finger moves. **1 A:** x02220 → Asus4 x02230 (little finger on) → A → Asus2 x02200 (lift ring) → A. **2 D:** xx0232 → Dsus4 xx0233 (little finger on) → D → Dsus2 xx0230 (lift middle) → D. **3 D line:** D → Dmaj7 xx0222 → D7 xx0212 → D6 xx0202 — only the string-2 note moves (D C♯ C B), but the grip changes each time. **4 C:** x32010 → Cmaj7 x32000 (lift index) → C → C7 x32310 (little finger on) → C → Cadd9 x32030 (index off, little finger to string 2 fret 3) → C. **5 Minor:** Am x02210 → Am7 x02010 (lift ring) → Am; Em 022000 → Em7 022030 (little finger on) → Em."},
-    {"id": "scale-3rds", "title": "Scale in 3rds",
-     "instructions": "From START play pairs a 3rd apart, 1–3, 2–4, 3–5 … (C: C–E, D–F, E–G …; G: G–B, A–C …; D: D–F♯, E–G …) up to the top note, then down from the top (C: G–E, F–D, E–C …); end on the root. Quarters at 60 until clean, then eighths."},
-    {"id": "scale-chords", "title": "Scale, then its chords",
-     "instructions": "Play the scale once, START → top → bottom → root. Then strum the key's chords, one bar each, saying the numbers aloud. **C:** C Dm Em F G Am = I ii iii IV V vi. **Sevenths of C:** Cmaj7 x32000, Dm7 xx0211, Em7 022030, Fmaj7 xx3210, G7 320001, Am7 x02010 = Imaj7 iim7 iiim7 IVmaj7 V7 vim7. **G:** G Am Bm C D Em (Bm x24432). **Sevenths of G:** Gmaj7 320002, Am7 x02010, Bm7 x20202, Cmaj7 x32000, D7 xx0212, Em7 022030. **D:** D Em F♯m G A Bm (F♯m 244222). Then I–vi–IV–V in this week's key: C Am F G · G Em C D · D Bm G A."},
-    {"id": "find-root", "title": "Sing and find the root",
-     "instructions": "Strum a chord. Hum its lowest note. Find that note on string 6 and on string 5 below fret 12, play it against the chord, say its name. Write the frets on the session page."},
-    {"id": "count-11", "title": "Count 3+3+3+2",
-     "instructions": "Here Comes the Sun bridge. Metronome at 150 and call each click an eighth note. Say “1-2-3 1-2-3 1-2-3 1-2”, one strum on each “1”: F, C, G, D. Then one 4/4 bar of D and a 7/8 bar of A7 counted “1-2 1-2 1-2-3”. Five clean passes, then +10."},
-    {"id": "make-something", "title": "Make something",
-     "instructions": "Pick a home chord (A or D). Choose three more shapes from the chord page. Loop them four beats each. Every pass change one thing: the order, one colour (sus2, sus4, maj7, 7 or 6), or the rhythm. Keep the version you'd want to play again; write it in the session's Notes line."}
-  ],
-  "benchmarks": [
-    {"name": "1 · A ↔ Dmaj9/F♯ (thumb, 2x0220), changes/min", "target": "30"},
-    {"name": "2 · Bm7(add11) (x20230) ↔ A, changes/min", "target": "35"},
-    {"name": "3 · Em7/G (322030) ↔ D/F♯ (thumb), changes/min", "target": "30"},
-    {"name": "4 · G7 (320001) ↔ Cmaj7 (x32000), changes/min", "target": "30"},
-    {"name": "5 · Colour line 3 (D Dmaj7 D7 D6), 1 per beat, bpm", "target": "80"},
-    {"name": "6 · G major open position, eighths, top clean bpm", "target": "80"},
-    {"name": "7 · Fake Plastic Trees: stops", "target": "0 (record)"},
-    {"name": "8 · Here Comes the Sun: stops", "target": "0 (record)"}
-  ],
-  "checkin": [
-    "Fake Plastic Trees: colour voicings or the simple chart? What did your teacher change?",
-    "New grips that still feel foreign; did they ease week to week? (yes / slowly / no)"
-  ],
-  "sessions": [
-    {"name": "A", "title": "Chord day",
-     "focus": "The new grips and this week's three pairs (week plan, column 1). Pair 1 is the hard one.",
-     "blocks": [
-       {"minutes": 5, "title": "Primer: the new grips",
-        "instructions": "Grips 1–4 from the drill page, thumb chords first: air shape ×5, then place-and-lift ×10 at 60, on each shape.",
-        "drill": "grip-primer", "metronome": 60},
-       {"minutes": 12, "title": "Pair 1: the full recipe",
-        "instructions": "Anchor hunt (say what stays, slides, jumps) → slow motion ×5 → change loop to 10 clean → tempo ladder from 50, one chord per bar. Thumb chord in the pair? Bass first ×10 before the ladder. Stop at the clock even if it's going well.",
-        "drill": "tempo-ladder", "metronome": {"start": 50, "target": 80}},
-       {"minutes": 8, "title": "Pairs 2 and 3",
-        "instructions": "Change loop to 10 clean on each, then one-minute changes: two rounds each. Write the better count. A line of three or four chords? Loop the line and count clean passes.",
-        "drill": "one-minute", "record": "Pair 2 ____ / pair 3"},
-       {"minutes": 5, "title": "Colour lines",
-        "instructions": "Lines 1–5 from the drill page, one bar per chord. Last pass of lines 1, 2 and 4 with eyes closed.",
-        "drill": "one-finger", "metronome": {"start": 70, "target": 90}},
-       {"minutes": 4, "title": "Fretboard: this week's key",
-        "instructions": "This week's scale once in the scale-page order (START → top → bottom → root), one note per click at 60; then its chords one bar each, saying the numbers.",
-        "drill": "scale-chords", "scales": ["C_major_open", "G_major_pos_G", "D_major_open"]},
-       {"minutes": 8, "title": "Song: put pair 1 back in",
-        "instructions": "In the song pair 1 comes from (week 4: the song with more stops last Session D): song loop on the bars with the change, then this week's section ×3 at this week's tempo.",
-        "songs": ["fake-plastic-trees", "here-comes-the-sun"], "drill": "song-loop"},
-       {"minutes": 3, "title": "Log",
-        "instructions": "Log page: tick A, write the minutes. In Notes: the change that felt worst today."}
-     ]},
-    {"name": "B", "title": "Fretboard day",
-     "focus": "Scales and numbers in the open keys, then both songs by number (week plan, column 2).",
-     "blocks": [
-       {"minutes": 4, "title": "Primer",
-        "instructions": "Air shapes ×10 on the two chords of pair 1, then the same change with eyes closed ×10.",
-        "drill": "eyes-closed"},
-       {"minutes": 10, "title": "This week's scale",
-        "instructions": "Scale-page box: START → top → bottom → root, saying each number. One note per click at 60, then eighths on the tempo ladder. Week 2: in 3rds too.",
-        "drill": "scale-3rds", "metronome": {"start": 60, "target": 80}},
-       {"minutes": 9, "title": "Scale, then its chords",
-        "instructions": "Scale once, then the key's chords one bar each, saying the numbers (weeks 2–3: the sevenths too). Then I–vi–IV–V in this week's key.",
-        "drill": "scale-chords", "metronome": 70},
-       {"minutes": 4, "title": "Find the bass line",
-        "instructions": ["Fake Plastic Trees' bass notes. Strum A, Dmaj9/F♯, E, Dsus2, Bm7(add11); hum each lowest note and find it on string 6 and string 5. Write the frets (string 6 / string 5):", "A ___ / ___ · F♯ ___ / ___ · E ___ / ___ · D ___ / ___ · B ___ / ___"],
-        "drill": "find-root"},
-       {"minutes": 8, "title": "Song by numbers: Fake Plastic Trees",
-        "instructions": "Key of A: A = I, Dmaj9/F♯ = vi (it stands in for F♯m), E = V, Dsus2 = IV, Bm7(add11) = ii. Section A ×2 at this week's tempo, saying each number as you change. Then plain I–vi–V–IV in G (G Em D C) and C (C Am G F).",
-        "songs": ["fake-plastic-trees"], "metronome": {"start": 52, "target": 74}},
-       {"minutes": 7, "title": "Song by numbers: Here Comes the Sun",
-        "instructions": "Capo 7, D shapes = key of D. Verse D D G A7 = I I IV V7; the refrain's E7 = II7 (the V of V). Bridge F C G D = ♭III ♭VII IV I (three from outside the key). Verse ×2, refrain ×1 at this week's tempo, leaving early.",
-        "songs": ["here-comes-the-sun"], "drill": "leave-early", "metronome": {"start": 77, "target": 129}},
-       {"minutes": 3, "title": "Log",
-        "instructions": "Log page: tick B, write the minutes. Notes: anything in the scale you still have to look at."}
-     ]},
-    {"name": "C", "title": "Song day",
-     "focus": "Longest song work: isolate this week's hard change (pair 1), then both songs in time at this week's tempos.",
-     "blocks": [
-       {"minutes": 4, "title": "Primer",
-        "instructions": "Place-and-lift ×20 and air shapes ×10 on the two chords of pair 1. Thumb chord in the pair? Bass first ×10 as well.",
-        "drill": "place-lift"},
-       {"minutes": 8, "title": "The hard change",
-        "instructions": "Change loop to 10 clean, then tempo ladder one chord per bar from 50.",
-        "drill": "change-loop", "metronome": {"start": 50, "target": 84}},
-       {"minutes": 4, "title": "Fretboard: the bass under the songs",
-        "instructions": "D major open position once in the scale-page order, one note per click at 60. Then only the bass notes of Fake Plastic Trees section A, one per bar, saying the numbers: A A A A · F♯ F♯ F♯ E · D A D D = 1 1 1 1 · 6 6 6 5 · 4 1 4 4.",
-        "scales": ["D_major_open"]},
-       {"minutes": 13, "title": "Fake Plastic Trees",
-        "instructions": "Song loop round the hard change if it is in this song (4 min). This week's section ×3 at this week's tempo. Then everything you have learned, without stopping — fumble through. Weeks 3–4: the last 4 minutes with the record.",
-        "songs": ["fake-plastic-trees"], "drill": "song-loop", "metronome": {"start": 52, "target": 74},
-        "record": "Stops"},
-       {"minutes": 13, "title": "Here Comes the Sun",
-        "instructions": "Bridge: count 3+3+3+2 out loud, one strum per group — F C G D (3 min). Then this week's section ×2 with the sus hammer-ons on D and A, and the whole song without stopping, leaving early on every change. Weeks 3–4: with the record.",
-        "songs": ["here-comes-the-sun"], "drill": "count-11", "metronome": {"start": 77, "target": 129},
-        "record": "Stops"},
-       {"minutes": 3, "title": "Log",
-        "instructions": "Log page: tick C, write the minutes. Notes: the bar where you stopped, if any."}
-     ]},
-    {"name": "D", "title": "Mix and measure",
-     "focus": "Short versions of everything, the benchmarks with numbers, and five minutes of your own music.",
-     "blocks": [
-       {"minutes": 4, "title": "Primer",
-        "instructions": "Air shapes ×5 on each chord in benchmarks 1–4 (log page). Nothing more — the tests are taken cold.",
-        "drill": "air-shape"},
-       {"minutes": 12, "title": "Benchmarks",
-        "instructions": "One-minute changes, one round each, cold: **1** A ↔ Dmaj9/F♯ · **2** Bm7(add11) ↔ A · **3** Em7/G ↔ D/F♯ · **4** G7 ↔ Cmaj7. Then tempo ladders from 60: **5** colour line 3, one chord per beat; **6** G major open position in eighths, START → top → bottom → root. Write all six numbers in this week's column of the log.",
-        "drill": "one-minute", "scales": ["G_major_pos_G"]},
-       {"minutes": 5, "title": "Keys from memory",
-        "instructions": "On the back of this sheet write the six chords of C, G and D with their numbers, and the sevenths of C. Check against the drill page. Then play G's six, eyes closed.",
-        "drill": "scale-chords"},
-       {"minutes": 16, "title": "Songs, measured",
-        "instructions": "Fake Plastic Trees, then Here Comes the Sun: with the record from week 3, at this week's tempo before that. Count the stops; write benchmarks 7 and 8 in the log.",
-        "songs": ["fake-plastic-trees", "here-comes-the-sun"], "record": "Stops: FPT ____ / HCTS"},
-       {"minutes": 5, "title": "Make something",
-        "instructions": "Home chord A or D plus three shapes from the chord page, four beats each, looped. Each pass change one thing: order, one colour, or the rhythm. Write the keeper (chords and strum) in Notes.",
-        "drill": "make-something"},
-       {"minutes": 3, "title": "Log and exit check",
-        "instructions": "Tick D in the log. Tick any exit box you passed today. Week 6 or all boxes ticked? Fill in the check-in sheet."}
-     ]}
-  ]
+ "id": "level-01",
+ "number": 1,
+ "title": "Colour the open chords",
+ "summary": "Small, unfamiliar shapes are the bottleneck, not knowledge. This level works the colours one finger away from the open chords you own — sus2, sus4, add9, maj7, 7, m7, 6 — and the few grips that will feel foreign at first: two thumb-over chords, Bm7(add11), Em7/G and the open sevenths. Fake Plastic Trees holds one grip while the bass moves under it, slowly; Here Comes the Sun (capo 7) adds sus hammer-ons and odd-meter bars. Session B starts numbers in C, G and D.",
+ "goals": [
+  "Fake Plastic Trees with the record in the colour voicings (Dmaj9/F♯, Bm7(add11)).",
+  "Here Comes the Sun with the record (capo 7), sus hammer-ons on D and A, the 11/8 bridge counted.",
+  "Turn any open A, D, C or Am into its sus2, sus4, add9, maj7, 7, m7 or 6 relative by moving one finger, without looking.",
+  "Land the new grips — the two thumb chords, Bm7(add11), Em7/G, G7 and D7 — in one movement: 30+ clean changes a minute into each.",
+  "Play C, G and D major in open position, and name the six chords of each key (and the sevenths of C and G) by number."
+ ],
+ "status": "",
+ "reading": [
+  {
+   "chapter": "changing-chords",
+   "note": "read first, before Session A."
+  },
+  {
+   "chapter": "start-here",
+   "note": "week 1 — how to read the diagrams in this packet."
+  },
+  {
+   "chapter": "the-vocabulary",
+   "note": "week 1 — the map of the theory words."
+  },
+  {
+   "chapter": "the-raw-material",
+   "note": "week 1."
+  },
+  {
+   "chapter": "how-chords-are-built",
+   "note": "week 2."
+  },
+  {
+   "chapter": "open-colour-chords",
+   "note": "week 2 — the one-finger variations."
+  },
+  {
+   "chapter": "chord-name-decoder",
+   "note": "week 2 — skim; keep the table for reference."
+  },
+  {
+   "chapter": "keys-and-numbers",
+   "note": "weeks 1–2 — Session B uses it from week 1."
+  }
+ ],
+ "songs": [
+  "fake-plastic-trees",
+  "here-comes-the-sun",
+  "good-feeling",
+  "book-of-love",
+  "first-cut-is-the-deepest"
+ ],
+ "song_plan": "Core: **Fake Plastic Trees** (slow; one grip with the bass moving under it) and **Here Comes the Sun** (capo 7; faster, with odd-meter bars). A week's section already solid? Take the next week's. Swap a core song for an alternate only when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks; keep that hard change in Session A either way. Alternates, easiest first: *Good Feeling* (sus decorations), *The Book of Love* (thumb D/F♯), *The First Cut Is the Deepest* (rock-G anchors).",
+ "weeks": 6,
+ "week_plan": [
+  {
+   "theme": "The thumb chord, sus hammer-ons, the crossing sevenths",
+   "pairs": [
+    {
+     "chords": [
+      "A_open",
+      "Dmaj9_over_Fsharp_open"
+     ],
+     "anchor": "Middle and ring stay (strings 3 and 2, fret 2); the index lifts; the thumb comes over to string 6 fret 2, its tip muting string 5.",
+     "song": "fake-plastic-trees",
+     "loop": "Asus4 A | Dmaj9/F# | %",
+     "where": "Fake Plastic Trees, Section A bars 4–6"
+    },
+    {
+     "chords": [
+      "D_open",
+      "Dsus4_open",
+      "D_open",
+      "Dsus2_open"
+     ],
+     "how": "hammer-ons in a held D: little finger on/off string 1 fret 3, middle off/on.",
+     "anchor": "Index and ring never move; only the little finger and the middle work, on string 1."
+    },
+    {
+     "chords": [
+      "Cmaj7_open",
+      "G7_open"
+     ],
+     "anchor": "Ring and middle cross one string together, same frets (Cmaj7 strings 5–4 → G7 strings 6–5); the index goes on string 1 fret 1. Back: the index lifts."
+    }
+   ],
+   "scale": "C_major_open",
+   "key_chords": "C = **I** · Dm = **ii** · Em = **iii** · F = **IV** · G = **V** · Am = **vi**",
+   "vars": {
+    "prog": "C Am F G",
+    "key": "C"
+   },
+   "songs": [
+    {
+     "song": "fake-plastic-trees",
+     "sections": [
+      "Section A (the verse)"
+     ],
+     "tempo": 52
+    },
+    {
+     "song": "here-comes-the-sun",
+     "sections": [
+      "Intro / Verse"
+     ],
+     "tempo": 77
+    }
+   ]
+  },
+  {
+   "theme": "The Here Comes the Sun turn, the Fake Plastic Trees turn, the D colour line",
+   "pairs": [
+    {
+     "chords": [
+      "Em7_over_G_open",
+      "D_over_Fsharp",
+      "Em_open"
+     ],
+     "anchor": "Em7/G → D/F♯: string 2 fret 3 is in both — keep the little finger on it and play D/F♯ with thumb, index, middle (the back shows the ring there; either works). D/F♯ → Em: middle and ring land on strings 5 and 4.",
+     "song": "here-comes-the-sun",
+     "loop": "Em7/G . D/F# Em | D A7",
+     "where": "Here Comes the Sun, Refrain bars 6–7 (capo 7)"
+    },
+    {
+     "chords": [
+      "Bm7add11_open",
+      "A_open"
+     ],
+     "anchor": "The middle stays on string 3 fret 2. The index hops from string 5 to string 4; the ring slides along string 2 from fret 3 to fret 2.",
+     "song": "fake-plastic-trees",
+     "loop": "Bm7(add11) | A",
+     "where": "Fake Plastic Trees, Section B"
+    },
+    {
+     "chords": [
+      "D_open",
+      "Dmaj7_open",
+      "D7_open",
+      "D6_open"
+     ],
+     "how": "Colour line 3: only the string-2 note falls, D → C♯ → C → B; the grip changes each time.",
+     "anchor": "Dmaj7: index barre at fret 2 on strings 3–1. D7: middle on string 3, index on string 2 fret 1. D6: middle on string 3, string 2 open."
+    }
+   ],
+   "scale": "C_major_open",
+   "key_chords": "C = **I** · Dm = **ii** · Em = **iii** · F = **IV** · G = **V** · Am = **vi**",
+   "vars": {
+    "prog": "C Am F G",
+    "key": "C",
+    "sevenths": "Cmaj7 x32000 = **Imaj7** · Dm7 xx0211 = **iim7** · Em7 022030 = **iiim7** · Fmaj7 xx3210 = **IVmaj7** · G7 320001 = **V7** · Am7 x02010 = **vim7**"
+   },
+   "songs": [
+    {
+     "song": "fake-plastic-trees",
+     "sections": [
+      "Section A (the verse)",
+      "Section B (the turn)"
+     ],
+     "tempo": 59,
+     "note": "Section B first, then A and B in order"
+    },
+    {
+     "song": "here-comes-the-sun",
+     "sections": [
+      "Refrain"
+     ],
+     "tempo": 90
+    }
+   ]
+  },
+  {
+   "theme": "The Fake Plastic Trees bass walk, the 11/8 bridge, the C colour line",
+   "pairs": [
+    {
+     "chords": [
+      "Dmaj9_over_Fsharp_open",
+      "E_open",
+      "Dsus2_open"
+     ],
+     "anchor": "Dmaj9/F♯ → E: the thumb lets go; middle and ring drop two strings together (to strings 5 and 4, fret 2); the index lands on string 3 fret 1. E → Dsus2: index to string 3 fret 2, ring to string 2 fret 3, middle lifts.",
+     "song": "fake-plastic-trees",
+     "loop": "Dmaj9/F# | E | Dsus2",
+     "where": "Fake Plastic Trees, Section A bars 7–9"
+    },
+    {
+     "chords": [
+      "F_open",
+      "C_open",
+      "G_open",
+      "D_open"
+     ],
+     "how": "The bridge's 11/8 bar: one chord per group, counted 1-2-3 1-2-3 1-2-3 1-2 (metronome 150, one click per count).",
+     "anchor": "F → C: ring and middle cross one string toward you, same frets; the index stays on string 2 fret 1. C → G: land middle and index on strings 6 and 5 first. G → D: index string 3, ring string 2, middle string 1.",
+     "song": "here-comes-the-sun",
+     "loop": "[11/8=3+3+3+2] F . . C . . G . . D . | [4/4] D | [7/8=2+2+3] A7",
+     "where": "Here Comes the Sun, Bridge (capo 7)"
+    },
+    {
+     "chords": [
+      "C_open",
+      "Cmaj7_open",
+      "C7_open",
+      "Fmaj7_open"
+     ],
+     "anchor": "C → Cmaj7: lift the index. → C7: index back on string 2 fret 1, little finger on string 3 fret 3. → Fmaj7: index stays; ring and middle cross one string away from you; little finger lifts."
+    }
+   ],
+   "scale": "G_major_pos_G",
+   "key_chords": "G = **I** · Am = **ii** · Bm x24432 = **iii** · C = **IV** · D = **V** · Em = **vi**",
+   "vars": {
+    "prog": "G Em C D",
+    "key": "G",
+    "sevenths": "Gmaj7 320002 = **Imaj7** · Am7 x02010 = **iim7** · Bm7 x20202 = **iiim7** · Cmaj7 x32000 = **IVmaj7** · D7 xx0212 = **V7** · Em7 022030 = **vim7**"
+   },
+   "songs": [
+    {
+     "song": "fake-plastic-trees",
+     "sections": [
+      "all"
+     ],
+     "tempo": 67,
+     "note": "the whole song in the record's order"
+    },
+    {
+     "song": "here-comes-the-sun",
+     "sections": [
+      "Bridge",
+      "Bridge, last pass"
+     ],
+     "tempo": 103
+    }
+   ]
+  },
+  {
+   "theme": "Your weakest pair, random pairs, both songs with the record",
+   "pairs": [
+    {
+     "weakest": [
+      "A_open",
+      "Dmaj9_over_Fsharp_open"
+     ],
+     "pool": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "random": [
+      "A_open",
+      "Dmaj9_over_Fsharp_open",
+      "Bm7add11_open",
+      "Em7_over_G_open",
+      "D_over_Fsharp",
+      "G7_open",
+      "Cmaj7_open",
+      "D7_open"
+     ]
+    },
+    {
+     "random": [
+      "A_open",
+      "Dmaj9_over_Fsharp_open",
+      "Bm7add11_open",
+      "Em7_over_G_open",
+      "D_over_Fsharp",
+      "G7_open",
+      "Cmaj7_open",
+      "D7_open"
+     ]
+    }
+   ],
+   "scale": "D_major_open",
+   "key_chords": "D = **I** · Em = **ii** · F♯m 244222 = **iii** · G = **IV** · A = **V** · Bm x24432 = **vi**",
+   "vars": {
+    "prog": "D Bm G A",
+    "key": "D",
+    "sevenths": "Gmaj7 320002 · Am7 x02010 · Bm7 x20202 · Cmaj7 x32000 · D7 xx0212 · Em7 022030 (the sevenths of G, as a review)"
+   },
+   "songs": [
+    {
+     "song": "fake-plastic-trees",
+     "sections": [
+      "all"
+     ],
+     "record": true
+    },
+    {
+     "song": "here-comes-the-sun",
+     "sections": [
+      "all"
+     ],
+     "tempo": 116,
+     "record": true
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "1",
+   "label": "Line 1 · A",
+   "chords": [
+    "A_open",
+    "Asus4_open",
+    "A_open",
+    "Asus2_open",
+    "A_open"
+   ],
+   "note": "little finger on, then lift the ring"
+  },
+  {
+   "id": "2",
+   "label": "Line 2 · D",
+   "chords": [
+    "D_open",
+    "Dsus4_open",
+    "D_open",
+    "Dsus2_open",
+    "D_open"
+   ],
+   "note": "little finger on, then lift the middle"
+  },
+  {
+   "id": "3",
+   "label": "Line 3 · D colours",
+   "chords": [
+    "D_open",
+    "Dmaj7_open",
+    "D7_open",
+    "D6_open"
+   ],
+   "note": "only the string-2 note falls: D C♯ C B"
+  },
+  {
+   "id": "4",
+   "label": "Line 4 · C",
+   "chords": [
+    "C_open",
+    "Cmaj7_open",
+    "C_open",
+    "C7_open",
+    "C_open",
+    "Cadd9_open_x32030",
+    "C_open"
+   ],
+   "note": "lift index · little on string 3 · index off, little on string 2"
+  },
+  {
+   "id": "5",
+   "label": "Line 5 · minor",
+   "chords": [
+    "Am_open",
+    "Am7_open",
+    "Am_open",
+    "Em_open",
+    "Em7_open",
+    "Em_open"
+   ],
+   "note": "lift the ring · add string 2 fret 3"
+  }
+ ],
+ "chord_groups": [
+  {
+   "label": "Fake Plastic Trees — one grip, the bass moves",
+   "note": "from A, middle and ring stay put for Dmaj9/F♯ and Bm7(add11)",
+   "chords": [
+    "Asus4_open",
+    "Dmaj9_over_Fsharp_open",
+    "Bm7add11_open",
+    "Dsus2_open"
+   ]
+  },
+  {
+   "label": "Here Comes the Sun — capo 7",
+   "note": "thumb over for D/F♯; hammer the sus notes inside D and A",
+   "chords": [
+    "D_over_Fsharp",
+    "Em7_over_G_open",
+    "Dsus4_open",
+    "A7_open"
+   ]
+  },
+  {
+   "label": "Sevenths of C — maj7 · m7 · dominant 7",
+   "note": "Session B, week 2; Am7 below, Em7 is 022030",
+   "chords": [
+    "Cmaj7_open",
+    "Dm7_open",
+    "Fmaj7_open",
+    "G7_open"
+   ]
+  },
+  {
+   "label": "Colour lines — maj7, 7, 6 on D; m7 on A",
+   "note": "line 3: only the string-2 note falls, D C♯ C B",
+   "chords": [
+    "Dmaj7_open",
+    "D7_open",
+    "D6_open",
+    "Am7_open"
+   ]
+  }
+ ],
+ "scales": [
+  "C_major_open",
+  "G_major_pos_G",
+  "D_major_open"
+ ],
+ "exit_criteria": [
+  "Benchmark pairs 1–4 at target (30 / 35 / 30 / 30 a minute) in two Session Ds in a row.",
+  "Fake Plastic Trees with the record, colour voicings, thumb chords clean, no stops.",
+  "Here Comes the Sun with the record, capo 7, bridge counted, no stops.",
+  "Colour lines 1–5 one bar per chord at 80 with eyes closed, every string clean.",
+  "G major open position in eighths at 80 (START → top → bottom → root), from memory; then the six chords of C, G and D saying the numbers, no hesitation.",
+  "Chapters 1–8 read."
+ ],
+ "stuck": "Not every box ticked after 6 weeks? Move on anyway. Keep one song from this level (Fake Plastic Trees, or an easier alternate) as a 5-minute play-through in Level 2's Session D, and open every Level 2 Session A primer with your weakest pair until it reaches 30.",
+ "skip_ahead": "Pass every benchmark cold (first attempt, no practice that day) in week 1's Session D? Go straight to Level 2 and keep both songs as Session D play-throughs.",
+ "drills": [
+  {
+   "id": "grip-primer",
+   "title": "New-grip primer",
+   "instructions": "The level's genuinely new grips, each chosen because it breaks a habit your hand already has. **1 Thumb over:** Dmaj9/F♯ 2x0220 and D/F♯ 2x0232 — the thumb frets string 6 at fret 2 and its tip mutes string 5. **2 Spread grip:** Bm7(add11) x20230 — index on string 5, open strings between the fingers. **3 Back-to-front G:** Em7/G 322030 — ring on string 6, index on 5, little finger on 2. **4 Mirror sevenths:** G7 320001 and D7 xx0212 — the fingers sit in a different order from the G and D you know, so old habits pull them to the wrong strings. Each shape: air shape ×5, then place-and-lift ×10 at 60. About a minute per grip."
+  },
+  {
+   "id": "one-minute",
+   "title": "One-minute changes",
+   "instructions": "Timer at 1:00. One down-strum per chord, change, strum the other, as fast as you can while staying clean. Count clean landings only: every string of the shape rings, no stray strings. Two rounds per pair; write the better count.",
+   "step": "1:00 timer, a down-strum per chord, clean landings only; best of two."
+  },
+  {
+   "id": "air-shape",
+   "title": "Air shapes",
+   "instructions": "Hand off the neck. Form the whole shape an inch above the strings, land all fingers at once, strum once, check every string, lift. Ten per shape. On the thumb chords the thumb lands with the fingers, not after them.",
+   "step": "form it above the strings, land all fingers at once, strum, check."
+  },
+  {
+   "id": "place-lift",
+   "title": "Place and lift",
+   "instructions": "Fret the shape, relax until the fingers just touch the strings, press again. Twenty presses, one per click at 60, no strumming. Use it on the new grips: the two thumb chords, Bm7(add11), Em7/G, G7 and D7.",
+   "step": "press, relax till the fingers just touch, press again — one per click."
+  },
+  {
+   "id": "anchor",
+   "title": "Anchor hunt",
+   "instructions": "Before a new pair, say aloud what stays (anchor), what slides along its string (guide) and what jumps. Then ten changes keeping anchors down and guides touching. This level: **A ↔ Dmaj9/F♯** = finger A index–middle–ring; middle and ring stay on strings 3–2, the index lifts, the thumb comes over. **A ↔ Bm7(add11)** = middle stays, index hops from string 4 to string 5, ring slides up to fret 3. **G7 ↔ Cmaj7** = ring and middle cross one string together, index lifts. **Em7/G → D/F♯** = string 2 fret 3 sounds in both: try keeping the little finger on it.",
+   "step": "{anchor} Then 10 slow changes keeping them down."
+  },
+  {
+   "id": "slow-motion",
+   "title": "Slow motion",
+   "instructions": "Make the change over a slow count of five, every finger moving at once on the shortest path. Watch the fingers. Five slow, then five at normal speed.",
+   "step": "the change over a count of five, all fingers at once; then ×5 at speed."
+  },
+  {
+   "id": "change-loop",
+   "title": "Change loop",
+   "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero. For a line of three or four chords, loop the whole line.",
+   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0)."
+  },
+  {
+   "id": "tempo-ladder",
+   "title": "Tempo ladder",
+   "instructions": "One chord per bar, four down-strums. Start where the change is perfect (try 50). Three clean passes: +4 bpm. A miss: −8 bpm. Write the top clean tempo in today's blank.",
+   "step": "a bar per chord, four down-strums; 3 clean passes +4, a miss −8."
+  },
+  {
+   "id": "bass-first",
+   "title": "Bass first",
+   "instructions": "For the thumb chords (Dmaj9/F♯, D/F♯): on beat 1 play only the thumb's F♯ (string 6, fret 2), then strum the rest on beat 2. Ten times; then land the thumb first inside a single full strum.",
+   "step": "thumb's F♯ alone on beat 1, the rest on beat 2; then all in one strum."
+  },
+  {
+   "id": "eyes-closed",
+   "title": "Eyes closed",
+   "instructions": "Make the change without looking. Open your eyes after landing to check. Ten times.",
+   "step": "change without looking; look only after landing."
+  },
+  {
+   "id": "leave-early",
+   "title": "Leave early",
+   "instructions": "Down-up eighths, four bars per chord. On the last “and” of each bar let go and strum the open strings while travelling. In Here Comes the Sun do it on every change; in Fake Plastic Trees, into the thumb chord.",
+   "step": "down-up eighths; let go on the last “and” of each bar, strumming open strings."
+  },
+  {
+   "id": "song-loop",
+   "title": "Song loop",
+   "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo. Then add a bar either side. Then the whole section.",
+   "step": "{loop} at {slow} bpm, in the song's rhythm, until 5 clean in a row; then a bar either side."
+  },
+  {
+   "id": "random-pairs",
+   "title": "Random pairs",
+   "instructions": "Write the eight chord names of the random-pair pool (the back of each week-4 sheet) on scraps of paper. Draw two, do one-minute changes, write the pair and the count on the sheet. Draw again.",
+   "step": "eyes closed, point twice at the pool on the back. Write the pair below."
+  },
+  {
+   "id": "one-finger",
+   "title": "Colour lines",
+   "instructions": "One bar per chord, four down-strums, metronome 70 → 90; only the named finger moves. **1 A:** x02220 → Asus4 x02230 (little finger on) → A → Asus2 x02200 (lift ring) → A. **2 D:** xx0232 → Dsus4 xx0233 (little finger on) → D → Dsus2 xx0230 (lift middle) → D. **3 D line:** D → Dmaj7 xx0222 → D7 xx0212 → D6 xx0202 — only the string-2 note moves (D C♯ C B), but the grip changes each time. **4 C:** x32010 → Cmaj7 x32000 (lift index) → C → C7 x32310 (little finger on) → C → Cadd9 x32030 (index off, little finger to string 2 fret 3) → C. **5 Minor:** Am x02210 → Am7 x02010 (lift ring) → Am; Em 022000 → Em7 022030 (little finger on) → Em.",
+   "step": "a bar per chord, four down-strums; only the named finger moves (see the back)."
+  },
+  {
+   "id": "scale-3rds",
+   "title": "Scale in 3rds",
+   "instructions": "From START play pairs a 3rd apart, 1–3, 2–4, 3–5 … (C: C–E, D–F, E–G …; G: G–B, A–C …; D: D–F♯, E–G …) up to the top note, then down from the top (C: G–E, F–D, E–C …); end on the root. Quarters at 60 until clean, then eighths.",
+   "step": "pairs a 3rd apart from START — C–E, D–F, E–G … — to the top; down G–E, F–D …; end on C."
+  },
+  {
+   "id": "scale-chords",
+   "title": "Scale, then its chords",
+   "instructions": "Play the scale once, START → top → bottom → root. Then strum the key's chords, one bar each, saying the numbers aloud. **C:** C Dm Em F G Am = I ii iii IV V vi. **Sevenths of C:** Cmaj7 x32000, Dm7 xx0211, Em7 022030, Fmaj7 xx3210, G7 320001, Am7 x02010 = Imaj7 iim7 iiim7 IVmaj7 V7 vim7. **G:** G Am Bm C D Em (Bm x24432). **Sevenths of G:** Gmaj7 320002, Am7 x02010, Bm7 x20202, Cmaj7 x32000, D7 xx0212, Em7 022030. **D:** D Em F♯m G A Bm (F♯m 244222). Then I–vi–IV–V in this week's key: C Am F G · G Em C D · D Bm G A."
+  },
+  {
+   "id": "find-root",
+   "title": "Sing and find the root",
+   "instructions": "Strum a chord. Hum its lowest note. Find that note on string 6 and on string 5 below fret 12, play it against the chord, say its name. Write the frets on the session page."
+  },
+  {
+   "id": "count-11",
+   "title": "Count 3+3+3+2",
+   "instructions": "Here Comes the Sun bridge. Metronome at 150 and call each click an eighth note. Say “1-2-3 1-2-3 1-2-3 1-2”, one strum on each “1”: F, C, G, D. Then one 4/4 bar of D and a 7/8 bar of A7 counted “1-2 1-2 1-2-3”. Five clean passes, then +10.",
+   "step": "metronome 150 = eighths. Say 1-2-3 1-2-3 1-2-3 1-2, a strum on each 1: F C G D; then D (4/4), A7 (7/8: 1-2 1-2 1-2-3). Five clean, then +10."
+  },
+  {
+   "id": "make-something",
+   "title": "Make something",
+   "instructions": "Pick a home chord (A or D). Choose three more shapes from the chord page. Loop them four beats each. Every pass change one thing: the order, one colour (sus2, sus4, maj7, 7 or 6), or the rhythm. Keep the version you'd want to play again; write it in the session's Notes line."
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "1 · A ↔ Dmaj9/F♯ (thumb, 2x0220), changes/min",
+   "target": "30",
+   "chords": [
+    "A_open",
+    "Dmaj9_over_Fsharp_open"
+   ]
+  },
+  {
+   "name": "2 · Bm7(add11) (x20230) ↔ A, changes/min",
+   "target": "35",
+   "chords": [
+    "Bm7add11_open",
+    "A_open"
+   ]
+  },
+  {
+   "name": "3 · Em7/G (322030) ↔ D/F♯ (thumb), changes/min",
+   "target": "30",
+   "chords": [
+    "Em7_over_G_open",
+    "D_over_Fsharp"
+   ],
+   "anchor": "String 2 fret 3 is in both: keep the little finger on it and play D/F♯ with thumb (string 6), index (string 3), middle (string 1). Everything else lifts."
+  },
+  {
+   "name": "4 · G7 (320001) ↔ Cmaj7 (x32000), changes/min",
+   "target": "30",
+   "chords": [
+    "G7_open",
+    "Cmaj7_open"
+   ]
+  },
+  {
+   "name": "5 · Colour line 3 (D Dmaj7 D7 D6), 1 per beat, bpm",
+   "target": "80",
+   "chords": [
+    "D_open",
+    "Dmaj7_open",
+    "D7_open",
+    "D6_open"
+   ],
+   "label": "colour line 3, D → Dmaj7 → D7 → D6"
+  },
+  {
+   "name": "6 · G major open position, eighths, top clean bpm",
+   "target": "80",
+   "scale": "G_major_pos_G"
+  },
+  {
+   "name": "7 · Fake Plastic Trees: stops",
+   "target": "0 (record)"
+  },
+  {
+   "name": "8 · Here Comes the Sun: stops",
+   "target": "0 (record)"
+  }
+ ],
+ "checkin": [
+  "Fake Plastic Trees: colour voicings or the simple chart? What did your teacher change?",
+  "New grips that still feel foreign; did they ease week to week? (yes / slowly / no)"
+ ],
+ "sessions": [
+  {
+   "name": "A",
+   "title": "Chord day",
+   "focus": "The new grips, then this week's three changes. Pair 1 is the hard one.",
+   "blocks": [
+    {
+     "minutes": 5,
+     "title": "Primer: the new grips",
+     "instructions": "Thumb chords first — **Dmaj9/F♯**, **D/F♯** (thumb over on string 6 fret 2, tip mutes string 5) — then **Bm7(add11) · Em7/G · G7 · D7**, about 45 seconds each.",
+     "shapes": [
+      "Dmaj9_over_Fsharp_open",
+      "D_over_Fsharp",
+      "Bm7add11_open",
+      "Em7_over_G_open",
+      "G7_open",
+      "D7_open"
+     ],
+     "steps": [
+      {
+       "drill": "air-shape",
+       "count": "×5"
+      },
+      {
+       "drill": "place-lift",
+       "count": "×10 at 60"
+      }
+     ],
+     "drill": "grip-primer",
+     "metronome": 60
+    },
+    {
+     "minutes": 12,
+     "title": "Pair 1: the full recipe",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "anchor"
+      },
+      {
+       "drill": "slow-motion",
+       "count": "×5"
+      },
+      {
+       "drill": "change-loop"
+      },
+      {
+       "drill": "bass-first",
+       "if": "thumb",
+       "count": "×10"
+      },
+      {
+       "drill": "tempo-ladder",
+       "count": "from 50"
+      }
+     ],
+     "drill": "tempo-ladder",
+     "metronome": {
+      "start": 50,
+      "target": 80
+     }
+    },
+    {
+     "minutes": 8,
+     "title": "Pairs 2 and 3",
+     "pairs": [
+      2,
+      3
+     ],
+     "steps": [
+      {
+       "drill": "change-loop",
+       "count": "on each"
+      },
+      {
+       "drill": "one-minute",
+       "count": "on each"
+      }
+     ],
+     "drill": "one-minute",
+     "record_each": true,
+     "weeks": {
+      "4": {
+       "steps": [
+        {
+         "drill": "random-pairs"
+        },
+        {
+         "drill": "change-loop",
+         "count": "on the pair you drew"
+        },
+        {
+         "drill": "one-minute"
+        },
+        "Then draw a second pair and do the same."
+       ]
+      }
+     }
+    },
+    {
+     "minutes": 5,
+     "title": "Colour lines 1–5",
+     "lines": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "drill": "one-finger",
+     "metronome": {
+      "start": 70,
+      "target": 90
+     },
+     "steps": [
+      {
+       "drill": "one-finger"
+      },
+      "Twice each; the last pass of lines 1, 2 and 4 with eyes closed."
+     ]
+    },
+    {
+     "minutes": 4,
+     "title": "Fretboard: {scale}",
+     "scale": "week",
+     "steps": [
+      "The scale once in the order beside its diagram (back), a note per click, saying numbers.",
+      "Its chords, a bar each, four down-strums, saying the numbers: {key_chords}."
+     ],
+     "drill": "scale-chords",
+     "metronome": 60
+    },
+    {
+     "minutes": 8,
+     "title": "Song: put pair 1 back in",
+     "song": "pair1",
+     "steps": [
+      {
+       "drill": "song-loop",
+       "count": "on pair 1"
+      },
+      "Then {sections} ×3 at that tempo."
+     ],
+     "drill": "song-loop",
+     "metronome": "song",
+     "weeks": {
+      "4": {
+       "title": "Song: put your pair back in",
+       "song": null,
+       "metronome": null,
+       "steps": [
+        "Circle the song with more stops last Session D: **Fake Plastic Trees** / **Here Comes the Sun** (capo 7).",
+        "Loop the bars with your pair (chart: Songs, at the back of the packet) 10 bpm under your song tempo until 5 clean; add a bar either side.",
+        "Then the whole song once with the record."
+       ]
+      }
+     }
+    },
+    {
+     "minutes": 3,
+     "title": "Log",
+     "writein": [
+      "Minutes",
+      "Worst change",
+      "Notes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "B",
+   "title": "Fretboard day",
+   "focus": "This week's scale and key by numbers, then both songs by number.",
+   "blocks": [
+    {
+     "minutes": 4,
+     "title": "Primer: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "air-shape",
+       "count": "×10 on each chord"
+      },
+      {
+       "drill": "eyes-closed",
+       "count": "×10"
+      }
+     ],
+     "drill": "eyes-closed"
+    },
+    {
+     "minutes": 10,
+     "title": "Scale: {scale}",
+     "scale": "week",
+     "steps": [
+      "One note per click at 60 in the order beside the diagram (back), alternate picking, saying the numbers.",
+      {
+       "drill": "scale-3rds",
+       "weeks": [
+        2
+       ]
+      },
+      "Then eighths (two notes per click), tempo ladder: three clean passes +4, a miss −8."
+     ],
+     "drill": "scale-3rds",
+     "metronome": {
+      "start": 60,
+      "target": 80
+     }
+    },
+    {
+     "minutes": 9,
+     "title": "Scale, then the chords of {v:key}",
+     "steps": [
+      "The scale once.",
+      "The six chords one bar each, four down-strums, saying the numbers: {key_chords}.",
+      {
+       "text": "The sevenths, the same way: {v:sevenths}.",
+       "weeks": [
+        2,
+        3,
+        4
+       ]
+      },
+      "Then I–vi–IV–V in {v:key}: {v:prog}, one bar each, twice."
+     ],
+     "drill": "scale-chords",
+     "metronome": 70
+    },
+    {
+     "minutes": 4,
+     "title": "Find the bass line of Fake Plastic Trees",
+     "instructions": [
+      "Strum A, Dmaj9/F♯, E, Dsus2, Bm7(add11). Hum each lowest note; find it on string 6 and on string 5 (frets 0–12) and play it against the chord. Write the frets, string 6 / string 5:",
+      "A ___ / ___ · F♯ ___ / ___ · E ___ / ___ · D ___ / ___ · B ___ / ___"
+     ],
+     "shapes": [
+      "A_open",
+      "Dmaj9_over_Fsharp_open",
+      "E_open",
+      "Dsus2_open",
+      "Bm7add11_open"
+     ],
+     "drill": "find-root"
+    },
+    {
+     "minutes": 8,
+     "title": "Song by numbers: Fake Plastic Trees",
+     "song": "fake-plastic-trees",
+     "sections": [
+      "Section A (the verse)"
+     ],
+     "instructions": "Key of A: A = **I**, Dmaj9/F♯ = **vi** (it stands in for F♯m), E = **V**, Dsus2 = **IV**, Bm7(add11) = **ii**.",
+     "steps": [
+      "Section A ×2, four slow down-strums a bar, saying each number as you change.",
+      "Then the same numbers in G (G Em D C = I vi V IV) and in C (C Am G F), one bar each."
+     ],
+     "metronome": "song"
+    },
+    {
+     "minutes": 7,
+     "title": "Song by numbers: Here Comes the Sun",
+     "song": "here-comes-the-sun",
+     "sections": [
+      "Intro / Verse",
+      "Refrain"
+     ],
+     "instructions": "D shapes = key of D (sounds in A). Verse D D G A7 = **I I IV V7**; refrain E7 = **II7** (the V of V); bridge F C G D = **♭III ♭VII IV I**.",
+     "steps": [
+      "Verse ×2, refrain ×1, saying the numbers.",
+      {
+       "drill": "leave-early"
+      }
+     ],
+     "drill": "leave-early",
+     "metronome": "song"
+    },
+    {
+     "minutes": 3,
+     "title": "Log",
+     "writein": [
+      "Minutes",
+      "Still looking at",
+      "Notes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "C",
+   "title": "Song day",
+   "focus": "Isolate pair 1, then both songs in time at this week's tempos.",
+   "blocks": [
+    {
+     "minutes": 4,
+     "title": "Primer: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "place-lift",
+       "count": "×20 on each chord"
+      },
+      {
+       "drill": "air-shape",
+       "count": "×10 on each chord"
+      },
+      {
+       "drill": "bass-first",
+       "count": "×10",
+       "if": "thumb"
+      }
+     ],
+     "drill": "place-lift",
+     "metronome": 60
+    },
+    {
+     "minutes": 8,
+     "title": "The hard change: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "change-loop"
+      },
+      {
+       "drill": "tempo-ladder",
+       "count": "from 50"
+      }
+     ],
+     "drill": "change-loop",
+     "metronome": {
+      "start": 50,
+      "target": 84
+     }
+    },
+    {
+     "minutes": 4,
+     "title": "Fretboard: the bass under Fake Plastic Trees",
+     "scale": "D_major_open",
+     "steps": [
+      "D major, open position, once in the order beside the diagram (back), one note per click.",
+      "Then only Section A's bass notes, one per bar, saying the numbers: A A A A · F♯ F♯ F♯ E · D A D D = 1 1 1 1 · 6 6 6 5 · 4 1 4 4 (A = string 5 open, F♯ = string 6 fret 2, E = string 6 open, D = string 4 open)."
+     ]
+    },
+    {
+     "minutes": 13,
+     "title": "Fake Plastic Trees",
+     "song": "fake-plastic-trees",
+     "show": "all",
+     "steps": [
+      {
+       "text": "Song loop (4 min) on {loop} at {slow} bpm, until 5 clean in a row; then a bar either side.",
+       "if": "pair_song"
+      },
+      "{sections} ×3, four slow down-strums a bar.",
+      "Then everything you have learned, in order, without stopping — fumble through."
+     ],
+     "drill": "song-loop",
+     "metronome": "song",
+     "record": "Stops",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        {
+         "text": "Song loop (4 min) on {loop} at {slow} bpm, until 5 clean in a row; then a bar either side.",
+         "if": "pair_song"
+        },
+        "The whole song ×2, four slow down-strums a bar, without stopping — fumble through.",
+        "Last 4 minutes: once more with the record."
+       ]
+      }
+     }
+    },
+    {
+     "minutes": 13,
+     "title": "Here Comes the Sun",
+     "song": "here-comes-the-sun",
+     "show": "all",
+     "steps": [
+      {
+       "drill": "count-11",
+       "count": "(3 min)"
+      },
+      "{sections} ×2 with the sus hammer-ons: on D the little finger hammers string 1 fret 3; on A7, string 2 fret 3.",
+      "Then the whole song without stopping, leaving early on every change."
+     ],
+     "drill": "count-11",
+     "metronome": "song",
+     "record": "Stops",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        {
+         "drill": "count-11",
+         "count": "(3 min)"
+        },
+        "{sections} ×2 with the sus hammer-ons on D and A7.",
+        "Then the whole song with the record, leaving early on every change."
+       ]
+      }
+     }
+    },
+    {
+     "minutes": 3,
+     "title": "Log",
+     "writein": [
+      "Minutes",
+      "Stopped at",
+      "Notes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "D",
+   "title": "Mix and measure",
+   "focus": "The benchmarks with numbers, both songs measured, five minutes of your own music.",
+   "blocks": [
+    {
+     "minutes": 4,
+     "title": "Primer",
+     "instructions": "Benchmarks 1–4's seven chords (on the back). Nothing more: the tests are taken cold.",
+     "shapes": [
+      "A_open",
+      "Dmaj9_over_Fsharp_open",
+      "Bm7add11_open",
+      "Em7_over_G_open",
+      "D_over_Fsharp",
+      "G7_open",
+      "Cmaj7_open"
+     ],
+     "steps": [
+      {
+       "drill": "air-shape",
+       "count": "×5 on each chord"
+      }
+     ],
+     "drill": "air-shape"
+    },
+    {
+     "minutes": 12,
+     "title": "Benchmarks 1–6",
+     "benchmarks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "steps": [
+      "**One-minute changes, 1–4:** one round each, cold; one down-strum per chord, clean landings only.",
+      "**Tempo ladders, 5–6:** from 60, +4 after three clean passes, −8 after a miss. 5: colour line 3, a chord per beat. 6: G major open position in eighths, START → top → bottom → root."
+     ],
+     "drill": "one-minute"
+    },
+    {
+     "minutes": 5,
+     "title": "Keys from memory",
+     "steps": [
+      "Write the six chords of C, G and D with their numbers below, and the sevenths of C.",
+      "Check against the answers on the back; then play G's six, eyes closed, saying the numbers."
+     ],
+     "writein": [
+      "C",
+      "G",
+      "D",
+      "Sevenths of C"
+     ],
+     "answer": "C Dm Em F G Am · G Am Bm C D Em · D Em F♯m G A Bm = I ii iii IV V vi. Sevenths of C: Cmaj7 Dm7 Em7 Fmaj7 G7 Am7 = Imaj7 iim7 iiim7 IVmaj7 V7 vim7.",
+     "drill": "scale-chords"
+    },
+    {
+     "minutes": 8,
+     "title": "Fake Plastic Trees, measured",
+     "song": "fake-plastic-trees",
+     "show": "all",
+     "benchmarks": [
+      7
+     ],
+     "steps": [
+      "The whole song at that tempo, four slow down-strums a bar, no stopping; count every stop."
+     ],
+     "metronome": "song",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        "The whole song once with the record, without stopping. Count every stop."
+       ],
+       "metronome": null
+      }
+     },
+     "sections": [
+      "all"
+     ]
+    },
+    {
+     "minutes": 8,
+     "title": "Here Comes the Sun, measured",
+     "song": "here-comes-the-sun",
+     "show": "all",
+     "benchmarks": [
+      8
+     ],
+     "steps": [
+      "The whole song at that tempo, leaving early on every change; count every stop."
+     ],
+     "metronome": "song",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        "The whole song once with the record. Count every stop."
+       ],
+       "metronome": null
+      }
+     },
+     "sections": [
+      "all"
+     ]
+    },
+    {
+     "minutes": 5,
+     "title": "Make something",
+     "steps": [
+      "Home chord A or D plus three shapes from the back, four beats each, looped. Each pass change one thing: the order, one colour (sus2, sus4, maj7, 7 or 6), or the strum."
+     ],
+     "drill": "make-something",
+     "writein": [
+      "The keeper (chords and strum)"
+     ]
+    },
+    {
+     "minutes": 3,
+     "title": "Log and exit check",
+     "instructions": "Copy today's numbers into the week {week} column of the practice log; tick any exit box on the cover you passed. All ticked, or week 6 done? Fill in the check-in sheet.",
+     "writein": [
+      "Minutes",
+      "Notes"
+     ]
+    }
+   ]
+  }
+ ]
 }

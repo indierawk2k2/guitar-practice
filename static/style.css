@@ -238,8 +238,78 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .chord-card { gap: 8px; padding: 10px 8px; }
 }
 
+/* session sheets (front: what to do; back: every diagram it needs), cover, month at a glance */
+.setup { font-size: .9rem; margin: .1rem 0 .4rem; }
+.xfer { font-size: 1.3rem; font-weight: 800; margin: .1rem 0 .15rem; line-height: 1.2; }
+.pnote { font-size: .92rem; margin: 0 0 .25rem; }
+.steps { margin: .15rem 0 .3rem; padding-left: 1.4em; }
+.steps li { margin-bottom: .12rem; }
+.songline { margin: .1rem 0 .25rem; }
+.bars { font-weight: 700; white-space: nowrap; letter-spacing: .01em; }
+.clines { list-style: none; padding: 0; margin: .1rem 0 .3rem; }
+.lid { display: inline-block; min-width: 1.6em; font-weight: 700; }
+.where { font-size: .62em; font-weight: 400; font-style: italic; margin-left: .4em; }
+.b-head { display: flex; align-items: baseline; gap: 8px; }
+.b-head h3 { flex: 0 1 auto; margin: 0 auto 0 0; font-family: var(--sans); font-size: 1.1rem; }
+.b-head .cb { align-self: center; }
+.b-clock { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.b-w { display: flex; gap: 4px 10px; align-items: baseline; flex: 2 1 auto; font-size: .95rem; }
+.b-w .blank { flex: 1 1 auto; }
+.xsep { font-weight: 400; color: var(--muted); padding: 0 .2em; }
+.b-met { font-size: .85rem; white-space: nowrap; margin-right: .6em; }
+.b-clock b { color: var(--ink); font-size: 1.05rem; }
+.face .b-body { padding-left: 1.75em; }
+.face .block { display: block; }
+.strips { columns: 1; column-gap: 16px; }
+@media (min-width: 640px) { .strips { columns: 2; } }
+.strip { break-inside: avoid; margin-bottom: 4px; }
+.stitle { margin: 0 0 1px; font-weight: 700; font-size: .9rem; }
+.stitle .rep, .wk-mark { font-weight: 700; }
+.bars4 { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1.5px solid var(--ink); }
+.bar { border-right: 1.5px solid var(--ink); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 1px 4px; font-weight: 700; white-space: nowrap; line-height: 1.5; overflow-wrap: anywhere; }
+.bar .meter { display: inline-block; font-size: .7em; font-weight: 600; margin-right: 4px; border: 1px solid var(--ink); padding: 0 2px; border-radius: 2px; }
+.bar .pct { color: var(--muted); }
+.bar.l { font-size: .78em; white-space: normal; }
+.bar.xl { font-size: .68em; white-space: normal; line-height: 1.3; }
+.bres1 { margin: 1px 0 2px; font-size: .95rem; }
+.snote { font-size: .8rem; color: var(--muted); margin: 1px 0 0; line-height: 1.25; }
+.bform { font-size: .85rem; margin: 0 0 3px; }
+.clines li { margin-bottom: .1rem; }
+.face.front .clines { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.lnote { color: var(--muted); font-size: .9em; }
+.bres { width: auto; min-width: 70%; margin: .2rem 0 .3rem; }
+.bres td.today { min-width: 4.5em; }
+.bres .tgt { white-space: nowrap; }
+.writein .wl { min-height: 1.7em; }
+.back-head .legend { margin: 0 0 .4rem; }
+.xgroups, .sgroups { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 .6rem; }
+.cgrp { border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px 6px; flex: 0 1 auto; max-width: 100%; display: flex; flex-direction: column; }
+.cgrp .gnote2 { width: 0; min-width: 100%; }
+.cgrp.x { border: 1.5px solid var(--ink); }
+.glabel { font-weight: 700; margin: 0 0 2px; }
+.cgrp.s .glabel { font-weight: 600; font-size: .85rem; }
+.cfigs { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.cgrp.x figure.chord { width: 112px; }
+.cgrp.x .chordbox { width: 112px; }
+.cgrp.s figure.chord { width: 80px; }
+.cgrp.s .chordbox { width: 80px; }
+.gnote2 { font-size: .85rem; margin: 2px 0 0; max-width: 34rem; }
+.bsong h3 { margin: .4rem 0 .2rem; font-family: var(--sans); font-size: 1.05rem; }
+.answer, .pointers { font-size: .9rem; border-top: 1px solid var(--rule); padding-top: .3rem; margin-top: .4rem; }
+.pointers ul { margin: .1rem 0 0; padding-left: 1.2em; }
+.cover-cols { display: grid; grid-template-columns: 1fr; gap: 0 1.4rem; }
+@media (min-width: 760px) { .cover-cols { grid-template-columns: 1fr 1fr; } }
+.howto ol { margin: 0; padding-left: 1.3em; }
+.howto h3 { margin: 0 0 .2rem; }
+.weekplan .pairs { margin: 0; padding-left: 1.1em; }
+.weekplan .plain { list-style: none; padding: 0; margin: 0; }
+.theme { font-weight: 400; font-size: .85em; color: var(--muted); }
+.weeks-nav li { margin-bottom: .7rem; }
+
 /* ---------- print: US Letter, black on white, no fills */
 @page { size: letter; margin: 0.5in; }
+@page facepage { size: letter; margin: 0.38in 0.5in 0.36in; }
 @media print {
   :root, :root * {
     --bg: #fff; --ink: #000; --muted: #333; --rule: #999; --soft: #fff; --accent: #000;
@@ -360,5 +430,78 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .checkin { font-size: 11pt; }
   .checkin .wl { min-height: 27pt; }
   .checkin .bench td, .checkin .bench th { padding: 5pt 6pt; }
+  /* ---- session sheets: the front keeps the session-page type (12pt), the back is diagrams only */
+  .face { page: facepage; }
+  .face.front .sheet-head h2 { margin-bottom: 0; font-size: 19pt; }
+  .face.front .setup { font-size: 10.5pt; margin: 1pt 0 3pt; }
+  .face.front .block { padding: 2pt 0 2.5pt; }
+  .face.front .sheet-foot3 { font-size: 9.5pt; margin: 3pt 0 0; border-top: 1px solid #999; padding-top: 2pt; }
+  .face.front .b-head h3 { font-size: 13pt; }
+  .face.front .b-clock { font-size: 10pt; color: #000; }
+  .face.front .b-met { font-size: 11pt; }
+  .face.front { line-height: 1.2; }
+  .face.front .steps li { margin-bottom: 0; }
+  .face.front .b-clock b { font-size: 13pt; }
+  .face.front .b-body { padding-left: 21pt; }
+  .face.front .xfer { font-size: 16pt; margin: 0 0 1pt; }
+  .face.front .pnote { font-size: 11pt; margin-bottom: 2pt; line-height: 1.25; }
+  .face.front .steps { padding-left: 1.25em; margin: 1pt 0 2pt; }
+  .face.front .steps li { margin-bottom: 1pt; }
+  .face.front .clines { margin: 1pt 0 2pt; }
+  .face.front .clines li { margin-bottom: 0; }
+  .face.front .lnote { font-size: 10.5pt; color: #000; }
+  .face.front .metro { font-size: 11pt; margin: 2pt 0 0; }
+  .face.front .bres { font-size: 11pt; margin: 2pt 0; }
+  .face.front .bres td, .face.front .bres th { padding: 1.2pt 5pt; }
+  .face.front .bres1 { font-size: 11pt; }
+  .face.front .writein { display: flex; flex-wrap: wrap; gap: 0 14pt; }
+  .face.front .writein .wl { flex: 1 1 40%; min-height: 20pt; margin: 0; }
+  .face.front .sheet-foot { padding-top: 4pt; }
+  .face.back .back-head .kicker { margin-bottom: 1pt; }
+  .face.back .legend { font-size: 9pt; margin-bottom: 5pt; }
+  .face.back .xgroups { gap: 6pt 8pt; margin-bottom: 6pt; }
+  .face.back .sgroups { gap: 5pt 7pt; margin-bottom: 6pt; }
+  .face.back .cgrp { padding: 2pt 6pt 4pt; break-inside: avoid; }
+  .face.back .glabel { font-size: 11.5pt; }
+  .face.back .cgrp.s .glabel { font-size: 9.5pt; }
+  .face.back .cgrp.x figure.chord { width: 1.14in; }
+  .face.back .cgrp.x .chordbox { width: 1.14in; }
+  .face.back .cgrp.x .cname { font-size: 13pt; }
+  .face.back .cgrp.s figure.chord { width: .78in; }
+  .face.back .cgrp.s .chordbox { width: .78in; }
+  .face.back .bscale figure.scale.run .scroll { flex: 0 0 3.5in; }
+  .face.back .bscale figure.scale.run .dg.neck { width: 3.5in; max-width: 3.5in; }
+  .face.back .bscale figure.scale:not(.run) .dg.neck { width: 100%; max-width: 7.5in; }
+  .face.back .cgrp.s .cname { font-size: 10.5pt; }
+  .face.back .gnote2 { font-size: 9.5pt; line-height: 1.22; max-width: 4.6in; }
+  .face.back .cgrp.s .gnote2 { font-size: 8.5pt; line-height: 1.15; }
+  .face.back .bscale figure.scale { margin: 0 0 6pt; }
+  .face.back .bscale figure.scale figcaption { font-size: 11.5pt; margin-bottom: 1pt; }
+  .face.back .bsong h3 { font-size: 12pt; margin: 2pt 0 1pt; }
+  .face.back .strips { columns: 2; column-gap: .22in; }
+  .face.back .stitle { font-size: 10.5pt; }
+  .face.back .bar { font-size: 12pt; line-height: 1.55; }
+  .face.back .snote { font-size: 8.5pt; color: #000; }
+  .face.back .bform { font-size: 9.5pt; }
+  .face.back .answer { font-size: 10pt; }
+  .face.back .pointers { font-size: 9pt; line-height: 1.3; }
+  .cover { font-size: 10.5pt; line-height: 1.26; }
+  .cover h2 { margin-bottom: 3pt; }
+  .cover h3 { font-size: 12pt; margin: 7pt 0 2pt; }
+  .cover .summary { margin-bottom: 4pt; }
+  .cover .howto { padding: 4pt 8pt; margin: 4pt 0 2pt; }
+  .cover .howto li { margin-bottom: 1.5pt; }
+  .cover .cover-cols { grid-template-columns: 1fr 1fr; gap: 0 .25in; }
+  .cover ul { margin-bottom: 3pt; padding-left: 1.2em; }
+  .cover .checklist { padding-left: 0; }
+  .cover .checklist li { margin-bottom: 2pt; }
+  .cover .rule { margin-bottom: 3pt; }
+  .cover .reading { columns: 2; column-gap: .25in; font-size: 9.5pt; }
+  .cover .reading li { margin-bottom: 1pt; break-inside: avoid; }
+  .cover .cb { width: 10pt; height: 10pt; border-width: 1.2pt; }
+  .glance { table-layout: fixed; }
+  .glance tbody th { white-space: normal; }
+  .plan .weekplan { font-size: 10pt; }
+  .plan .weekplan li { margin-bottom: 2pt; }
 }
 .sheet-foot2 { margin: .9rem 0 0; }

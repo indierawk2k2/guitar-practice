@@ -1,202 +1,1043 @@
 {
-  "id": "level-02",
-  "number": 2,
-  "title": "Movable minors and sevenths",
-  "summary": "You already own the major E- and A-shape barres. This level adds their minor, 7, m7 and maj7 versions — each one finger away from the shape you know — and the map that makes them useful: every natural note on strings 6 and 5, so any chord name becomes a fret in a second. In My Life and Across the Universe put F♯m, Bm and Gm barres next to open chords, a borrowed iv minor (D → Dm, G → Gm) and the open B7, at slow, exposed tempos where a late barre is easy to hear.",
-  "goals": [
-    "Play major, minor, 7, m7 and maj7 as E-shapes and A-shapes at any fret, from the chord name alone.",
-    "Name any note on strings 6 and 5 (frets 0–12) in under two seconds.",
-    "Change between barre minors and open chords at 30–40 clean changes a minute.",
-    "In My Life and Across the Universe through with the record, no stops.",
-    "Play a major key's six chords as barres in A and D, and recognise the borrowed iv when a song uses it."
-  ],
-  "reading": [
-    {"chapter": "movable-shapes", "note": "week 1 — the shape families, root on string 6 and 5."},
-    {"chapter": "fretboard-map", "note": "week 1–2 — strings 6 and 5 cold; octave shapes."},
-    {"chapter": "beyond-the-key", "note": "week 3 — borrowed iv (Dm in A, Gm in D) and the open B7 as a secondary dominant."},
-    {"chapter": "keys-and-numbers", "note": "re-read the circle of fifths section, week 4."}
-  ],
-  "songs": ["in-my-life", "across-the-universe", "victoria", "sunday-girl", "all-my-little-words"],
-  "song_plan": "Core: **Across the Universe** (weeks 1–2 on Song day) and **In My Life** (weeks 3–4); Session D plays both every week. The usual recording of Across the Universe sounds a half step low: tune down a half step to play along, or use the metronome. Swap a core song for an alternate when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks. Alternates, easiest first: *Victoria* (Em → Bm at speed), *Sunday Girl* (barres at frets 2–4, key change), *All My Little Words* (A♭: all barres, or capo 1).",
-  "weeks": 6,
-  "week_plan": [
-    {"chords": "**1** Bm (A-shape, fret 2) ↔ F♯m (E-shape, fret 2): index stays at fret 2 · **2** E-shapes at fret 3: G → Gm → G7 → Gm7 · **3** A-shapes at fret 3: C → Cm → C7 → Cm7",
-     "fretboard": "Notes on string 6, frets 0–12. G major E-shape position",
-     "song": "Across the Universe: intro and verse",
-     "tempo": "AtU 45 (60%) · IML 62 (60%)"},
-    {"chords": "**1** Em7 (022033) ↔ Gm (E-shape, fret 3): keep the G on top · **2** Gm7 (E3) ↔ C7 (A3): index stays at fret 3 · **3** D ↔ Dm and A ↔ A7 (one finger)",
-     "fretboard": "Notes on string 5, frets 0–12. The same position at fret 5 = A major",
-     "song": "Across the Universe: verse′, mantra, refrain",
-     "tempo": "AtU 52 (70%) · IML 72 (70%)"},
-    {"chords": "**1** F♯m (E2) ↔ A7 — no common fingers · **2** A7 → D → Dm (In My Life bars 2–3) · **3** B7 ↔ Dm: they share string 3, fret 2",
-     "fretboard": "Octave shapes (6→4, 5→3). A major position in 3rds",
-     "song": "In My Life: intro and verse",
-     "tempo": "IML 82 (80%) · AtU 60 (80%)"},
-    {"chords": "**1** your weakest benchmark pair · **2–3** random pairs from the chord page, plus Em ↔ Bm",
-     "fretboard": "D major: same position at fret 10. Six chords of D as barres",
-     "song": "In My Life: bridge. Both songs with the record",
-     "tempo": "IML 103 (record) · AtU 75 (record)"}
-  ],
-  "chord_groups": [
-    {"label": "E-shape family — root on string 6", "note": "shown at G (fret 3); slide to any root",
-     "chords": ["Gm_barre_E3", "G7_barre_E3", "Gm7_barre_E3", "Gmaj7_barre_E3"]},
-    {"label": "A-shape family — root on string 5", "note": "shown at C (fret 3)",
-     "chords": ["Cm_barre_A3", "C7_barre_A3", "Cm7_barre_A3", "Cmaj7_barre_A3"]},
-    {"label": "The songs' barres", "chords": ["Fsharpm_barre_E2", "Bm_barre_A2", "Bm7_barre_A2"]},
-    {"label": "Open chords these songs pair them with", "chords": ["Em7_open3", "A7_open", "Dm_open", "B7_open"]}
-  ],
-  "scales": ["C_major_neck", "G_major_pos_E"],
-  "exit_criteria": [
-    "Benchmark pairs 1–5 at target in two Session Ds in a row.",
-    "In My Life with the record, no stops — the D → Dm and the bridge's B7 included.",
-    "Across the Universe with the record (or the metronome at 75), no stops.",
-    "All 12 notes found on string 6 and then string 5 in 60 seconds or less.",
-    "Any chord from the chord-call list played as an E-shape and as an A-shape within three seconds of reading it.",
-    "Chapters 9, 10 and 12 read."
-  ],
-  "stuck": "Not every box ticked after 6 weeks? Move on anyway. Keep one song from this level (a core song or an easier alternate) as a 5-minute play-through in Level 3's Session D, and open every Level 3 Session A primer with your weakest pair until it reaches target.",
-  "skip_ahead": "Pass every benchmark cold (first attempt, no practice that day) in week 1's Session D? Go straight to Level 3.",
-  "drills": [
-    {"id": "one-minute", "title": "One-minute changes",
-     "instructions": "Timer at 1:00. One down-strum per chord, change, strum the other, as fast as you can while staying clean. Count clean landings only. Two rounds per pair; write the better count."},
-    {"id": "air-shape", "title": "Air shapes",
-     "instructions": "Hand off the neck. Form the barre shape an inch above the strings — index straight, other fingers already curled — land everything at once, strum, check, lift. Ten per shape."},
-    {"id": "barre-pulse", "title": "Barre pulse",
-     "instructions": "Hold the barre. Metronome 60: on each click relax to the buzz point, then press until clean. Thumb low and light, pull from the arm. One minute per shape; shake out between."},
-    {"id": "place-lift", "title": "Place and lift",
-     "instructions": "Fret the shape, relax until the fingers just touch, press again. Twenty presses, one per click at 60, no strumming."},
-    {"id": "anchor", "title": "Anchor hunt",
-     "instructions": "Before a new pair, say what stays, what slides along its string, what jumps. Then ten changes keeping anchors down. This level: Bm ↔ F♯m = index stays at fret 2 and rolls flat; Gm7 ↔ C7 = index stays at fret 3, ring moves one string; Em7 ↔ Gm = the top-string G stays (little finger hands it to the index)."},
-    {"id": "change-loop", "title": "Change loop",
-     "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero."},
-    {"id": "tempo-ladder", "title": "Tempo ladder",
-     "instructions": "One chord per bar, four down-strums. Start where the change is perfect (try 50). Three clean passes: +4 bpm. A miss: −8 bpm. Write the top clean tempo in today's blank."},
-    {"id": "leave-early", "title": "Leave early",
-     "instructions": "Down-up eighths. On the last “and” before a barre, let go and strum open strings while travelling. Use it into every barre in both core songs."},
-    {"id": "eyes-closed", "title": "Eyes closed",
-     "instructions": "Make the change without looking; open your eyes after landing to check. Ten times."},
-    {"id": "song-loop", "title": "Song loop",
-     "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo. Then add a bar either side. Then the whole section."},
-    {"id": "random-pairs", "title": "Random pairs",
-     "instructions": "Write the 15 chord names from the chord page on scraps, plus Em. Draw two, do one-minute changes, write the pair and count on the back of the sheet. Draw again."},
-    {"id": "family-walk", "title": "Shape-family walk",
-     "instructions": "One bar each, metronome 60 → 80, barre never lifts. **E-shape at fret 3:** G 355433 → Gm 355333 (lift middle) → G7 353433 (lift little finger) → Gm7 353333. **A-shape at fret 3:** C x35553 → Cm x35543 → C7 x35353 → Cm7 x35343. Then the same walks at E-shape fret 5 (A) and 7 (B), A-shape fret 5 (D) and 2 (B)."},
-    {"id": "root-find", "title": "Root finding on strings 6 and 5",
-     "instructions": "Notes in this order: **F B♭ D A♭ C♯ G E♭ B F♯ C A E**. Say each, play it on string 6 (frets 0–12), next. Then the same list on string 5. Timer running; write the seconds. Landmarks: string 6 — G 3, A 5, C 8, E 12; string 5 — C 3, D 5, F 8, A 12."},
-    {"id": "chord-call", "title": "Chord call",
-     "instructions": "Read a chord from this list, find its root on string 6, play it as an E-shape; find the root on string 5, play it as an A-shape. **B♭m, E♭7, F♯m7, Cm, D7, G♯m, A7, Fm7, B7, C♯m, Gm7, E♭m, Bmaj7, Am7.** Start where you left off last time."},
-    {"id": "octaves", "title": "Octave shapes",
-     "instructions": "Root on string 6 → same note on string 4, two frets higher. Root on string 5 → string 3, two frets higher. Play each note of the root-finding list as an octave pair, saying the name."},
-    {"id": "scale-3rds", "title": "Scale in 3rds",
-     "instructions": "Start on the START root and play pairs a 3rd apart, by number 1–3, 2–4, 3–5, 4–6 … (in A: A–C♯, B–D, C♯–E, D–F♯ …). Go up until the upper note is the position's top note, then come down in 3rds from the top (in A: B–G♯, A–F♯, G♯–E …) and end on the root. Quarters (one note per click) at 60 until clean, then eighths."},
-    {"id": "scale-chords", "title": "Scale, then its chords",
-     "instructions": "Scale once in the scale-page order (START → top → bottom → root), then the key's chords as barres, one bar each, saying the numbers. **A:** A (E5) Bm (A2) C♯m (A4) D (A5) E (A7) F♯m (E2) = I ii iii IV V vi. **D:** D (A5) Em (E7, or open) F♯m (E2) G (E3) A (E5) Bm (A2). Then I–vi–IV–V and I–IV–iv–I (the borrowed iv: Dm in A, Gm in D)."},
-    {"id": "make-something", "title": "Make something",
-     "instructions": "Pick a key (A or D). Use four chords: I, one minor (ii, iii or vi) as a barre, one 7 or m7, and the borrowed iv minor. Loop four beats each; each pass change one thing — order, a 7th, a different shape for the same chord, or the rhythm. Write the keeper in Notes."}
-  ],
-  "benchmarks": [
-    {"name": "1 · Bm (A2) ↔ F♯m (E2), changes/min", "target": "35"},
-    {"name": "2 · Em7 (022033) ↔ Gm (E3), changes/min", "target": "30"},
-    {"name": "3 · F♯m (E2) ↔ A7 (open), changes/min", "target": "30"},
-    {"name": "4 · B7 ↔ Dm (open), changes/min", "target": "30"},
-    {"name": "5 · Gm7 (E3) ↔ C7 (A3), changes/min", "target": "40"},
-    {"name": "6 · Root finding, 12 notes on 6 then 5, seconds", "target": "≤ 60"},
-    {"name": "7 · A major E-shape position (fret 5), eighths, bpm", "target": "90"},
-    {"name": "8 · In My Life with the record: stops", "target": "0"},
-    {"name": "9 · Across the Universe with the record: stops", "target": "0"}
-  ],
-  "checkin": [
-    "Which barre tires your hand first, and after how many minutes?",
-    "Root finding: which notes are still slow?"
-  ],
-  "sessions": [
-    {"name": "A", "title": "Chord day",
-     "focus": "Barre families and this week's three pairs (week plan, column 1). Pair 1 is the hard one.",
-     "blocks": [
-       {"minutes": 5, "title": "Primer: today's shapes",
-        "instructions": "Barre pulse on Gm (E3) and Cm (A3), one minute each. Then air shapes ×10 on both chords of pair 1. Carried a weak pair from Level 1? Change-loop it for the last minute.",
-        "drill": "barre-pulse", "metronome": 60},
-       {"minutes": 12, "title": "Pair 1: the full recipe",
-        "instructions": "Anchor hunt (say what stays, slides, jumps) → slow motion ×5 → change loop to 10 clean → tempo ladder from 50, one chord per bar. Stop at the clock.",
-        "drill": "tempo-ladder", "metronome": {"start": 50, "target": 84}},
-       {"minutes": 8, "title": "Pairs 2 and 3",
-        "instructions": "Change loop to 10 clean on each, then one-minute changes: two rounds each. Write the better count. (Week 1: pairs 2 and 3 are walks — loop each for a minute and count clean changes.)",
-        "drill": "one-minute", "record": "Pair 2 ____ / pair 3"},
-       {"minutes": 5, "title": "Shape-family walk",
-        "instructions": "E-shape walk at fret 3, then fret 5; A-shape walk at fret 3, then fret 5. Barre never lifts.",
-        "drill": "family-walk", "metronome": {"start": 60, "target": 80}},
-       {"minutes": 5, "title": "Fretboard: chord call",
-        "instructions": "Five chords from the chord-call list, each as an E-shape and an A-shape. Say the root's fret aloud before you play it.",
-        "drill": "chord-call", "scales": ["C_major_neck"]},
-       {"minutes": 7, "title": "Song: put pair 1 back in",
-        "instructions": "In this week's song section: song loop on the two bars with pair 1, then the section ×2 at this week's tempo, leaving early into every barre.",
-        "songs": ["across-the-universe", "in-my-life"], "drill": "song-loop"},
-       {"minutes": 3, "title": "Log",
-        "instructions": "Log page: tick A, write the minutes. In Notes: the change that felt worst today."}
-     ]},
-    {"name": "B", "title": "Fretboard day",
-     "focus": "Notes on strings 6 and 5, one movable scale position, and chords as numbers in a key (week plan, column 2).",
-     "blocks": [
-       {"minutes": 4, "title": "Primer",
-        "instructions": "Air shapes ×10 on the two chords of pair 1, then the change with eyes closed ×10.",
-        "drill": "eyes-closed"},
-       {"minutes": 8, "title": "Notes on the strings",
-        "instructions": "Week 1: string 6. Week 2: string 5. Week 3: octave shapes. Week 4: both strings, against the clock. Root-finding list, twice; time the second run.",
-        "drill": "root-find", "scales": ["C_major_neck"], "record": "Seconds"},
-       {"minutes": 9, "title": "This week's scale",
-        "instructions": "The E-shape position: week 1 G (fret 3), weeks 2–3 A (fret 5), week 4 D (fret 10) — one diagram each. Scale-page order, saying each number; one note per click at 60, then eighths on the tempo ladder. Week 3: in 3rds.",
-        "scales": ["G_major_pos_E", "A_major_pos5", "D_major_pos_E"], "drill": "scale-3rds", "metronome": {"start": 60, "target": 90}},
-       {"minutes": 9, "title": "Scale, then its chords",
-        "instructions": "Weeks 1–3 in A, week 4 in D: the six chords as barres with numbers, then I–vi–IV–V and I–IV–iv–I. Name each root's fret before you move.",
-        "drill": "scale-chords", "metronome": 70},
-       {"minutes": 12, "title": "Song by numbers: In My Life",
-        "instructions": "Verse = I V | vi I7 | IV iv | I (A E | F♯m A7 | D Dm | A). Play it ×4 at this week's IML tempo. Then the same numbers in G with barres: G D | Em G7 | C Cm | G.",
-        "songs": ["in-my-life"], "metronome": {"start": 62, "target": 103}},
-       {"minutes": 3, "title": "Log",
-        "instructions": "Log page: tick B, write the minutes. Notes: the notes on strings 6/5 that are still slow."}
-     ]},
-    {"name": "C", "title": "Song day",
-     "focus": "Longest song block: isolate this week's hard change (pair 1), then play the section and the song in time. Weeks 1–2 Across the Universe, weeks 3–4 In My Life.",
-     "blocks": [
-       {"minutes": 4, "title": "Primer",
-        "instructions": "Barre pulse (1 min) on the barre chord in pair 1, then place-and-lift ×20 and air shapes ×10 on both chords.",
-        "drill": "place-lift"},
-       {"minutes": 8, "title": "The hard change",
-        "instructions": "Change loop to 10 clean, then tempo ladder one chord per bar from 50.",
-        "drill": "change-loop", "metronome": {"start": 50, "target": 84}},
-       {"minutes": 4, "title": "Fretboard: roots first",
-        "instructions": "Read this week's section. For every chord, say its root and play that note on string 6 or 5 in time, one per bar — the bass line of the song.",
-        "scales": ["C_major_neck"]},
-       {"minutes": 18, "title": "This week's song",
-        "instructions": "Song loop round the hard change (5 min). The week's section ×3 at this week's tempo. Then the whole form without stopping — fumble through. Weeks 3–4: the last 5 minutes with the record.",
-        "songs": ["across-the-universe", "in-my-life"], "drill": "song-loop", "metronome": {"start": 45, "target": 103},
-        "record": "Stops in the whole form"},
-       {"minutes": 8, "title": "The other core song",
-        "instructions": "Once through at this week's tempo for it, leaving early into every barre. Mark any bar that broke.",
-        "songs": ["in-my-life", "across-the-universe"], "drill": "leave-early"},
-       {"minutes": 3, "title": "Log",
-        "instructions": "Log page: tick C, write the minutes. Notes: the bar where you stopped, if any."}
-     ]},
-    {"name": "D", "title": "Mix and measure",
-     "focus": "Short versions of everything, the benchmarks with numbers, one Level 1 review, and five minutes of your own music.",
-     "blocks": [
-       {"minutes": 3, "title": "Primer",
-        "instructions": "Air shapes ×5 on every chord in benchmarks 1–5. The tests are taken cold.",
-        "drill": "air-shape"},
-       {"minutes": 12, "title": "Benchmarks",
-        "instructions": "One-minute changes, one round each: **1** Bm ↔ F♯m · **2** Em7 ↔ Gm · **3** F♯m ↔ A7 · **4** B7 ↔ Dm · **5** Gm7 ↔ C7. Root finding, timed. A major position (fret 5) in eighths, START → top → bottom → root, tempo ladder from 70. Write all seven numbers in the log.",
-        "drill": "one-minute", "scales": ["A_major_pos5"]},
-       {"minutes": 5, "title": "Review from Level 1",
-        "instructions": "One-minute changes on A ↔ Dmaj9/F♯ (thumb, 2x0220) — or the pair you carried from Level 1. Then Fake Plastic Trees once with the record (chart in the Level 1 packet).",
-        "record": "Count"},
-       {"minutes": 17, "title": "Songs, measured",
-        "instructions": "In My Life, then Across the Universe — with the record from week 3, at this week's tempo before that. Write benchmarks 8 and 9 in the log.",
-        "songs": ["in-my-life", "across-the-universe"], "record": "Stops: IML ____ / AtU"},
-       {"minutes": 5, "title": "Make something",
-        "instructions": "Key of A or D: I, a barre minor, a 7 or m7, and the borrowed iv. Loop, change one thing per pass, write the keeper in Notes.",
-        "drill": "make-something"},
-       {"minutes": 3, "title": "Log and exit check",
-        "instructions": "Tick D in the log. Tick any exit box you passed today. Week 6 or all boxes ticked? Fill in the check-in sheet."}
-     ]}
-  ]
+ "id": "level-02",
+ "number": 2,
+ "title": "Movable minors and sevenths",
+ "summary": "You already own the major E- and A-shape barres. This level adds their minor, 7, m7 and maj7 versions — each one finger away from the shape you know — and the map that makes them useful: every natural note on strings 6 and 5, so any chord name becomes a fret in a second. In My Life and Across the Universe put F♯m, Bm and Gm barres next to open chords, a borrowed iv minor (D → Dm, G → Gm) and the open B7, at slow, exposed tempos where a late barre is easy to hear.",
+ "goals": [
+  "Play major, minor, 7, m7 and maj7 as E-shapes and A-shapes at any fret, from the chord name alone.",
+  "Name any note on strings 6 and 5 (frets 0–12) in under two seconds.",
+  "Change between barre minors and open chords at 30–40 clean changes a minute.",
+  "In My Life and Across the Universe through with the record, no stops.",
+  "Play a major key's six chords as barres in A and D, and recognise the borrowed iv when a song uses it."
+ ],
+ "reading": [
+  {
+   "chapter": "movable-shapes",
+   "note": "week 1 — the shape families, root on string 6 and 5."
+  },
+  {
+   "chapter": "fretboard-map",
+   "note": "week 1–2 — strings 6 and 5 cold; octave shapes."
+  },
+  {
+   "chapter": "beyond-the-key",
+   "note": "week 3 — borrowed iv (Dm in A, Gm in D) and the open B7 as a secondary dominant."
+  },
+  {
+   "chapter": "keys-and-numbers",
+   "note": "re-read the circle of fifths section, week 4."
+  }
+ ],
+ "songs": [
+  "in-my-life",
+  "across-the-universe",
+  "victoria",
+  "sunday-girl",
+  "all-my-little-words"
+ ],
+ "song_plan": "Core: **Across the Universe** (weeks 1–2 on Song day) and **In My Life** (weeks 3–4); Session D plays both every week. The usual recording of Across the Universe sounds a half step low: tune down a half step to play along, or use the metronome. Swap a core song for an alternate when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks. Alternates, easiest first: *Victoria* (Em → Bm at speed), *Sunday Girl* (barres at frets 2–4, key change), *All My Little Words* (A♭: all barres, or capo 1).",
+ "weeks": 6,
+ "week_plan": [
+  {
+   "theme": "The two barre minors at fret 2; the E- and A-shape families at fret 3",
+   "pairs": [
+    {
+     "chords": [
+      "Bm_barre_A2",
+      "Fsharpm_barre_E2"
+     ],
+     "anchor": "The index stays at fret 2, flattening to cover string 6 too; ring and little cross one string toward the low E at fret 4; the middle lifts.",
+     "song": "across-the-universe",
+     "loop": "Bm | F#m",
+     "where": "Across the Universe, Verse bars 2–3"
+    },
+    {
+     "chords": [
+      "G_barre_E3",
+      "Gm_barre_E3",
+      "G7_barre_E3",
+      "Gm7_barre_E3"
+     ],
+     "anchor": "The index barre at fret 3 never lifts. G → Gm: lift the middle (string 3 fret 4). Gm → G7: middle back on, little finger off string 4. G7 → Gm7: lift the middle again."
+    },
+    {
+     "chords": [
+      "C_barre_A3",
+      "Cm_barre_A3",
+      "C7_barre_A3",
+      "Cm7_barre_A3"
+     ],
+     "anchor": "The index barre at fret 3 never lifts. C → Cm: the ring's mini-barre becomes ring, little, middle on strings 4, 3, 2 (frets 5, 5, 4). Cm → C7: ring stays on string 4 fret 5, little moves to string 2 fret 5, middle lifts. C7 → Cm7: the little lifts and the middle goes on string 2 fret 4."
+    }
+   ],
+   "scale": "G_major_pos_E",
+   "key_chords": "A (E-shape, fret 5) = **I** · Bm (A-shape, fret 2) = **ii** · C♯m (A-shape, fret 4) = **iii** · D (A-shape, fret 5) = **IV** · E (A-shape, fret 7) = **V** · F♯m (E-shape, fret 2) = **vi**",
+   "vars": {
+    "key": "A",
+    "prog": "A F♯m D E",
+    "borrowed": "A D Dm A",
+    "strings": "**String 6** this week.",
+    "scale_once": "The scale once, moved up two frets so START is string 6 fret 5: that is A major."
+   },
+   "songs": [
+    {
+     "song": "across-the-universe",
+     "sections": [
+      "Intro",
+      "Verse"
+     ],
+     "tempo": 45
+    },
+    {
+     "song": "in-my-life",
+     "sections": [
+      "Verse"
+     ],
+     "tempo": 62
+    }
+   ]
+  },
+  {
+   "theme": "Barres next to open chords; one-finger changes on D and A",
+   "pairs": [
+    {
+     "chords": [
+      "Em7_open3",
+      "Gm_barre_E3"
+     ],
+     "anchor": "Keep the G on top: in Em7 (022033) the little finger holds string 1 fret 3; in Gm the index barre takes that note over at fret 3. Index and middle jump from strings 5–4 at fret 2 to the barre; ring and little land on strings 5 and 4 at fret 5.",
+     "song": "across-the-universe",
+     "loop": "Em7 | Gm",
+     "where": "Across the Universe, Verse′ bars 5–6"
+    },
+    {
+     "chords": [
+      "Gm7_barre_E3",
+      "C7_barre_A3"
+     ],
+     "anchor": "The index stays at fret 3: the barre lifts off string 6 only (strings 6–1 → 5–1). The ring moves across from string 5 to string 4 at fret 5; the little finger goes on string 2 fret 5."
+    },
+    {
+     "chords": [
+      "D_open",
+      "Dm_open",
+      "A_open",
+      "A7_open"
+     ],
+     "label": "D ↔ Dm, then A ↔ A7",
+     "anchor": "D → Dm: the ring stays on string 2 fret 3; the index goes to string 1 fret 1 and the middle to string 3 fret 2. A → A7: lift the finger on string 3 (it rings open)."
+    }
+   ],
+   "scale": "A_major_pos5",
+   "key_chords": "A (E-shape, fret 5) = **I** · Bm (A-shape, fret 2) = **ii** · C♯m (A-shape, fret 4) = **iii** · D (A-shape, fret 5) = **IV** · E (A-shape, fret 7) = **V** · F♯m (E-shape, fret 2) = **vi**",
+   "vars": {
+    "key": "A",
+    "prog": "A F♯m D E",
+    "borrowed": "A D Dm A",
+    "strings": "**String 5** this week.",
+    "scale_once": "A major (fret 5) once."
+   },
+   "songs": [
+    {
+     "song": "across-the-universe",
+     "sections": [
+      "Verse′",
+      "Mantra",
+      "Refrain"
+     ],
+     "tempo": 52
+    },
+    {
+     "song": "in-my-life",
+     "sections": [
+      "Verse"
+     ],
+     "tempo": 72
+    }
+   ]
+  },
+  {
+   "theme": "In My Life: the barre against open sevenths, the borrowed Dm",
+   "pairs": [
+    {
+     "chords": [
+      "Fsharpm_barre_E2",
+      "A7_open"
+     ],
+     "anchor": "No finger stays: the whole barre lifts. Land the A7 as one shape — middle on string 4 fret 2, ring on string 2 fret 2 — and think of the index barre leaving as the A7 lands.",
+     "song": "in-my-life",
+     "loop": "F#m A7 | D Dm",
+     "where": "In My Life, Verse bar 2"
+    },
+    {
+     "chords": [
+      "A7_open",
+      "D_open",
+      "Dm_open"
+     ],
+     "anchor": "A7 → D: everything moves; the index lands first on string 3 fret 2. D → Dm: the ring stays on string 2 fret 3; index to string 1 fret 1, middle to string 3 fret 2.",
+     "song": "in-my-life",
+     "loop": "F#m A7 | D Dm",
+     "where": "In My Life, Verse bars 2–3"
+    },
+    {
+     "chords": [
+      "B7_open",
+      "Dm_open"
+     ],
+     "anchor": "String 3 fret 2 sounds in both (the ring in B7, the middle in Dm): change over with that note held as long as you can. The rest jumps: B7's middle and index (strings 5 and 4) lift; Dm's ring and index land on strings 2 and 1."
+    }
+   ],
+   "scale": "A_major_pos5",
+   "key_chords": "A (E-shape, fret 5) = **I** · Bm (A-shape, fret 2) = **ii** · C♯m (A-shape, fret 4) = **iii** · D (A-shape, fret 5) = **IV** · E (A-shape, fret 7) = **V** · F♯m (E-shape, fret 2) = **vi**",
+   "vars": {
+    "key": "A",
+    "prog": "A F♯m D E",
+    "borrowed": "A D Dm A",
+    "strings": "**Octave shapes** this week: a note on string 6 → the same note on string 4, two frets higher; a note on string 5 → string 3, two frets higher. Play each note of the list as an octave pair.",
+    "scale_once": "A major (fret 5) once."
+   },
+   "songs": [
+    {
+     "song": "in-my-life",
+     "sections": [
+      "Intro",
+      "Verse"
+     ],
+     "tempo": 82
+    },
+    {
+     "song": "across-the-universe",
+     "sections": [
+      "all"
+     ],
+     "tempo": 60
+    }
+   ]
+  },
+  {
+   "theme": "Your weakest pair, random pairs from the benchmark chords, both songs with the record",
+   "pairs": [
+    {
+     "weakest": [
+      "Bm_barre_A2",
+      "Fsharpm_barre_E2"
+     ],
+     "pool": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "random": [
+      "Bm_barre_A2",
+      "Fsharpm_barre_E2",
+      "Em7_open3",
+      "Gm_barre_E3",
+      "A7_open",
+      "B7_open",
+      "Dm_open",
+      "Gm7_barre_E3",
+      "C7_barre_A3",
+      "Em_open"
+     ]
+    },
+    {
+     "chords": [
+      "Em_open",
+      "Bm_barre_A2"
+     ],
+     "anchor": "Nothing stays: Em's middle and ring (strings 5 and 4, fret 2) lift; the index lays the barre at fret 2 on strings 5–1, then ring, little and middle land on strings 4, 3, 2."
+    }
+   ],
+   "scale": "D_major_pos_E",
+   "key_chords": "D (A-shape, fret 5) = **I** · Em (E-shape, fret 7, or open) = **ii** · F♯m (E-shape, fret 2) = **iii** · G (E-shape, fret 3) = **IV** · A (E-shape, fret 5) = **V** · Bm (A-shape, fret 2) = **vi**",
+   "vars": {
+    "key": "D",
+    "prog": "D Bm G A",
+    "borrowed": "D G Gm D",
+    "strings": "**Both strings, against the clock** this week.",
+    "scale_once": "D major (fret 10) once."
+   },
+   "songs": [
+    {
+     "song": "in-my-life",
+     "sections": [
+      "Bridge"
+     ],
+     "tempo": 103,
+     "record": true
+    },
+    {
+     "song": "across-the-universe",
+     "sections": [
+      "all"
+     ],
+     "record": true
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "E3",
+   "label": "E-shape family, fret 3",
+   "chords": [
+    "G_barre_E3",
+    "Gm_barre_E3",
+    "G7_barre_E3",
+    "Gm7_barre_E3"
+   ],
+   "note": "barre never lifts; then the same walk at fret 5 (A) and fret 7 (B)"
+  },
+  {
+   "id": "A3",
+   "label": "A-shape family, fret 3",
+   "chords": [
+    "C_barre_A3",
+    "Cm_barre_A3",
+    "C7_barre_A3",
+    "Cm7_barre_A3"
+   ],
+   "note": "then the same walk at fret 5 (D) and fret 2 (B)"
+  }
+ ],
+ "chord_groups": [
+  {
+   "label": "E-shape family — root on string 6",
+   "note": "shown at G (fret 3); slide to any root",
+   "chords": [
+    "Gm_barre_E3",
+    "G7_barre_E3",
+    "Gm7_barre_E3",
+    "Gmaj7_barre_E3"
+   ]
+  },
+  {
+   "label": "A-shape family — root on string 5",
+   "note": "shown at C (fret 3)",
+   "chords": [
+    "Cm_barre_A3",
+    "C7_barre_A3",
+    "Cm7_barre_A3",
+    "Cmaj7_barre_A3"
+   ]
+  },
+  {
+   "label": "The songs' barres",
+   "chords": [
+    "Fsharpm_barre_E2",
+    "Bm_barre_A2",
+    "Bm7_barre_A2"
+   ]
+  },
+  {
+   "label": "Open chords these songs pair them with",
+   "chords": [
+    "Em7_open3",
+    "A7_open",
+    "Dm_open",
+    "B7_open"
+   ]
+  }
+ ],
+ "scales": [
+  "C_major_neck",
+  "G_major_pos_E"
+ ],
+ "exit_criteria": [
+  "Benchmark pairs 1–5 at target in two Session Ds in a row.",
+  "In My Life with the record, no stops — the D → Dm and the bridge's B7 included.",
+  "Across the Universe with the record (or the metronome at 75), no stops.",
+  "All 12 notes found on string 6 and then string 5 in 60 seconds or less.",
+  "Any chord from the chord-call list played as an E-shape and as an A-shape within three seconds of reading it.",
+  "Chapters 9, 10 and 12 read."
+ ],
+ "stuck": "Not every box ticked after 6 weeks? Move on anyway. Keep one song from this level (a core song or an easier alternate) as a 5-minute play-through in Level 3's Session D, and open every Level 3 Session A primer with your weakest pair until it reaches target.",
+ "skip_ahead": "Pass every benchmark cold (first attempt, no practice that day) in week 1's Session D? Go straight to Level 3.",
+ "drills": [
+  {
+   "id": "one-minute",
+   "title": "One-minute changes",
+   "instructions": "Timer at 1:00. One down-strum per chord, change, strum the other, as fast as you can while staying clean. Count clean landings only. Two rounds per pair; write the better count.",
+   "step": "1:00 timer, a down-strum per chord, clean landings only; best of two."
+  },
+  {
+   "id": "air-shape",
+   "title": "Air shapes",
+   "instructions": "Hand off the neck. Form the barre shape an inch above the strings — index straight, other fingers already curled — land everything at once, strum, check, lift. Ten per shape.",
+   "step": "form the shape above the strings, land everything at once, strum, check."
+  },
+  {
+   "id": "barre-pulse",
+   "title": "Barre pulse",
+   "instructions": "Hold the barre. Metronome 60: on each click relax to the buzz point, then press until clean. Thumb low and light, pull from the arm. One minute per shape; shake out between.",
+   "step": "on each click at 60 relax to the buzz point, then press until clean; thumb low and light."
+  },
+  {
+   "id": "place-lift",
+   "title": "Place and lift",
+   "instructions": "Fret the shape, relax until the fingers just touch, press again. Twenty presses, one per click at 60, no strumming.",
+   "step": "press, relax till the fingers just touch, press again — one per click."
+  },
+  {
+   "id": "anchor",
+   "title": "Anchor hunt",
+   "instructions": "Before a new pair, say what stays, what slides along its string, what jumps. Then ten changes keeping anchors down. This level: Bm ↔ F♯m = index stays at fret 2 and rolls flat; Gm7 ↔ C7 = index stays at fret 3, ring moves one string; Em7 ↔ Gm = the top-string G stays (little finger hands it to the index).",
+   "step": "{anchor} Then 10 slow changes keeping them down."
+  },
+  {
+   "id": "slow-motion",
+   "title": "Slow motion",
+   "instructions": "Make the change over a slow count of five, every finger moving at once on the shortest path. Watch the fingers. Five slow, then five at normal speed.",
+   "step": "the change over a count of five, all fingers at once; then ×5 at speed."
+  },
+  {
+   "id": "change-loop",
+   "title": "Change loop",
+   "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero.",
+   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0). A walk: play it through."
+  },
+  {
+   "id": "tempo-ladder",
+   "title": "Tempo ladder",
+   "instructions": "One chord per bar, four down-strums. Start where the change is perfect (try 50). Three clean passes: +4 bpm. A miss: −8 bpm. Write the top clean tempo in today's blank.",
+   "step": "a bar per chord, four down-strums; 3 clean passes +4, a miss −8."
+  },
+  {
+   "id": "leave-early",
+   "title": "Leave early",
+   "instructions": "Down-up eighths. On the last “and” before a barre, let go and strum open strings while travelling. Use it into every barre in both core songs.",
+   "step": "down-up eighths; on the last “and” before a barre let go, strumming open strings while moving."
+  },
+  {
+   "id": "eyes-closed",
+   "title": "Eyes closed",
+   "instructions": "Make the change without looking; open your eyes after landing to check. Ten times.",
+   "step": "change without looking; look only after landing."
+  },
+  {
+   "id": "song-loop",
+   "title": "Song loop",
+   "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo. Then add a bar either side. Then the whole section.",
+   "step": "{loop} at {slow} bpm, in the song's rhythm, until 5 clean in a row; then a bar either side."
+  },
+  {
+   "id": "random-pairs",
+   "title": "Random pairs",
+   "instructions": "Write the ten chord names of the random-pair pool (the benchmark chords plus Em; listed on each week-4 sheet) on scraps of paper. Draw two, do one-minute changes, write the pair and count on the sheet. Draw again.",
+   "step": "eyes closed, point twice at the pool on the back. Write the pair below."
+  },
+  {
+   "id": "family-walk",
+   "title": "Shape-family walk",
+   "instructions": "One bar each, metronome 60 → 80, barre never lifts. **E-shape at fret 3:** G 355433 → Gm 355333 (lift middle) → G7 353433 (lift little finger) → Gm7 353333. **A-shape at fret 3:** C x35553 → Cm x35543 → C7 x35353 → Cm7 x35343. Then the same walks at E-shape fret 5 (A) and 7 (B), A-shape fret 5 (D) and 2 (B).",
+   "step": "a bar per chord, four down-strums; the barre never lifts, only the named fingers move."
+  },
+  {
+   "id": "root-find",
+   "title": "Root finding on strings 6 and 5",
+   "instructions": "Notes in this order: **F B♭ D A♭ C♯ G E♭ B F♯ C A E**. Say each, play it on string 6 (frets 0–12), next. Then the same list on string 5. Timer running; write the seconds. Landmarks: string 6 — G 3, A 5, C 8, E 12; string 5 — C 3, D 5, F 8, A 12."
+  },
+  {
+   "id": "chord-call",
+   "title": "Chord call",
+   "instructions": "Read a chord from this list, find its root on string 6, play it as an E-shape; find the root on string 5, play it as an A-shape. **B♭m, E♭7, F♯m7, Cm, D7, G♯m, A7, Fm7, B7, C♯m, Gm7, E♭m, Bmaj7, Am7.** Start where you left off last time."
+  },
+  {
+   "id": "octaves",
+   "title": "Octave shapes",
+   "instructions": "Root on string 6 → same note on string 4, two frets higher. Root on string 5 → string 3, two frets higher. Play each note of the root-finding list as an octave pair, saying the name."
+  },
+  {
+   "id": "scale-3rds",
+   "title": "Scale in 3rds",
+   "instructions": "Start on the START root and play pairs a 3rd apart, by number 1–3, 2–4, 3–5, 4–6 … (in A: A–C♯, B–D, C♯–E, D–F♯ …). Go up until the upper note is the position's top note, then come down in 3rds from the top (in A: B–G♯, A–F♯, G♯–E …) and end on the root. Quarters (one note per click) at 60 until clean, then eighths.",
+   "step": "pairs a 3rd apart from START — A–C♯, B–D, C♯–E … — to the top; down B–G♯, A–F♯ …; end on A."
+  },
+  {
+   "id": "scale-chords",
+   "title": "Scale, then its chords",
+   "instructions": "Scale once in the scale-page order (START → top → bottom → root), then the key's chords as barres, one bar each, saying the numbers. **A:** A (E5) Bm (A2) C♯m (A4) D (A5) E (A7) F♯m (E2) = I ii iii IV V vi. **D:** D (A5) Em (E7, or open) F♯m (E2) G (E3) A (E5) Bm (A2). Then I–vi–IV–V and I–IV–iv–I (the borrowed iv: Dm in A, Gm in D)."
+  },
+  {
+   "id": "make-something",
+   "title": "Make something",
+   "instructions": "Pick a key (A or D). Use four chords: I, one minor (ii, iii or vi) as a barre, one 7 or m7, and the borrowed iv minor. Loop four beats each; each pass change one thing — order, a 7th, a different shape for the same chord, or the rhythm. Write the keeper in Notes."
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "1 · Bm (A2) ↔ F♯m (E2), changes/min",
+   "target": "35",
+   "chords": [
+    "Bm_barre_A2",
+    "Fsharpm_barre_E2"
+   ]
+  },
+  {
+   "name": "2 · Em7 (022033) ↔ Gm (E3), changes/min",
+   "target": "30",
+   "chords": [
+    "Em7_open3",
+    "Gm_barre_E3"
+   ]
+  },
+  {
+   "name": "3 · F♯m (E2) ↔ A7 (open), changes/min",
+   "target": "30",
+   "chords": [
+    "Fsharpm_barre_E2",
+    "A7_open"
+   ]
+  },
+  {
+   "name": "4 · B7 ↔ Dm (open), changes/min",
+   "target": "30",
+   "chords": [
+    "B7_open",
+    "Dm_open"
+   ]
+  },
+  {
+   "name": "5 · Gm7 (E3) ↔ C7 (A3), changes/min",
+   "target": "40",
+   "chords": [
+    "Gm7_barre_E3",
+    "C7_barre_A3"
+   ]
+  },
+  {
+   "name": "6 · Root finding, 12 notes on 6 then 5, seconds",
+   "target": "≤ 60"
+  },
+  {
+   "name": "7 · A major E-shape position (fret 5), eighths, bpm",
+   "target": "90",
+   "scale": "A_major_pos5"
+  },
+  {
+   "name": "8 · In My Life with the record: stops",
+   "target": "0"
+  },
+  {
+   "name": "9 · Across the Universe with the record: stops",
+   "target": "0"
+  }
+ ],
+ "checkin": [
+  "Which barre tires your hand first, and after how many minutes?",
+  "Root finding: which notes are still slow?"
+ ],
+ "sessions": [
+  {
+   "name": "A",
+   "title": "Chord day",
+   "focus": "Barre families, then this week's three changes. Pair 1 is the hard one.",
+   "blocks": [
+    {
+     "minutes": 5,
+     "title": "Primer: barres and pair 1",
+     "pairs": [
+      1
+     ],
+     "shapes": [
+      "Gm_barre_E3",
+      "Cm_barre_A3"
+     ],
+     "steps": [
+      {
+       "drill": "barre-pulse",
+       "count": "1 min each on Gm (E3) and Cm (A3)"
+      },
+      {
+       "drill": "air-shape",
+       "count": "×10 on each chord of pair 1"
+      },
+      "Weak pair carried from Level 1? Change-loop it for the last minute."
+     ],
+     "drill": "barre-pulse",
+     "metronome": 60
+    },
+    {
+     "minutes": 12,
+     "title": "Pair 1: the full recipe",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "anchor"
+      },
+      {
+       "drill": "slow-motion",
+       "count": "×5"
+      },
+      {
+       "drill": "change-loop"
+      },
+      {
+       "drill": "tempo-ladder",
+       "count": "from 50"
+      }
+     ],
+     "drill": "tempo-ladder",
+     "metronome": {
+      "start": 50,
+      "target": 84
+     }
+    },
+    {
+     "minutes": 8,
+     "title": "Pairs 2 and 3",
+     "pairs": [
+      2,
+      3
+     ],
+     "steps": [
+      {
+       "drill": "change-loop",
+       "count": "on each"
+      },
+      {
+       "drill": "one-minute",
+       "count": "on each"
+      }
+     ],
+     "drill": "one-minute",
+     "record_each": true,
+     "weeks": {
+      "4": {
+       "steps": [
+        {
+         "drill": "random-pairs",
+         "count": "for pair 2"
+        },
+        {
+         "drill": "change-loop",
+         "count": "on each pair"
+        },
+        {
+         "drill": "one-minute",
+         "count": "on each pair"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "minutes": 5,
+     "title": "Shape-family walks",
+     "lines": [
+      "E3",
+      "A3"
+     ],
+     "steps": [
+      {
+       "drill": "family-walk",
+       "count": "(each at fret 3, then fret 5)"
+      }
+     ],
+     "drill": "family-walk",
+     "metronome": {
+      "start": 60,
+      "target": 80
+     }
+    },
+    {
+     "minutes": 5,
+     "title": "Fretboard: chord call",
+     "shapes": [
+      "Gmaj7_barre_E3",
+      "Cmaj7_barre_A3"
+     ],
+     "scale": "C_major_neck",
+     "steps": [
+      "Five chords from B♭m, E♭7, F♯m7, Cm, D7, G♯m, A7, Fm7, B7, C♯m, Gm7, E♭m, Bmaj7, Am7 (start where you stopped), each as an E-shape and as an A-shape; say the root's fret first.",
+      "Landmarks — string 6: G 3, A 5, C 8, E 12 · string 5: C 3, D 5, F 8, A 12."
+     ],
+     "drill": "chord-call"
+    },
+    {
+     "minutes": 7,
+     "title": "Song: put pair 1 back in",
+     "song": "pair1",
+     "steps": [
+      {
+       "drill": "song-loop",
+       "count": "on pair 1"
+      },
+      "Then {sections} ×2, leaving early into every barre."
+     ],
+     "drill": "song-loop",
+     "metronome": "song",
+     "weeks": {
+      "4": {
+       "title": "Song: put your pair back in",
+       "song": null,
+       "metronome": null,
+       "steps": [
+        "Circle the song with more stops last Session D: **In My Life** / **Across the Universe**.",
+        "Loop the bars with your pair (chart: Songs, at the back of the packet) 10 bpm under your song tempo until 5 clean; add a bar either side.",
+        "Then the whole song once with the record."
+       ]
+      }
+     }
+    },
+    {
+     "minutes": 3,
+     "title": "Log",
+     "writein": [
+      "Minutes",
+      "Worst change",
+      "Notes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "B",
+   "title": "Fretboard day",
+   "focus": "Notes on strings 6 and 5, one movable scale position, and chords as numbers in a key.",
+   "blocks": [
+    {
+     "minutes": 4,
+     "title": "Primer: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "air-shape",
+       "count": "×10 on each chord"
+      },
+      {
+       "drill": "eyes-closed",
+       "count": "×10 on the change"
+      }
+     ],
+     "drill": "eyes-closed"
+    },
+    {
+     "minutes": 8,
+     "title": "Notes on strings 6 and 5",
+     "scale": "C_major_neck",
+     "steps": [
+      "{v:strings} Say each note of this list, find it (frets 0–12), play it, next: **F B♭ D A♭ C♯ G E♭ B F♯ C A E**.",
+      "Twice through; time the second run. The map on the back shows every natural note (♯ = one fret up, ♭ = one fret down). Landmarks — string 6: G 3, A 5, C 8, E 12 · string 5: C 3, D 5, F 8, A 12."
+     ],
+     "drill": "root-find",
+     "record": "Seconds, second run"
+    },
+    {
+     "minutes": 9,
+     "title": "Scale: {scale}",
+     "scale": "week",
+     "steps": [
+      "One note per click at 60 in the order beside the diagram on the back (START → top → bottom → root), alternate picking, saying each number.",
+      {
+       "drill": "scale-3rds",
+       "weeks": [
+        3
+       ]
+      },
+      "Then eighths (two notes per click) on the tempo ladder: three clean passes +4, a miss −8."
+     ],
+     "drill": "scale-3rds",
+     "metronome": {
+      "start": 60,
+      "target": 90
+     }
+    },
+    {
+     "minutes": 9,
+     "title": "Scale, then the chords of {v:key}",
+     "steps": [
+      "{v:scale_once}",
+      "The six chords as barres, one bar each, four down-strums, saying the numbers; name each root's fret before you move: {key_chords}.",
+      "Then I–vi–IV–V ({v:prog}) and I–IV–iv–I ({v:borrowed}): the iv is the borrowed minor."
+     ],
+     "drill": "scale-chords",
+     "metronome": 70
+    },
+    {
+     "minutes": 12,
+     "title": "Song by numbers: In My Life",
+     "song": "in-my-life",
+     "sections": [
+      "Verse"
+     ],
+     "instructions": "Verse = **I V | vi I7 | IV iv | I** (A E | F♯m A7 | D Dm | A).",
+     "steps": [
+      "The verse ×4, down-up eighths, saying the numbers as you change.",
+      "Then the same numbers in G with barres: G D | Em G7 | C Cm | G (G, Em, G7, Cm as E-shapes at fret 3 and 0; C and D as A-shapes)."
+     ],
+     "metronome": "song"
+    },
+    {
+     "minutes": 3,
+     "title": "Log",
+     "writein": [
+      "Minutes",
+      "Still slow",
+      "Notes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "C",
+   "title": "Song day",
+   "focus": "Isolate pair 1, then this week's song in time, then the other core song.",
+   "blocks": [
+    {
+     "minutes": 4,
+     "title": "Primer: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "barre-pulse",
+       "count": "(1 min) on the barre chord in pair 1"
+      },
+      {
+       "drill": "place-lift",
+       "count": "×20 on each chord"
+      },
+      {
+       "drill": "air-shape",
+       "count": "×10 on each chord"
+      }
+     ],
+     "drill": "place-lift",
+     "metronome": 60
+    },
+    {
+     "minutes": 8,
+     "title": "The hard change: pair 1",
+     "pairs": [
+      1
+     ],
+     "steps": [
+      {
+       "drill": "change-loop"
+      },
+      {
+       "drill": "tempo-ladder",
+       "count": "from 50"
+      }
+     ],
+     "drill": "change-loop",
+     "metronome": {
+      "start": 50,
+      "target": 84
+     }
+    },
+    {
+     "minutes": 4,
+     "title": "Fretboard: roots first",
+     "song": 1,
+     "steps": [
+      "Read {sections} of {song} on the back. For every chord say its root and play that note on string 6 or 5, in time, one per bar — the song's bass line. Landmarks — string 6: G 3, A 5, C 8, E 12 · string 5: C 3, D 5, F 8, A 12."
+     ],
+     "metronome": "song"
+    },
+    {
+     "minutes": 18,
+     "title": "This week's song: {song1}",
+     "song": 1,
+     "show": "all",
+     "steps": [
+      {
+       "text": "Song loop (5 min) on {loop}: in the song's rhythm at {slow} bpm until 5 clean in a row; then a bar either side.",
+       "if": "pair_song"
+      },
+      "{sections} ×3, down-up eighths, leaving early into every barre.",
+      "Then the whole song without stopping — fumble through."
+     ],
+     "drill": "song-loop",
+     "metronome": "song",
+     "record": "Stops in the whole song",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        {
+         "text": "Song loop (5 min) on {loop}: in the song's rhythm at {slow} bpm until 5 clean in a row; then a bar either side.",
+         "if": "pair_song"
+        },
+        "{sections} ×3, down-up eighths, leaving early into every barre.",
+        "Then the whole song without stopping; the last 5 minutes with the record."
+       ]
+      }
+     }
+    },
+    {
+     "minutes": 8,
+     "title": "The other core song: {song2}",
+     "song": 2,
+     "show": "all",
+     "steps": [
+      "Once through, leaving early into every barre. Mark any bar that broke on the back and loop it once."
+     ],
+     "drill": "leave-early",
+     "metronome": "song",
+     "weeks": {
+      "4": {
+       "steps": [
+        "Once through with the record, leaving early into every barre. Mark any bar that broke on the back and loop it once."
+       ],
+       "metronome": null
+      }
+     }
+    },
+    {
+     "minutes": 3,
+     "title": "Log",
+     "writein": [
+      "Minutes",
+      "Stopped at",
+      "Notes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "D",
+   "title": "Mix and measure",
+   "focus": "The benchmarks with numbers, one Level 1 review, both songs measured, five minutes of your own music.",
+   "blocks": [
+    {
+     "minutes": 3,
+     "title": "Primer",
+     "shapes": [
+      "Bm_barre_A2",
+      "Fsharpm_barre_E2",
+      "Em7_open3",
+      "Gm_barre_E3",
+      "A7_open",
+      "B7_open",
+      "Dm_open",
+      "Gm7_barre_E3",
+      "C7_barre_A3"
+     ],
+     "steps": [
+      {
+       "drill": "air-shape",
+       "count": "×5 on each chord, nothing more (the tests are taken cold)"
+      }
+     ],
+     "drill": "air-shape"
+    },
+    {
+     "minutes": 12,
+     "title": "Benchmarks 1–7",
+     "benchmarks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "steps": [
+      "**One-minute changes, 1–5:** one round each, cold; a down-strum per chord, clean landings only.",
+      "**6 Root finding:** the list **F B♭ D A♭ C♯ G E♭ B F♯ C A E** on string 6, then on string 5; time it.",
+      "**7 Tempo ladder from 70:** A major position (fret 5) in eighths, START → top → bottom → root (diagram on the back); three clean passes +4, a miss −8."
+     ],
+     "drill": "one-minute"
+    },
+    {
+     "minutes": 5,
+     "title": "Review from Level 1",
+     "song": "fake-plastic-trees",
+     "show": "all",
+     "shapes": [
+      "A_open",
+      "Dmaj9_over_Fsharp_open",
+      "Bm7add11_open",
+      "E_open",
+      "Dsus2_open"
+     ],
+     "steps": [
+      "One-minute changes on **A ↔ Dmaj9/F♯** (thumb over on string 6 fret 2), or the pair you carried from Level 1.",
+      "Then Fake Plastic Trees once with the record (chart on the back)."
+     ],
+     "record": "Count"
+    },
+    {
+     "minutes": 9,
+     "title": "In My Life, measured",
+     "song": "in-my-life",
+     "show": "all",
+     "benchmarks": [
+      8
+     ],
+     "steps": [
+      "The whole song at that tempo, down-up eighths, no stopping; count every stop."
+     ],
+     "metronome": "song",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        "The whole song once with the record, without stopping. Count every stop."
+       ],
+       "metronome": null
+      }
+     },
+     "sections": [
+      "all"
+     ]
+    },
+    {
+     "minutes": 8,
+     "title": "Across the Universe, measured",
+     "song": "across-the-universe",
+     "show": "all",
+     "benchmarks": [
+      9
+     ],
+     "steps": [
+      "The whole song at that tempo, down-up eighths, no stopping; count every stop."
+     ],
+     "metronome": "song",
+     "weeks": {
+      "3-4": {
+       "steps": [
+        "The whole song once with the record (it sounds a half step low: tune down a half step, or play with the metronome at 75), without stopping. Count every stop."
+       ],
+       "metronome": null
+      }
+     },
+     "sections": [
+      "all"
+     ]
+    },
+    {
+     "minutes": 5,
+     "title": "Make something",
+     "steps": [
+      "Key of A or D: I, a barre minor (ii, iii or vi), a 7 or m7, and the borrowed iv (Dm in A, Gm in D), four beats each, looped; each pass change one thing."
+     ],
+     "drill": "make-something",
+     "writein": [
+      "The keeper (chords and strum)"
+     ]
+    },
+    {
+     "minutes": 3,
+     "title": "Log and exit check",
+     "instructions": "Copy today's numbers into the week {week} column of the practice log; tick any exit box on the cover you passed. All ticked, or week 6 done? Fill in the check-in sheet.",
+     "writein": [
+      "Minutes",
+      "Notes"
+     ]
+    }
+   ]
+  }
+ ]
 }
