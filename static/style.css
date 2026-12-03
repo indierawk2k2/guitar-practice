@@ -505,3 +505,7 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .plan .weekplan li { margin-bottom: 2pt; }
 }
 .sheet-foot2 { margin: .9rem 0 0; }
+
+/* Print in Arial / Liberation Sans: the two share metrics, so a sheet that fits
+   one page on a Mac also fits on the Linux build server. */
+@media print { :root { --sans: Arial, "Liberation Sans", sans-serif; } }

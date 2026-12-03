@@ -491,7 +491,7 @@ class SiteWriter:
         parts = []
         for title, setup in setups:
             if "tuning" in setup and "tune down" not in setup:
-                parts.append("<strong>%s</strong> all session, unless a block says otherwise" % escape(setup[0].upper() + setup[1:]))
+                parts.append("<strong>%s</strong> all session unless a block says so" % escape(setup[0].upper() + setup[1:]))
             else:
                 parts.append("<strong>%s</strong> for %s only" % (escape(setup[0].upper() + setup[1:]), escape(title)))
         parts = list(dict.fromkeys(parts))

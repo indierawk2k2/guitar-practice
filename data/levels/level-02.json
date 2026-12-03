@@ -399,7 +399,7 @@
    "id": "change-loop",
    "title": "Change loop",
    "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero.",
-   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0). A walk: play it through."
+   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0)."
   },
   {
    "id": "tempo-ladder",
@@ -429,7 +429,7 @@
    "id": "random-pairs",
    "title": "Random pairs",
    "instructions": "Write the ten chord names of the random-pair pool (the benchmark chords plus Em; listed on each week-4 sheet) on scraps of paper. Draw two, do one-minute changes, write the pair and count on the sheet. Draw again.",
-   "step": "eyes closed, point twice at the pool on the back. Write the pair below."
+   "step": "eyes closed, point twice at the pool on the back; write the pair."
   },
   {
    "id": "family-walk",
@@ -656,7 +656,7 @@
      ],
      "scale": "C_major_neck",
      "steps": [
-      "Five chords from B♭m, E♭7, F♯m7, Cm, D7, G♯m, A7, Fm7, B7, C♯m, Gm7, E♭m, Bmaj7, Am7 (start where you stopped), each as an E-shape and as an A-shape; say the root's fret first.",
+      "Five chords from B♭m, E♭7, F♯m7, Cm, D7, G♯m, A7, Fm7, B7, C♯m, Gm7, E♭m, Bmaj7, Am7 (start where you stopped), as an E-shape and an A-shape; root's fret first.",
       "Landmarks — string 6: G 3, A 5, C 8, E 12 · string 5: C 3, D 5, F 8, A 12."
      ],
      "drill": "chord-call"

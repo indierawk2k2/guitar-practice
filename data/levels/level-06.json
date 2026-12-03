@@ -345,7 +345,7 @@
    "id": "change-loop",
    "title": "Change loop",
    "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero.",
-   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0). A chain: play it through."
+   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0)."
   },
   {
    "id": "tempo-ladder",
@@ -549,7 +549,7 @@
      "title": "Fretboard: string 6 moved",
      "scale": "D_major_dropD_neck",
      "steps": [
-      "Drop D: play D, E, F, G, A, B♭, C, D up string 6 (frets 0, 2, 3, 5, 7, 8, 10, 12), saying each name.",
+      "Drop D: D E F G A B♭ C D up string 6 (frets 0 2 3 5 7 8 10 12), naming each.",
       "Then the root of every chord in {song1} on string 6."
      ]
     },
