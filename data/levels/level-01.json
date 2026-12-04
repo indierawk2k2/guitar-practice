@@ -53,7 +53,8 @@
   "first-cut-is-the-deepest"
  ],
  "flashcards": {
-  "known": ["C_open", "A_open", "G_open", "E_open", "D_open", "F_open"]
+  "known": ["C_open", "A_open", "G_open", "E_open", "D_open", "F_open"],
+  "extra": ["B7_open", "Esus4_open", "Amaj7_open", "A7sus4_open", "G_over_B", "C_over_G"]
  },
  "song_plan": "Core: **Fake Plastic Trees** (slow; one grip with the bass moving under it) and **Here Comes the Sun** (capo 7; faster, with odd-meter bars). A week's section already solid? Take the next week's. Swap a core song for an alternate only when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks; keep that hard change in Session A either way. Alternates, easiest first: *Good Feeling* (sus decorations), *The Book of Love* (thumb D/F♯), *The First Cut Is the Deepest* (rock-G anchors).",
  "weeks": 6,
