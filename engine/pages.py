@@ -105,7 +105,7 @@ class SiteWriter:
 
     # ---------------------------------------------------------------- home
 
-    def roadmap(self, depth):
+    def roadmap(self, depth, flashcards=False):
         if not self.proj.levels:
             return "<p>No levels yet.</p>"
         items = []
@@ -113,6 +113,8 @@ class SiteWriter:
             pdf = ""
             if self.pdf_links:
                 pdf = ' &middot; <a href="%spdf/%s.pdf">PDF</a>' % (C.rel(depth), lv["id"])
+            if flashcards:
+                pdf += ' &middot; %s' % self.flashcards_link(lv, depth)
             items.append('<li><a href="%s"><strong>Level %d:</strong> %s</a>%s%s<br><span class="muted">%s</span></li>'
                          % (C.level_href(depth, lv["id"]), lv["number"], escape(lv["title"]), C.sample_badge(lv),
                             pdf, C.inline(lv["summary"])))
@@ -288,11 +290,14 @@ class SiteWriter:
     # ---------------------------------------------------------------- practice
 
     def practice(self):
-        body = '<h1>Practice</h1>%s<h2>Levels</h2>%s' % (self.fragment("practice", 1), self.roadmap(1))
+        body = ('<h1>Practice</h1>%s<h2>Levels</h2>%s<p class="muted">%s</p>'
+                % (self.fragment("practice", 1), self.roadmap(1, flashcards=True), FLASHCARD_HOWTO))
         self.page("practice/index.html", "Practice", body, "practice", "prose")
         for lv in self.proj.levels.values():
             self.page("practice/%s.html" % lv["id"], "Level %d: %s" % (lv["number"], lv["title"]),
                       self.level_page(lv), "practice", "wide packet")
+            self.page("practice/%s.html" % flashcards_name(lv), "Level %d chord flashcards" % lv["number"],
+                      self.flashcards_page(lv), "practice", "wide packet flashcards")
             for w in range(1, len(lv["week_plan"]) + 1):
                 self.page("practice/%s-week-%d.html" % (lv["id"], w),
                           "Level %d, week %d" % (lv["number"], w), self.week_page(lv, w), "practice", "wide packet")
@@ -322,6 +327,13 @@ class SiteWriter:
                             ("<br>Songs: %s" % songs) if songs else ""))
         return '<h2>The four weeks</h2><ol class="weeks-nav">%s</ol>' % "".join(items)
 
+    def flashcards_link(self, lv, depth, text="Chord flashcards"):
+        """The level's flashcard deck: the PDF when PDFs are built, else its printable page."""
+        name = flashcards_name(lv)
+        if self.pdf_links:
+            return '<a href="%spdf/%s.pdf">%s (PDF)</a>' % (C.rel(depth), name, text)
+        return '<a href="%spractice/%s.html">%s</a>' % (C.rel(depth), name, text)
+
     def level_page(self, lv):
         pdf = (' <a href="../pdf/%s.pdf">Download the whole packet (PDF)</a>' % lv["id"]) if self.pdf_links else ""
         head = ('<div class="noprint level-head"><p class="crumb"><a href="index.html">Practice</a></p>'
@@ -332,8 +344,9 @@ class SiteWriter:
                 '<span class="muted">Or print one week at a time (links below). US Letter, default margins, '
                 '“Headers and footers” off. The packet: cover, the month at a glance, 16 session sheets '
                 '(weeks 1–4 × A–D), then the songs, chords, scales and drills for reference, the practice log and '
-                'the check-in sheet.</span></p>%s</div>'
-                % (lv["number"], escape(lv["title"]), C.sample_badge(lv), C.inline(lv["summary"]), pdf, self.weeks_nav(lv)))
+                'the check-in sheet.</span></p><p class="print-hint"><strong>%s</strong>: %d cards, 8 to a page. %s</p>%s</div>'
+                % (lv["number"], escape(lv["title"]), C.sample_badge(lv), C.inline(lv["summary"]), pdf,
+                   self.flashcards_link(lv, 1), len(self.proj.flashcard_deck(lv)), FLASHCARD_HOWTO, self.weeks_nav(lv)))
         return head + self.packet(lv)
 
     def week_page(self, lv, w):
@@ -863,6 +876,107 @@ class SiteWriter:
                    line("Songs I loved"), line("Songs I disliked, and why"),
                    line("Sessions really took about %s min. Blocks that ran long or got skipped" % C.blank("2.5em")),
                    line("I want more of"), line("I want less of"), extra + line("Anything else")))
+
+    # ---------------------------------------------------------------- chord flashcards
+
+    def flashcards_page(self, lv):
+        """The level's chord flashcards: 8 equal cards per US Letter page (2 columns x 4 rows), each with the
+        chord name large and bold on the left and its chord box on the right. Every page has the same fixed
+        grid, so a stack of pages can be cut together; unused slots on the last page are left blank."""
+        deck = self.proj.flashcard_deck(lv)
+        pages = []
+        for k in range(0, max(len(deck), 1), FLASH_PER_PAGE):
+            cards = [self.flashcard(self.proj.chords[i], tag) for i, tag in deck[k:k + FLASH_PER_PAGE]]
+            cards += ['<div class="fc-card fc-empty"></div>'] * (FLASH_PER_PAGE - len(cards))
+            pages.append('<section class="fc-page"><div class="fc-grid">%s</div>%s</section>' % ("".join(cards), FLASH_MARKS))
+        pdf = (' <a href="../pdf/%s.pdf">Download (PDF)</a>' % flashcards_name(lv)) if self.pdf_links else ""
+        head = ('<div class="noprint level-head"><p class="crumb"><a href="index.html">Practice</a> &rsaquo; '
+                '<a href="%s.html">Level %d</a></p><h1>Level %d chord flashcards</h1>'
+                '<p class="print-hint">%d cards, 8 to a page (%d page%s). %s Print single-sided, US Letter, no scaling '
+                '(“Actual size”), headers and footers off; cut on the dashed lines and trim the outside edges at the '
+                'corner marks.%s <button type="button" onclick="window.print()">Print…</button></p></div>'
+                % (lv["id"], lv["number"], lv["number"], len(deck), len(pages), "" if len(pages) == 1 else "s",
+                   FLASHCARD_HOWTO, pdf))
+        return head + '<div class="fc-pages">%s</div>' % "".join(pages)
+
+    @staticmethod
+    def flashcard(ch, tag):
+        lines, size = flash_name_layout(T.pretty_symbol(ch["name"]))
+        name = "<br>".join(escape(x) for x in lines)
+        frets = "".join("x" if f is None else str(f) for f in ch["frets"])
+        if any(f is not None and f > 9 for f in ch["frets"]):
+            frets = " ".join("x" if f is None else str(f) for f in ch["frets"])
+        meta = ['<p class="fc-frets">%s</p>' % escape(frets)]
+        if ch["tuning"] != T.STANDARD_TUNING:
+            meta.append('<p class="fc-note">Tuning %s</p>' % escape(T.tuning_label(ch["tuning"])))
+        note = first_sentence(ch.get("notes") or "")
+        if note:
+            meta.append('<p class="fc-note">%s</p>' % C.inline(note))
+        return ('<div class="fc-card"><span class="fc-tag">%s</span><div class="fc-text"><p class="fc-name%s" '
+                'style="font-size:%gpt">%s</p>%s</div><div class="fc-box">%s</div></div>'
+                % (escape(tag), " two" if len(lines) > 1 else "", size, name, "".join(meta),
+                   svg_chord(ch)))
+
+
+FLASH_PER_PAGE = 8  # 2 columns x 4 rows
+FLASHCARD_HOWTO = ('Shuffle the cards, draw two, and do one-minute changes between them (count the clean changes); '
+                   'print on card stock if you have it.')
+# the cut lines (dashed, between cards only: one line per cut, never doubled) and crop marks just outside the grid at
+# both ends of every cut line and at the outer edges, so the outside margin can be trimmed square
+FLASH_MARKS = '<div class="fc-marks">%s</div>' % "".join(
+    ['<b class="cv" style="left:50%"></b>'] + ['<b class="ch" style="top:%d%%"></b>' % y for y in (25, 50, 75)]
+    + ['<i class="v t" style="left:%d%%"></i><i class="v b" style="left:%d%%"></i>' % (x, x) for x in (0, 50, 100)]
+    + ['<i class="h l" style="top:%d%%"></i><i class="h r" style="top:%d%%"></i>' % (y, y) for y in (0, 25, 50, 75, 100)])
+
+
+def flashcards_name(lv):
+    """'level-01' -> 'flashcards-level-01' (the page and PDF name)."""
+    return "flashcards-" + lv["id"]
+
+
+def svg_chord(ch):
+    from . import svg
+    return svg.chord_svg(ch, labels="none", size="compact")
+
+
+def first_sentence(text):
+    """The note's first sentence, for a one-line note under a flashcard's name."""
+    import re as _re
+    m = _re.match(r"(.+?[.!?])(?:\s|$)", text.strip())
+    return (m.group(1) if m else text).strip()
+
+
+# Arial Bold advance widths (1/1000 em) for the characters of chord symbols; anything else counts as 0.72 em
+_ARIAL_BOLD = dict(zip("ABCDEFG", (722, 722, 722, 722, 667, 611, 778)))
+_ARIAL_BOLD.update({c: 556 for c in "0123456789asx"})
+_ARIAL_BOLD.update({"m": 889, "b": 611, "d": 611, "u": 611, "g": 611, "o": 611, "n": 611, "i": 278, "j": 278,
+                    "l": 278, "(": 333, ")": 333, "/": 278, "+": 584, "-": 333, " ": 278, "°": 400, "ø": 611,
+                    "♯": 720, "♭": 600})
+FLASH_NAME_PT = 0.92 * 1.68 * 72  # usable width of the name column (pt); see .fc-text in style.css
+FLASH_NAME_MAX = 58  # largest name size (pt)
+
+
+def _name_pt(text):
+    return min(FLASH_NAME_MAX, FLASH_NAME_PT / (sum(_ARIAL_BOLD.get(c, 720) for c in text) / 1000.0))
+
+
+def flash_name_layout(name):
+    """(lines, font size in pt) for a flashcard's chord name: one line as large as fits the name column; a long
+    name ('Bm7(add11)', 'Am(maj7)/G♯') may break before '/' or '(' onto two lines when that is clearly larger."""
+    best = ([name], _name_pt(name))
+    if best[1] >= 30:
+        return best[0], round(best[1], 1)
+    one = best[1]
+    for marks in ("/", "("):  # a slash chord breaks before its bass; otherwise before a bracket
+        for k in range(1, len(name)):
+            if name[k] in marks:
+                parts = [name[:k], name[k:]]
+                size = min(min(_name_pt(p) for p in parts), 36)
+                if size > max(best[1], one * 1.15):
+                    best = (parts, size)
+        if len(best[0]) > 1:
+            break
+    return best[0], round(best[1], 1)
 
 
 def bar_strip(sec, song, focus=False):

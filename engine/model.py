@@ -122,7 +122,9 @@ SCHEMAS = {
         "status": (False, _t_str), "reading": (False, _t_list), "song_plan": (False, _t_str),
         "week_plan": (True, _t_list), "chord_groups": (False, _t_list), "lines": (False, _t_list),
         "stuck": (False, _t_str), "skip_ahead": (False, _t_str), "checkin": (False, _t_strlist),
+        "flashcards": (False, _t_dict),
     },
+    "flashcards": {"known": (False, _t_strlist), "extra": (False, _t_strlist)},
     "reading": {"chapter": (True, _t_str), "note": (False, _t_str)},
     # one week of the level: the literal content its four session sheets are resolved with
     "week": {"theme": (False, _t_str), "pairs": (True, _t_list), "scale": (False, _t_str),
@@ -890,6 +892,10 @@ def normalize_level(raw, rel, rep):
     for k in ("status", "song_plan", "stuck", "skip_ahead"):
         lv.setdefault(k, "")
     lv.setdefault("checkin", [])
+    fc = {"known": [], "extra": []}
+    if "flashcards" in raw and check_fields(raw["flashcards"], "flashcards", where + " flashcards", rep):
+        fc.update({k: list(v) for k, v in raw["flashcards"].items()})
+    lv["flashcards"] = fc
     reading = []
     for n, r in enumerate(raw.get("reading", [])):
         if isinstance(r, str):
@@ -1104,6 +1110,9 @@ class Project:
             for g in lv["chord_groups"]:
                 for i in g["chords"]:
                     self.ref("chord", i, "%s chord_groups '%s'" % (lv["where"], g["label"]))
+            for k in ("known", "extra"):
+                for i in lv["flashcards"][k]:
+                    self.ref("chord", i, "%s flashcards %s" % (lv["where"], k))
             sheets.resolve_level(self, lv)
 
     def level_refs(self, lv):
@@ -1139,6 +1148,31 @@ class Project:
                 if i in store and i not in seen:
                     seen.append(i)
             out[k] = seen
+        return out
+
+    def flashcard_deck(self, lv):
+        """The level's chord flashcards, in order, as (chord id, deck tag): first the level's
+        flashcards.known (tag "known"), then every chord of its chord page and session sheets
+        (level_refs), any other chord a sheet's back draws, the chords of its core songs (chord row,
+        then alt_voicings), then flashcards.extra (tag "L<number>"). One card per voicing id."""
+        from . import sheets  # noqa: E402  (sheets imports this module)
+        tag = "L%d" % lv["number"]
+        ids = [(i, "known") for i in lv["flashcards"]["known"]]
+        refs = self.level_refs(lv)
+        ids += [(i, tag) for i in refs["chords"]]
+        for sh in lv["sheets"]:
+            ids += [(i, tag) for i in sorted(sheets.drawn_chords(sheets.back_items(self, lv, sh)))]
+        for sid in refs["songs"]:
+            s = self.songs[sid]
+            if s.get("role") == "core":
+                ids += [(i, tag) for i in s["chords"].values()]
+                ids += [(i, tag) for g in s["alt_voicings"] for i in g["chords"]]
+        ids += [(i, tag) for i in lv["flashcards"]["extra"]]
+        out, seen = [], set()
+        for i, t in ids:
+            if i in self.chords and i not in seen:
+                seen.add(i)
+                out.append((i, t))
         return out
 
     def samples(self):

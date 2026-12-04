@@ -17,7 +17,7 @@ Python 3 standard library only. No packages to install.
 |---|---|
 | `python3 build.py` | Validate everything, then build the website into `site/`. |
 | `python3 build.py check` | Validate only (including chapter shortcodes); writes nothing. |
-| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. Before printing it measures every sheet's back in the browser and makes any back that runs over denser (see "Fitting a sheet"). **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does). |
+| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, each level's chord flashcards to `out/pdf/flashcards-<level-id>.pdf` (§6, "Chord flashcards"), and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. Before printing it measures every sheet's back in the browser and makes any back that runs over denser (see "Fitting a sheet"). **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does), or if a flashcard deck does not print on exactly ceil(cards / 8) pages. |
 | `python3 build.py serve [PORT]` | Serve `site/` at `http://localhost:8000/` (builds first if `site/` is missing). |
 | `python3 build.py samples` | List every entry still marked as a sample. |
 | `python3 build.py clean` | Delete `site/` and `out/`. |
@@ -540,6 +540,7 @@ the bars being drilled are always on the sheet). Concretely:
 | `lines` | no | Named chord lines (colour lines, shape-family walks, line clichés — any exercise where one finger moves): `{id, label?, chords, note?, moves?}`. A block lists them by id; the front prints the chord names in order; the back draws the line's chords in playing order (each chord once; returns to a chord already played are not new changes), rings the finger that moves into each, and prints one caption per change, computed from the fingerings. `moves` replaces the computed captions: one string per change to a new chord, in order, without the "X → Y:" (the engine adds it); the build says how many it expects. `note` prints after the captions. |
 | `chord_groups`, `chords`, `scales`, `songs` | no | Reference-section content: the curated chord page and the overview's song list. |
 | `reading`, `song_plan`, `stuck`, `skip_ahead`, `checkin`, `status` | no | As before (cover, glance page, check-in sheet). |
+| `flashcards` | no | `{"known": [ids], "extra": [ids]}`: chords added to the level's flashcard deck (below). `known` cards come first and are tagged "known" (chords the player already has); `extra` cards go last. |
 
 #### A week — `week_plan[n]`
 
@@ -665,6 +666,26 @@ per-week PDF is exactly eight pages.
 Per-week PDFs `pdf/<id>-week-<n>.pdf` (that week's four sheets) are built
 alongside and linked from the level page, which lists the four weeks with
 their changes.
+
+### Chord flashcards
+
+Each level also prints a deck of chord flashcards, `practice/flashcards-<id>.html`
+→ `pdf/flashcards-<id>.pdf`, linked from the level page and the Practice index:
+cut them out, shuffle, draw two, and do one-minute changes between them. The deck
+is derived from the level, one card per chord id, in this order: `flashcards.known`
+(tagged "known"), then every chord on the level's chord page and session sheets
+(`chord_groups` first), then the chords of its `core` songs (chord row, then
+`alt_voicings`), then `flashcards.extra` (all tagged "L<number>"). Nothing is
+hand-listed except `known` and `extra`.
+
+Layout: US Letter portrait, 0.25 in page margins, eight equal 3.8 × 2.5 in cards
+(2 columns × 4 rows) at the same place on every page, light dashed cut lines
+between cards and crop marks outside the grid; unused slots on the last page are
+blank. Each card: the name large and bold on the left (sized to fit its column; a
+long name breaks before `/` or `(`), the fret string and the first sentence of the
+chord's `notes` (and its tuning, if not standard) under it in small type, the chord
+box on the right, and the deck tag in the top-left corner. Sizes live in the
+`.fc-*` rules of `static/style.css` and `FLASH_NAME_PT` in `engine/pages.py`.
 
 ### Fitting a sheet
 

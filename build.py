@@ -3,8 +3,8 @@
 
     python3 build.py            validate everything, then build the site into site/
     python3 build.py check      validate only (no output written)
-    python3 build.py pdf        build, then print every level packet and song chart
-                                to out/pdf/*.pdf (and copy them into site/pdf/)
+    python3 build.py pdf        build, then print every level packet, chord flashcard deck
+                                and song chart to out/pdf/*.pdf (and copy them into site/pdf/)
     python3 build.py serve [PORT]   serve site/ at http://localhost:8000/
     python3 build.py samples    list entries still marked "sample": true
     python3 build.py clean      delete site/ and out/
@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 
 from engine import content, model, pdf  # noqa: E402
-from engine.pages import SiteWriter, layout  # noqa: E402
+from engine.pages import FLASH_PER_PAGE, SiteWriter, flashcards_name, layout  # noqa: E402
 
 SITE = os.path.join(ROOT, "site")
 OUT = os.path.join(ROOT, "out")
@@ -109,6 +109,15 @@ def build_pdfs():
                 if k != 2 * len(lv["sessions"]):
                     errors.append("%s week %d prints on %d pages (must be %d: a front and a back per session)"
                                   % (lv["where"], n, k, 2 * len(lv["sessions"])))
+            name = flashcards_name(lv)  # the chord flashcards: 8 to a page, so exactly ceil(cards / 8) pages
+            target = os.path.join(out_dir, name + ".pdf")
+            pdf.print_pdf(browser, os.path.join(SITE, "practice", name + ".html"), target)
+            k, cards = pdf.page_count(target), len(proj.flashcard_deck(lv))
+            want = max(1, -(-cards // FLASH_PER_PAGE))
+            print("  %s  (%d cards, %d pages)" % (os.path.relpath(target, ROOT), cards, k))
+            if k != want:
+                errors.append("%s chord flashcards print on %d pages (must be %d: %d cards, %d to a page)"
+                              % (lv["where"], k, want, cards, FLASH_PER_PAGE))
         for s in proj.songs.values():
             target = os.path.join(out_dir, "song-%s.pdf" % s["id"])
             pdf.print_pdf(browser, os.path.join(SITE, "songs", s["id"] + ".html"), target)

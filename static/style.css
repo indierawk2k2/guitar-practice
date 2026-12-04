@@ -568,6 +568,47 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
 }
 .sheet-foot2 { margin: .9rem 0 0; }
 
+/* ---------- chord flashcards: 8 equal cards per Letter page (2 x 4), the same fixed grid on every page.
+   The page box is 8 x 10.5in (0.25in margins); the card grid is inset .2in for the crop marks, so each card is
+   3.8 x 2.5in. The name column width (1.68in) is FLASH_NAME_PT in engine/pages.py: change both together. */
+@page flashpage { size: letter; margin: 0.25in; }
+.fc-pages { overflow-x: auto; }
+.fc-page { page: flashpage; position: relative; width: 8in; height: 10.45in; margin: 0 0 1rem;
+  border: 1px solid var(--rule); background: var(--bg); }
+.fc-grid, .fc-marks { position: absolute; left: .2in; top: .2in; width: 7.6in; height: 10in; }
+.fc-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); }
+.fc-marks { pointer-events: none; }
+.fc-marks b { position: absolute; }
+.fc-marks .cv { top: 0; bottom: 0; border-left: .75pt dashed var(--muted); margin-left: -.375pt; }
+.fc-marks .ch { left: 0; right: 0; border-top: .75pt dashed var(--muted); margin-top: -.375pt; }
+.fc-marks i { position: absolute; }
+.fc-marks .v { width: 0; height: .13in; border-left: .6pt solid var(--muted); margin-left: -.3pt; }
+.fc-marks .v.t { top: -.17in; }
+.fc-marks .v.b { bottom: -.17in; }
+.fc-marks .h { height: 0; width: .13in; border-top: .6pt solid var(--muted); margin-top: -.3pt; }
+.fc-marks .h.l { left: -.17in; }
+.fc-marks .h.r { right: -.17in; }
+.fc-card { position: relative; display: flex; align-items: center; gap: .08in; padding: .1in; overflow: hidden;
+  min-width: 0; min-height: 0; font-family: var(--sans); color: var(--ink); }
+.fc-tag { position: absolute; top: .09in; left: .12in; font-size: 6.5pt; line-height: 1; letter-spacing: .04em;
+  color: var(--muted); }
+.fc-text { flex: none; width: 1.68in; overflow: hidden; }
+.fc-name { margin: 0; font-weight: 700; line-height: 1.05; white-space: nowrap; letter-spacing: 0; }
+.fc-name.two { line-height: 1.08; }
+.fc-frets { margin: .07in 0 0; font-size: 10pt; font-weight: 700; letter-spacing: .08em; line-height: 1.2; }
+.fc-note { margin: .04in 0 0; font-size: 7.5pt; line-height: 1.25; color: var(--muted);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.fc-box { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.fc-box svg, .fc-box .chordbox.compact { display: block; width: 1.84in; height: 2.1in; max-width: none; }
+@media print {
+  .fc-page { margin: 0; border: 0; break-after: page; page-break-after: always; break-inside: avoid; }
+  .fc-page:last-child { break-after: auto; page-break-after: auto; }
+  .fc-pages { overflow: visible; }
+  .fc-marks .cv, .fc-marks .ch { border-color: #777; }
+  .fc-marks i { border-color: #444; }
+  .fc-tag, .fc-note { color: #333; }
+}
+
 /* Print in Arial / Liberation Sans: the two share metrics, so a sheet that fits
    one page on a Mac also fits on the Linux build server. */
 @media print { :root { --sans: Arial, "Liberation Sans", sans-serif; } }
