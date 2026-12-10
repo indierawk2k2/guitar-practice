@@ -7,10 +7,10 @@
   "role": "core",
   "mix": false,
   "confidence": "high",
-  "tempo": 110,
+  "tempo": 76,
   "key": "D",
   "tuning": "D A D G B E",
-  "feel": "Fingerpicked: thumb on the bass, fingers alternating on top; about 110 bpm (estimate)",
+  "feel": "Fingerpicked, slow, two chords a bar (measured on the record): thumb on the bass, fingers alternating on top in sixteenths",
   "chords": {
     "D": "D_dropD",
     "D/C": "D_over_C_dropD",
@@ -68,37 +68,37 @@
   "sections": [
     {
       "name": "Intro",
-      "bars": "D | % | % | %",
+      "bars": "D | %",
       "note": "D pedal."
     },
     {
       "name": "Verse loop",
-      "bars": "D | D/C | D/B | D/Bb",
+      "bars": "D D/C | D/B D/Bb",
       "note": "Descending bass D–C–B–B♭. The verse's crux moves to C – G – D (♭VII–IV–I), with Dsus4 decorations."
     },
     {
       "name": "Bridge",
-      "bars": "D Dsus4 | %",
+      "bars": "D Dsus4 D Dsus4",
       "note": "Repeated as on the record, then:"
     },
     {
       "name": "Bridge turn",
-      "bars": "F | Ab | G | D",
+      "bars": "F Ab | G D",
       "note": "Back into the verse loop."
     }
   ],
   "form_confidence": "medium",
-  "form_note": "Each verse runs the loop (its C–G–D ending is not charted); pass counts are approximate.",
+  "form_note": "Each verse runs the loop (its C–G–D ending is not charted); pass counts are approximate. Tempo measured on the record: one chord every 1.58 s, i.e. ♩=76 with two chords a bar.",
   "strum": {
     "style": "fingerpicked",
-    "note": "Thumb on the bass, fingers alternating on the top strings in steady eighths."
+    "note": "Two chords a bar: thumb on the bass on every beat, fingers alternating on the top strings on the sixteenths between."
   },
   "why": "**Drop D**, a **descending bass under a held top**, and independent thumb/finger picking.",
   "hard_change": "**D/B → D/B♭** while keeping the picking pattern unbroken: only the 5th-string finger moves.",
   "theory": "I over a D pedal with a chromatic bass. ♭VII (C) gives Mixolydian colour; the bridge's F and A♭ are ♭III and ♭V.",
   "steps": [
     "Retune to drop D. The verse loop alone, slowly, thumb only.",
-    "With the picking pattern at 70% (Lauren Bateman teaches it at 80 bpm).",
+    "With the picking pattern at 70% (about 53 bpm, two chords a bar).",
     "With the record."
   ],
   "sources": [

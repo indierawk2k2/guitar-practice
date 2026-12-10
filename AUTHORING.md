@@ -454,13 +454,13 @@ player chooses on their own device, and nothing is uploaded.
 
 ```json
 "form": [
-  {"label": "Intro", "bars": "A | % | % | %"},
   {"section": "Section A (the verse)", "label": "Verse 1"},
-  {"section": "Section B (the turn)", "label": "Turn 1", "repeat": 2},
-  {"section": "Outro", "repeat": 2}
+  {"section": "Section B (the turn)", "label": "Turn 1"},
+  {"section": "Section B (the turn)", "label": "Outro", "repeat": 4},
+  {"label": "Ending", "bars": "A"}
 ],
 "form_confidence": "medium",
-"form_note": "The passes of each turn are by ear."
+"form_note": "The passes of the outro are by ear."
 ```
 
 | Key | Meaning |
@@ -700,7 +700,7 @@ the bars being drilled are always on the sheet). Concretely:
  "pairs": [
    {"chords": ["A_open", "Dmaj9_over_Fsharp_open"],
     "anchor": "Middle and ring stay (strings 3 and 2, fret 2); the index lifts; the thumb comes over…",
-    "song": "fake-plastic-trees", "loop": "Asus4 A | Dmaj9/F# | %", "where": "Fake Plastic Trees, Section A bars 4–6"},
+    "song": "fake-plastic-trees", "loop": "A | A Asus4 | Dmaj9/F#", "where": "Fake Plastic Trees, Section A bars 1–3"},
    {"chords": ["D_open", "Dsus4_open", "D_open", "Dsus2_open"], "how": "hammer-ons in a held D: …"},
    {"chords": ["Cmaj7_open", "G7_open"]}],
  "scale": "C_major_open",

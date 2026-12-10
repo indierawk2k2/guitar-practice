@@ -46,7 +46,7 @@
       "D_over_Bb_dropD"
      ],
      "song": "dear-prudence",
-     "loop": "D | D/C | D/B | D/Bb",
+     "loop": "D D/C | D/B D/Bb",
      "where": "Dear Prudence, verse loop (drop D)",
      "anchor": "The D shape on strings 3-2-1 never moves; one finger walks string 5: fret 3, 2, 1."
     },
@@ -56,7 +56,7 @@
       "Dsus4_dropD"
      ],
      "song": "dear-prudence",
-     "loop": "D Dsus4 | %",
+     "loop": "D Dsus4 D Dsus4",
      "where": "Dear Prudence, bridge",
      "how": "hammer the little finger onto string 1 fret 3 and off."
     },
@@ -79,7 +79,7 @@
       "Intro",
       "Verse loop"
      ],
-     "tempo": 66
+     "tempo": 46
     },
     {
      "song": "harvest-moon",
@@ -99,7 +99,7 @@
       "Ab_dropD"
      ],
      "song": "dear-prudence",
-     "loop": "F | Ab",
+     "loop": "F Ab",
      "where": "Dear Prudence, bridge turn",
      "anchor": "The same shape slides up three frets (xx3211 → xx6544): keep the grip and move the arm."
     },
@@ -110,7 +110,7 @@
       "D_dropD"
      ],
      "song": "dear-prudence",
-     "loop": "Ab | G | D",
+     "loop": "F Ab | G D",
      "where": "Dear Prudence, bridge turn"
     },
     {
@@ -134,8 +134,8 @@
       "Bridge",
       "Bridge turn"
      ],
-     "tempo": 77,
-     "note": "→ 88 when clean"
+     "tempo": 53,
+     "note": "→ 61 when clean"
     },
     {
      "song": "harvest-moon",
@@ -201,7 +201,7 @@
      "sections": [
       "all"
      ],
-     "tempo": 99
+     "tempo": 68
     }
    ]
   },
@@ -380,14 +380,14 @@
   {
    "id": "pick-pattern",
    "title": "Picking pattern",
-   "instructions": "Thumb plays the bass on beats 1 and 3 (string 6, later string 5); index and middle alternate on strings 3 and 2 between. Two minutes on D alone before any change; the thumb never stops.",
-   "step": "thumb on the bass on beats 1 and 3; index and middle alternate on strings 3 and 2 between. The thumb never stops."
+   "instructions": "Thumb plays the bass on every beat (string 6, later string 5); index and middle alternate on strings 3 and 2 on the sixteenths between (e + a). Dear Prudence changes chord every two beats. Two minutes on D alone before any change; the thumb never stops.",
+   "step": "thumb on the bass on every beat; index and middle alternate on strings 3 and 2 on the sixteenths between. The thumb never stops."
   },
   {
    "id": "bass-under-d",
    "title": "Bass walk under D",
-   "instructions": "Hold D's top (strings 3-2-1: xxx232). Bass: open string 6 (D) → string 5 fret 3 (C) → fret 2 (B) → fret 1 (B♭), one bar each, picking pattern going. That is Dear Prudence's verse loop: D – D/C – D/B – D/B♭.",
-   "step": "hold D's top (xxx232); bass: open 6 (D) → string 5 fret 3 (C) → 2 (B) → 1 (B♭), a bar each, picking pattern going."
+   "instructions": "Hold D's top (strings 3-2-1: xxx232). Bass: open string 6 (D) → string 5 fret 3 (C) → fret 2 (B) → fret 1 (B♭), two beats each, picking pattern going. That is Dear Prudence's verse loop: D – D/C – D/B – D/B♭.",
+   "step": "hold D's top (xxx232); bass: open 6 (D) → string 5 fret 3 (C) → 2 (B) → 1 (B♭), two beats each, picking pattern going."
   },
   {
    "id": "riff",
@@ -414,7 +414,7 @@
   },
   {
    "name": "2 · Dear Prudence loop, picking unbroken, bpm",
-   "target": "110"
+   "target": "76"
   },
   {
    "name": "3 · F (xx3211) ↔ A♭ (xx6544), changes/min",
@@ -540,8 +540,8 @@
      ],
      "drill": "bass-under-d",
      "metronome": {
-      "start": 60,
-      "target": 90
+      "start": 46,
+      "target": 76
      }
     },
     {
@@ -727,7 +727,7 @@
      "title": "Fretboard: bass line",
      "song": 1,
      "steps": [
-      "Read {sections} on the back. Play only its bass notes, in time, one per bar, naming each — in drop D every string-6 note is two frets higher than you expect."
+      "Read {sections} on the back. Play only its bass notes, in time, one per chord, naming each — in drop D every string-6 note is two frets higher than you expect."
      ]
     },
     {
@@ -823,7 +823,7 @@
      "steps": [
       "**1 Retune** standard → drop D → standard → drop D, timed.",
       "**One-minute changes, 3 and 5:** one round each, cold; a down-strum per chord, clean landings only.",
-      "**Tempo ladders** from 60, +4 after three clean, −8 after a miss: 2 the Dear Prudence loop, 4 the riff (low ×2, high ×2), 6 D major in drop D, eighths."
+      "**Tempo ladders**, +4 after three clean, −8 after a miss: 2 the Dear Prudence loop from 46; from 60, 4 the riff (low ×2, high ×2) and 6 D major in drop D, eighths."
      ],
      "drill": "one-minute"
     },

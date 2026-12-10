@@ -69,8 +69,8 @@
      ],
      "anchor": "Middle and ring stay (strings 3 and 2, fret 2); the index lifts; the thumb comes over to string 6 fret 2, its tip muting string 5.",
      "song": "fake-plastic-trees",
-     "loop": "Asus4 A | Dmaj9/F# | %",
-     "where": "Fake Plastic Trees, Section A bars 4–6"
+     "loop": "A | A Asus4 | Dmaj9/F#",
+     "where": "Fake Plastic Trees, Section A bars 1–3"
     },
     {
      "chords": [
@@ -145,7 +145,7 @@
      ],
      "anchor": "The middle stays on string 3 fret 2. The index hops from string 5 to string 4; the ring slides along string 2 from fret 3 to fret 2.",
      "song": "fake-plastic-trees",
-     "loop": "Bm7(add11) | A",
+     "loop": "Bm7(add11) | % | A | %",
      "where": "Fake Plastic Trees, Section B"
     },
     {
@@ -214,8 +214,8 @@
      ],
      "anchor": "Dmaj9/F♯ → E: the thumb lets go; middle and ring drop two strings together (to strings 5 and 4, fret 2); the index lands on string 3 fret 1. E → Dsus2: index to string 3 fret 2, ring to string 2 fret 3, middle lifts.",
      "song": "fake-plastic-trees",
-     "loop": "Dmaj9/F# | E | Dsus2",
-     "where": "Fake Plastic Trees, Section A bars 7–9"
+     "loop": "Dmaj9/F# | Dmaj9/F# E | Dsus2",
+     "where": "Fake Plastic Trees, Section A bars 3–5"
     },
     {
      "chords": [
@@ -1002,7 +1002,7 @@
      ],
      "instructions": "Key of A: A = **I**, Dmaj9/F♯ = **vi** (it stands in for the vi minor chord), E = **V**, Dsus2 = **IV**, Bm7(add11) = **ii**.",
      "steps": [
-      "Section A ×2, four slow down-strums a bar, saying each number as you change.",
+      "Section A with its repeat, four slow down-strums a bar, saying each number as you change.",
       "Then the same numbers in G (G Em D C = I vi V IV), one bar each."
      ],
      "metronome": "song",
@@ -1111,7 +1111,7 @@
      "scale": "D_major_open",
      "steps": [
       "D major, one octave: {route}. One note per click, saying the numbers.",
-      "Then only Section A's bass notes, one per bar, saying the numbers: A A A A · F♯ F♯ F♯ E · D A D D = 1 1 1 1 · 6 6 6 5 · 4 1 4 4 (A = string 5 open, F♯ = string 6 fret 2, E = string 6 open, D = string 4 open)."
+      "Then only Section A's bass notes, one per bar (two in bar 4), saying the numbers: A A F♯ (F♯ E) · D A D D = 1 1 6 (6 5) · 4 1 4 4 (A = string 5 open, F♯ = string 6 fret 2, E = string 6 open, D = string 4 open)."
      ],
      "scale_stage": "octave"
     },
