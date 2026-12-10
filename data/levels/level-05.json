@@ -32,7 +32,7 @@
   "cortez-the-killer",
   "ping-pong"
  ],
- "song_plan": "Core: **Norwegian Wood** (Song day weeks 1–2; capo 2, count in 3) and **She's Not There** (weeks 3–4); Session D plays both. Swap a core song for an alternate when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks. Alternates, easiest first: *On Some Faraway Beach* (slow; F barre → A → D), *Cortez the Killer* (a long Em7 – D5 – Am11 vamp in double drop D — a preview of Level 6), *Ping Pong* (barre m7s at 168 in C♯ Dorian).",
+ "song_plan": "Core: **Norwegian Wood** (Song day weeks 1–2; capo 2, count in 3) and **She's Not There** (weeks 3–4); Session D plays both. Swap a core song for an alternate when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks. Alternates, easiest first: *On Some Faraway Beach* (slow-moving; F barre → D → G), *Cortez the Killer* (a long Em7 – D5 – Am11 vamp in double drop D — a preview of Level 6), *Ping Pong* (barre m7s at 167 in C♯ Dorian).",
  "weeks": 6,
  "week_plan": [
   {
@@ -47,8 +47,8 @@
       "D_open"
      ],
      "song": "norwegian-wood",
-     "loop": "D | D/C# | D | C | G | D",
-     "where": "Norwegian Wood, verse phrase end (capo 2)",
+     "loop": "D | D/C# | D | C . G | D",
+     "where": "Norwegian Wood, verse bars 3–7 (capo 2; in bar 6, C two beats, G one)",
      "anchor": "D → D/C♯: keep the D shape and add the bass C♯ (string 5 fret 4); the D fingers lift one at a time while the bass walks."
     },
     {

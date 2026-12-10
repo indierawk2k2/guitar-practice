@@ -8,9 +8,9 @@
   "mix": false,
   "confidence": "medium",
   "key": "D",
-  "play_tempo": 132,
+  "tempo": 104,
   "tuning": "D A D G B D",
-  "feel": "Heavy riff with ringing open D strings, about 132 bpm (estimate)",
+  "feel": "Heavy riff with ringing open D strings, about 104 bpm (measured on the record)",
   "chords": {
     "D5": "D5_ddropD",
     "Am11": "Am11_ddropD",
@@ -75,8 +75,8 @@
       "bars": "Cadd2 | Am11 | Cadd2 | Am11 | Cadd2 | Am11 | Gm7 | % | Am7"
     }
   ],
-  "form_confidence": "medium",
-  "form_note": "Repeat counts of the verse loop and riffs are approximate; follow the record.",
+  "form_confidence": "low",
+  "form_note": "Only the tempo and bar 1 are measured (the map is poor: the verse loop drifts against a 4/4 grid); tap the map in the player's Sync panel. The record seems to run the verse loop three times, not four, and to end on several bars of D.",
   "strum": {
     "unit": 8,
     "pattern": "D-D-D-DU",
@@ -87,7 +87,7 @@
   "theory": "I–v–♭VII–IV over D (Mixolydian/Dorian mixture). The middle 8's iv7 → v7 (Gm7–Am7) are both borrowed minors.",
   "steps": [
     "Retune to double drop D. The verse chords alone, slowly.",
-    "With the rhythm at 70% (about 92 bpm).",
+    "With the rhythm at 70% (about 73 bpm).",
     "With the record (ending riff after the solo)."
   ],
   "tips": [
@@ -98,6 +98,11 @@
     "https://www.hakwright.co.uk/music/tab/cinnamon.txt",
     "https://en.wikipedia.org/wiki/Cinnamon_Girl"
   ],
+  "timing": {
+    "recording": "Everybody Knows This Is Nowhere (1969), 3:00",
+    "tempo": 103.2,
+    "anchors": [[1, 0.68]]
+  },
   "recording": {
     "artist": "Neil Young with Crazy Horse",
     "title": "Cinnamon Girl",

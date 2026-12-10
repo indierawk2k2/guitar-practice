@@ -62,12 +62,21 @@
       "label": "Chorus 2"
     },
     {
-      "label": "Organ solo",
-      "bars": "Am7 D | Am7 D | Am7 F | Am7 D | Am7 D | Am7 D | Am7 F | A"
+      "section": "Intro",
+      "label": "Link",
+      "repeat": 1
     },
     {
-      "label": "Chorus 3",
-      "bars": "Am7 D | Am7 F | Am7 D | Am7 F | Am7 D | A | A"
+      "section": "Verse",
+      "label": "Organ solo"
+    },
+    {
+      "section": "Pre-chorus",
+      "label": "Pre-chorus 3"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 3"
     }
   ],
   "print_form": true,
@@ -92,7 +101,7 @@
     }
   ],
   "form_confidence": "medium",
-  "form_note": "The organ solo and last chorus after the charted form are approximate.",
+  "form_note": "Measured on the recording (usable map): after chorus 2 the intro vamp plays one bar, the organ solo runs over the verse, and a third pre-chorus leads to the last chorus. The staccato chords are only roughly recognised, so the bar line inside each section is less certain than the section starts.",
   "strum": {
     "unit": 8,
     "pattern": "D-D-D-D-",
@@ -110,6 +119,11 @@
     "https://www.heartwoodguitar.com/chords/zombies-the-shes-not-there/?print=1",
     "https://hooktheory.com/theorytab/view/the-zombies/shes-not-there"
   ],
+  "timing": {
+    "recording": "Zombie Heaven (1997), 2:26",
+    "tempo": 132.2,
+    "anchors": [[1, 1.24], [2, 3.08], [3, 4.92], [4, 6.76], [5, 8.6], [6, 10.44], [7, 12.28], [8, 14.12], [9, 15.96], [10, 17.8], [11, 19.64], [12, 21.46], [13, 23.26], [14, 25.1], [15, 26.92], [16, 28.76], [17, 30.62], [18, 32.44], [19, 34.28], [20, 36.1], [21, 37.92], [22, 39.68], [23, 41.44], [24, 43.24], [25, 45.0], [26, 46.78], [27, 48.58], [28, 50.38], [29, 52.22], [30, 54.06], [31, 55.9], [32, 57.74], [33, 59.58], [34, 61.4], [35, 63.22], [36, 65.06], [37, 66.9], [38, 68.74], [39, 70.58], [40, 72.42], [41, 74.26], [42, 76.12], [43, 77.98], [44, 79.84], [45, 81.68], [46, 83.52], [47, 85.36], [48, 87.22], [49, 89.0], [50, 90.8], [51, 92.56], [52, 94.36], [53, 96.14], [54, 97.98], [55, 99.74], [56, 101.52], [57, 103.3], [58, 105.06], [59, 106.84], [60, 108.6], [61, 110.38], [62, 112.14], [63, 113.92], [64, 115.7], [65, 117.52], [66, 119.36], [67, 121.2], [68, 123.04], [69, 124.88], [70, 126.72], [71, 128.58], [72, 130.36], [73, 132.08], [74, 133.86], [75, 135.64], [76, 137.42], [77, 139.2], [78, 141.04], [79, 142.88]]
+  },
   "recording": {
     "artist": "The Zombies",
     "title": "She's Not There",

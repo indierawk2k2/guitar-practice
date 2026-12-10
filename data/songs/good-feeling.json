@@ -8,12 +8,14 @@
   "mix": true,
   "confidence": "medium",
   "key": "D",
-  "tempo": 82,
+  "tempo": 80,
   "feel": "Gentle eighth-note strum (D–DU–UDU)",
   "chords": {
     "D": "D_open",
     "A": "A_open",
-    "G": "G_open"
+    "G": "G_open",
+    "Em": "Em_open",
+    "F#m": "Fsharpm_barre_E2"
   },
   "alt_voicings": [
     {
@@ -21,63 +23,93 @@
       "chords": [
         "Dsus2_open",
         "Dsus4_open",
-        "Asus4_open",
-        "Em_open"
+        "Asus4_open"
       ],
-      "note": "hammer the sus notes on and off inside the D and A bars; Em (vi) is the song's other chord"
+      "note": "hammer the sus notes on and off inside the D and A bars"
     }
   ],
   "sections": [
     {
-      "name": "Verse (as charted)",
-      "bars": "D | A | G | D | A",
-      "note": "The verse line both sources chart. The rest of the song uses the same chords; map the other sections by ear."
+      "name": "Verse line",
+      "bars": "D | A | G | D A",
+      "note": "The last A shares bar 4 (two beats each)."
+    },
+    {
+      "name": "Long line",
+      "bars": "D | A | D | A | G | D A",
+      "note": "Verses 2 and 3 open with an extra D | A, then the verse line closes them."
+    },
+    {
+      "name": "Tag",
+      "bars": "A | % | D | %",
+      "note": "Before the instrumental."
+    },
+    {
+      "name": "Bridge (horn)",
+      "bars": "Em | % | A | % | Em | % | A | F#m A",
+      "note": "After the instrumental, under the horn."
+    },
+    {
+      "name": "Outro",
+      "bars": "D A",
+      "repeat": 8,
+      "note": "Then hold D."
     }
   ],
   "form": [
     {
-      "section": "Verse (as charted)",
-      "label": "Intro",
-      "repeat": 1
-    },
-    {
-      "section": "Verse (as charted)",
+      "section": "Verse line",
       "label": "Verse 1",
       "repeat": 2
     },
     {
-      "section": "Verse (as charted)",
-      "label": "Verse 2",
-      "repeat": 2
+      "section": "Long line",
+      "label": "Verse 2"
     },
     {
-      "section": "Verse (as charted)",
-      "label": "Verse 3",
-      "repeat": 2
+      "section": "Verse line",
+      "label": "Verse 2 end"
     },
     {
-      "section": "Verse (as charted)",
+      "section": "Long line",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Verse line",
+      "label": "Verse 3 end"
+    },
+    {
+      "section": "Tag"
+    },
+    {
+      "section": "Verse line",
       "label": "Instrumental",
       "repeat": 2
     },
     {
-      "section": "Verse (as charted)",
+      "section": "Bridge (horn)",
+      "label": "Bridge"
+    },
+    {
+      "section": "Verse line",
       "label": "Verse 4",
       "repeat": 2
     },
     {
-      "section": "Verse (as charted)",
+      "section": "Verse line",
       "label": "Verse 5",
       "repeat": 2
     },
     {
-      "section": "Verse (as charted)",
-      "label": "Outro",
-      "repeat": 2
+      "section": "Outro"
+    },
+    {
+      "label": "Ending",
+      "bars": "D | % | % | % | % | %"
     }
   ],
-  "form_confidence": "low",
-  "form_note": "Only the verse line is charted; the rest of the running order is a guess on the same chords.",
+  "form_confidence": "medium",
+  "form_note": "Measured on the Violent Femmes recording (usable map): the four-bar verse line, the longer lines that open verses 2 and 3, the tag, the horn bridge and the D–A vamp out. The tempo drifts a little (77–82).",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU",
@@ -85,16 +117,21 @@
   },
   "why": "A gentle, steady strum in D that lets you practise **sus2/sus4 decorations** without losing time — a stamina warm-up in the I–V–IV numbers.",
   "hard_change": "**G → D → A** with the sus hammer-ons kept in time. Hammer Dsus4 → D on the *and* of a beat, never on the change itself.",
-  "theory": "I–V–IV–I in D, with vi (Em) as colour; entirely diatonic.",
+  "theory": "I–V–IV–I in D; the horn bridge is vi–V–iii (Em, A, F♯m), still diatonic.",
   "steps": [
     "Changes alone, slowly: D → A → G → D, four beats each, adding one sus decoration per bar.",
-    "With the strum at 70% (about 58 bpm): D–DU–UDU, decorations on beat 3.",
-    "With the record: play the verse line and follow the other sections by ear."
+    "With the strum at 70% (about 56 bpm): D–DU–UDU, decorations on beat 3.",
+    "With the record, then the horn bridge (Em → A → F♯m)."
   ],
-  "caveat": "Only the verse line is confirmed (two sources, neither fetched in full); work out the rest of the map by ear.",
+  "caveat": "Sources chart only the verse line; the other sections were worked out from the record.",
   "sources": [
     "https://yousician.com/chords/good-feeling/61ea31151f280a3302ef9ee4"
   ],
+  "timing": {
+    "recording": "Violent Femmes (1983), 3:52",
+    "tempo": 81.9,
+    "anchors": [[1, 0.74], [2, 3.86], [3, 6.88], [4, 9.94], [5, 13.0], [6, 16.0], [7, 19.02], [8, 22.02], [9, 25.04], [10, 28.02], [11, 31.02], [12, 34.04], [13, 37.08], [14, 40.14], [15, 43.2], [16, 46.22], [17, 49.26], [18, 52.3], [19, 55.36], [20, 58.4], [21, 61.44], [22, 64.46], [23, 67.46], [24, 70.4], [25, 73.38], [26, 76.4], [27, 79.44], [28, 82.44], [29, 85.48], [30, 87.88], [31, 90.22], [32, 92.94], [33, 95.94], [34, 98.94], [35, 101.92], [36, 104.9], [37, 107.9], [38, 110.86], [39, 113.82], [40, 116.8], [41, 119.72], [42, 122.7], [43, 125.64], [44, 128.6], [45, 131.52], [46, 134.46], [47, 137.46], [48, 140.42], [49, 143.38], [50, 146.5], [51, 149.58], [52, 152.6], [53, 155.64], [54, 158.62], [55, 161.64], [56, 164.64], [57, 167.68], [58, 170.72], [59, 173.76], [60, 176.8], [61, 179.8], [62, 182.82], [63, 185.86], [64, 188.86], [65, 191.9], [66, 194.84], [67, 197.68], [68, 200.52], [69, 203.28], [70, 206.22], [71, 208.94], [72, 211.44], [73, 213.96], [74, 216.52], [75, 219.08], [76, 221.64], [77, 224.18], [78, 226.76], [79, 229.32]]
+  },
   "recording": {
     "artist": "Violent Femmes",
     "title": "Good Feeling",

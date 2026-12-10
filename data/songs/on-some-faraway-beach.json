@@ -8,14 +8,13 @@
   "mix": true,
   "confidence": "medium",
   "key": "G",
-  "play_tempo": 70,
-  "feel": "Slow, building, piano-led, about 70 bpm (estimate); whole-note strums or slow arpeggio",
+  "tempo": 100,
+  "feel": "Slow-moving, building, piano-led, 100 bpm with each chord held two bars; whole-note strums or slow arpeggio",
   "chords": {
     "C": "C_open",
     "G": "G_open",
     "F": "F_barre_E1",
-    "D": "D_open",
-    "A": "A_open"
+    "D": "D_open"
   },
   "alt_voicings": [
     {
@@ -29,66 +28,51 @@
   "sections": [
     {
       "name": "Main phrase",
-      "bars": "C | G | F | D G",
-      "repeat": 2
-    },
-    {
-      "name": "Third phrase",
-      "bars": "C | G | F | A | D G",
-      "note": "The A (V/V) variant."
+      "bars": "C | % | G | % | F | % | D | G",
+      "note": "Each chord two bars, D and G one each. The same phrase all the way through."
     }
   ],
   "form": [
     {
       "section": "Main phrase",
       "label": "Intro",
-      "repeat": 6
+      "repeat": 5
     },
     {
       "section": "Main phrase",
       "label": "Build",
-      "repeat": 4
+      "repeat": 3
     },
     {
       "section": "Main phrase",
-      "label": "Verse 1"
-    },
-    {
-      "section": "Third phrase",
-      "label": "Third phrase 1"
-    },
-    {
-      "section": "Main phrase",
-      "label": "Verse 2"
-    },
-    {
-      "section": "Third phrase",
-      "label": "Third phrase 2"
-    },
-    {
-      "section": "Main phrase",
-      "label": "Outro"
+      "label": "Vocal passes",
+      "repeat": 6
     }
   ],
-  "form_confidence": "low",
-  "form_note": "The long instrumental build and the phrase counts are approximate; follow the record.",
+  "form_confidence": "high",
+  "form_note": "Measured on the Here Come the Warm Jets recording: fourteen passes of the same phrase (five intro, three building, six with the vocal). No other phrase is heard.",
   "strum": {
     "unit": 8,
     "pattern": "D---D---",
     "note": "Let each strum ring; or arpeggiate slowly."
   },
-  "why": "**Modal mixture**: ♭VII (F) next to V (D) and V/V (A) in one loop — hear Mixolydian against major.",
-  "hard_change": "**F barre → A → D** in consecutive bars.",
-  "theory": "IV–I–♭VII–V–I in G; the A is V/V.",
+  "why": "**Modal mixture**: ♭VII (F) next to V (D) in one loop — hear Mixolydian against major.",
+  "hard_change": "**F barre → D → G** at the end of the phrase, D and G a bar each.",
+  "theory": "IV–I–♭VII–V–I in G: ♭VII (F) next to V (D) is the modal mixture.",
   "steps": [
-    "Changes alone, slowly: F → A → D → G.",
-    "With the rhythm at 70% (about 50 bpm), whole-note strums.",
+    "Changes alone, slowly: C → G → F → D → G.",
+    "With the rhythm at 70% (about 70 bpm), whole-note strums.",
     "With the record."
   ],
-  "caveat": "A piano song reduced for guitar; two simple fan charts agree — voicings are yours to choose.",
+  "caveat": "A piano song reduced for guitar; voicings are yours to choose. The fan charts' third phrase (with A) is not on the record; the very last chord is unclear.",
   "sources": [
     "https://www.ukulele-tabs.com/uke-songs/brian-eno/on-some-far-away-beach-uke-tab-7290.html"
   ],
+  "timing": {
+    "recording": "Here Come the Warm Jets (1974), 4:36",
+    "tempo": 99.7,
+    "anchors": [[1, 0.2], [2, 2.58], [3, 4.98], [4, 7.4], [5, 9.78], [6, 12.22], [7, 14.62], [8, 17.02], [9, 19.44], [10, 21.86], [11, 24.26], [12, 26.68], [13, 29.06], [14, 31.48], [15, 33.88], [16, 36.28], [17, 38.7], [18, 41.14], [19, 43.52], [20, 45.98], [21, 48.36], [22, 50.78], [23, 53.16], [24, 55.58], [25, 57.98], [26, 60.4], [27, 62.8], [28, 65.24], [29, 67.62], [30, 70.0], [31, 72.4], [32, 74.84], [33, 77.2], [34, 79.64], [35, 82.04], [36, 84.48], [37, 86.84], [38, 89.28], [39, 91.68], [40, 94.1], [41, 96.44], [42, 98.92], [43, 101.32], [44, 103.76], [45, 106.12], [46, 108.58], [47, 110.98], [48, 113.38], [49, 115.78], [50, 118.18], [51, 120.54], [52, 122.96], [53, 125.34], [54, 127.8], [55, 130.18], [56, 132.6], [57, 134.98], [58, 137.44], [59, 139.82], [60, 142.24], [61, 144.6], [62, 147.02], [63, 149.44], [64, 151.86], [65, 154.26], [66, 156.68], [67, 159.04], [68, 161.46], [69, 163.84], [70, 166.3], [71, 168.72], [72, 171.12], [73, 173.52], [74, 175.94], [75, 178.32], [76, 180.74], [77, 183.14], [78, 185.56], [79, 187.96], [80, 190.38], [81, 192.76], [82, 195.22], [83, 197.6], [84, 200.0], [85, 202.38], [86, 204.8], [87, 207.24], [88, 209.66], [89, 212.04], [90, 214.44], [91, 216.84], [92, 219.26], [93, 221.6], [94, 224.06], [95, 226.46], [96, 228.84], [97, 231.26], [98, 233.7], [99, 236.1], [100, 238.52], [101, 240.9], [102, 243.3], [103, 245.7], [104, 248.1], [105, 250.5], [106, 252.96], [107, 255.32], [108, 257.72], [109, 260.12], [110, 262.52], [111, 264.96], [112, 267.38], [113, 269.78]]
+  },
   "recording": {
     "artist": "Brian Eno",
     "title": "On Some Faraway Beach",

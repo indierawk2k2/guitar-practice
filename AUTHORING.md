@@ -56,6 +56,8 @@ static/recordings.js        "Add my recordings" on the Play along index page
 local/audio/                YOUR recordings for `build.py serve` — git-ignored, never committed or deployed
 local/onedrive/             a staged copy of the recordings for your cloud folder (git-ignored; see "The recordings folder")
 tools/timing_map.py         optional offline tool: measure a song's timing map from a recording (not used by build.py)
+tools/analysis/             optional offline neural analysis (stems, beats, chords, structure) that grades maps and
+                            proposes chart fixes; its own venv, results only in local/analysis/ (tools/README.md)
 data/
   site.json                   site title, tagline, and the recordings folder the player points to
   chords/*.json               chord shapes
@@ -507,12 +509,15 @@ the nearest pair of anchors, else the song's). One anchor = "bar 1 starts here, 
 a tapped map. `recording` says which recording it fits (no personal details).
 
 **Measured maps.** The committed maps (one anchor per bar) were measured from the exact files in the recordings
-folder with `tools/timing_map.py` (below) and graded: *good* (most bars match their chart chord, almost no inserted or
-skipped beats, a one-bar shift scores far worse) or *usable* (the same, weaker). A *poor* fit is never committed:
-those songs have no `timing`, and the player's Sync panel taps one in. A map belongs to one file: another master,
-edit or fade of the same song needs its own map (the start is what matters most; a single anchor at bar 1 with a
-tempo is a fair start). When a map changes the `form` to match the record (repeat counts, a varied pass), say so in
-`form_note`.
+folder, with `tools/timing_map.py` (below) or the neural tool set in `tools/analysis/` (below), and graded: *good*
+(the bar grid sits on the trackers' downbeats, most bars match their chart chord, a one-bar shift scores far worse)
+or *usable* (the same, weaker: a soft downbeat, chords only roughly recognised). A *poor* fit is never committed as
+a map: such a song gets at most one anchor, bar 1 with the measured tempo, its `form_note` says the rest must be
+tapped in the player's Sync panel, and its chart is not restructured on that evidence. A map belongs to one file:
+another master, edit or fade of the same song needs its own map (the start is what matters most; a single anchor at
+bar 1 with a tempo is a fair start). When a map changes the `form` to match the record (repeat counts, a varied
+pass), say so in `form_note`. `form_confidence` follows the grade: usually `high` for a good map, `medium` for a
+usable one or where a detail is still uncertain (the note says what), `low` when only bar 1 is measured.
 
 **`recording` — the file the player is expected to have.** Facts only, never a path on anyone's computer:
 
@@ -530,6 +535,20 @@ The player's **Sync** panel makes maps on the device: set where bar 1 starts ("T
 fine-tune the tempo, or **tap along** with the recording on every downbeat or every section start. A map is saved
 in that browser (`localStorage`, per song) and used before the one in the data; **Export** copies or downloads it
 in exactly this format, to paste into the song file as `timing`.
+
+To check a map by ear, the **beat click** (the Click button in recording mode, or "Beat click over the recording"
+in the Sync panel; off by default, remembered per device with its own volume) plays a high click on beat 1 of every
+bar and a quieter one on the other beats, placed by the map. It runs on the recording's own clock, so it follows
+the map at any speed, through loops and jumps, and stops on pause; the first click after play or a jump can sound
+a few hundredths of a second late. **Fix a bar that is off** moves the bar playing and every bar after it, keeping
+the bars before: *Later by 1 beat / 1 bar* when the chart comes in too early, *Earlier by 1 beat / 1 bar* when it
+comes in too late. A beat is one beat of that bar, in seconds; the bar before gains or loses it. Later by a bar
+starts each bar where the next one did (the bar before then spans two bars of the record); earlier by a bar starts
+the next bar where this one did (this bar and the one before share one bar of the record — if the record really
+leaves a bar out, fix the `form`). Repeated taps keep acting on the same bar while the playhead is next to it. A
+fix rewrites the anchors from the bar before it on as one per bar (straight runs merged), keeps the earlier anchors
+as they were, and is saved like any other edit; **Undo** takes back the last 30 timing edits of any kind (kept on
+the device too), and Export holds the fixed map.
 
 **The recordings folder.** `data/site.json` names the folder the player is pointed to — `"recordings_folder":
 "Guitar Practice Songs"` and `"recordings_place": "OneDrive"` — so the Play along index and every player say:
@@ -567,12 +586,23 @@ print them: put them in the `form`, then run again), `--tempo` (when the chart's
 decoded features outside the repository for quick re-runs), `--recording "Album (year), m:ss"`. A section that
 scores far below the rest usually means the form is wrong there. Commit only good or usable maps.
 
+**Neural analysis (optional, on a Mac).** `tools/analysis/` runs open-source models offline on the files in
+`local/audio/`: Demucs stems, two beat/downbeat trackers (Beat This!, madmom) and All-In-One's segment labels, two
+chord recognisers (BTC, madmom), and a bar-novelty structure pass. It compares the charts with them bar by bar and
+writes proposals (form, re-barred sections, tempo, a one-anchor-per-bar `timing`, a grade) and a summary to
+`local/analysis/proposals/`. Grading uses the trackers' agreement on the downbeats, the mean downbeat activation on
+the chosen bar grid, and the per-bar chord agreement at sounding pitch. Everything it writes stays in the
+git-ignored `local/`; proposals are applied to the song files by hand, after review. It needs its own virtual
+environment (`tools/analysis-requirements.txt`; setup and commands in `tools/README.md`) and is never run or imported
+by `build.py`.
+
 **Validation** (`python3 build.py`): `form` sections exist, own-bars use the song's chord symbols, labels are
 given where needed, repeats ≥ 1; strum styles, units, step characters and step counts per time signature; timing
 anchors in range and rising; every song has a tempo for the player; `recording` has a duration and a bare audio
 file name. Warnings: a song with no `form` or no `strum`,
 and medium/low confidence without a `form_note`. For testing in a browser console, `GPPlayer.info()` reports the
-position, chord, loop and timing (also `seekBar`, `play`, `pause`, `setSpeed`, `setLoop`).
+position, chord, loop and timing (also `seekBar`, `play`, `pause`, `setSpeed`, `setLoop`, `map`, `fix`, `undo`,
+`setRecClick`, and `clickLog` for the beat clicks scheduled: bar, beat, song time, audio-clock time).
 
 ### The song page and its print
 

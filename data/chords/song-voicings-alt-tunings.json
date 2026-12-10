@@ -14,6 +14,7 @@
   {"id": "F_dropD", "name": "F", "root": "F", "quality": "maj", "frets": "xx3211", "fingers": "xx3211", "tuning": "D A D G B E", "tags": ["drop D"]},
   {"id": "Ab_dropD", "name": "Ab", "root": "Ab", "quality": "maj", "frets": "xx6544", "fingers": "xx3211", "tuning": "D A D G B E", "tags": ["drop D"]},
   {"id": "G_dropD_4str", "name": "G", "root": "G", "quality": "maj", "frets": "xx5433", "fingers": "xx3211", "tuning": "D A D G B E", "tags": ["drop D"]},
+  {"id": "C_dropD", "name": "C", "root": "C", "quality": "maj", "frets": "x32010", "fingers": "x32010", "tuning": "D A D G B E", "tags": ["drop D"], "notes": "The open C grip with string 6 muted: drop D changes nothing above it."},
   {"id": "Gmaj7_over_B_dropD", "name": "Gmaj7/B", "root": "G", "quality": "maj7", "bass": "B", "frets": "x20032", "fingers": "x10032", "tuning": "D A D G B E", "tags": ["drop D", "slash"]},
   {"id": "Gmmaj7_over_Bb_dropD", "name": "Gm(maj7)/Bb", "root": "G", "quality": "mmaj7", "bass": "Bb", "frets": "x10032", "fingers": "x10032", "tuning": "D A D G B E", "tags": ["drop D", "slash"]},
   {"id": "D6_dropD", "name": "D6", "root": "D", "quality": "6", "frets": "000202", "fingers": "000102", "tuning": "D A D G B E", "tags": ["drop D"]},

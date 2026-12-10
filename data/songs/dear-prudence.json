@@ -7,15 +7,16 @@
   "role": "core",
   "mix": false,
   "confidence": "high",
-  "tempo": 76,
+  "tempo": 75,
   "key": "D",
   "tuning": "D A D G B E",
-  "feel": "Fingerpicked, slow, two chords a bar (measured on the record): thumb on the bass, fingers alternating on top in sixteenths",
+  "feel": "Fingerpicked, slow, two chords a bar, about 75 bpm (measured on the record; it speeds up to about 84 in the last verse): thumb on the bass, fingers alternating on top in sixteenths",
   "chords": {
     "D": "D_dropD",
     "D/C": "D_over_C_dropD",
     "D/B": "D_over_B_dropD",
     "D/Bb": "D_over_Bb_dropD",
+    "C": "C_dropD",
     "Dsus4": "Dsus4_dropD",
     "F": "F_dropD",
     "Ab": "Ab_dropD",
@@ -38,17 +39,24 @@
     {
       "section": "Verse loop",
       "label": "Verse 1",
-      "repeat": 4
+      "repeat": 6
+    },
+    {
+      "section": "Verse end",
+      "label": "Verse 1 end"
     },
     {
       "section": "Verse loop",
       "label": "Verse 2",
-      "repeat": 4
+      "repeat": 6
+    },
+    {
+      "section": "Verse end",
+      "label": "Verse 2 end"
     },
     {
       "section": "Bridge",
-      "label": "Bridge",
-      "repeat": 4
+      "label": "Bridge"
     },
     {
       "section": "Bridge turn"
@@ -56,12 +64,20 @@
     {
       "section": "Verse loop",
       "label": "Verse 3",
-      "repeat": 4
+      "repeat": 6
+    },
+    {
+      "section": "Verse end",
+      "label": "Verse 3 end"
     },
     {
       "section": "Verse loop",
-      "label": "Verse 4 and outro",
-      "repeat": 6
+      "label": "Verse 4",
+      "repeat": 5
+    },
+    {
+      "label": "Outro",
+      "bars": "D | D | D/B D/Bb | D | D | C G | D | % | D Dsus4 | D Dsus4 | D"
     }
   ],
   "print_form": true,
@@ -74,38 +90,49 @@
     {
       "name": "Verse loop",
       "bars": "D D/C | D/B D/Bb",
-      "note": "Descending bass D–C–B–B♭. The verse's crux moves to C – G – D (♭VII–IV–I), with Dsus4 decorations."
+      "note": "Descending bass D–C–B–B♭. Six times a verse (five before the outro), then the verse end."
+    },
+    {
+      "name": "Verse end",
+      "bars": "D | C G",
+      "note": "Closes each verse: ♭VII–IV, then back to D."
     },
     {
       "name": "Bridge",
       "bars": "D Dsus4 D Dsus4",
-      "note": "Repeated as on the record, then:"
+      "repeat": 6,
+      "note": "Six bars, then the turn."
     },
     {
       "name": "Bridge turn",
-      "bars": "F Ab | G D",
-      "note": "Back into the verse loop."
+      "bars": "Dsus4 F | Ab G",
+      "note": "F on beat 3; back into the verse loop on D."
     }
   ],
   "form_confidence": "medium",
-  "form_note": "Each verse runs the loop (its C–G–D ending is not charted); pass counts are approximate. Tempo measured on the record: one chord every 1.58 s, i.e. ♩=76 with two chords a bar.",
+  "form_note": "Measured on the White Album recording (usable map): the bar line is weak in places and was fixed from the chords. The record runs at about 75 for two minutes, about 84 in the last verse (from about 2:55) and slows to about 67 at the end; the outro bars are approximate.",
   "strum": {
     "style": "fingerpicked",
     "note": "Two chords a bar: thumb on the bass on every beat, fingers alternating on the top strings on the sixteenths between."
   },
   "why": "**Drop D**, a **descending bass under a held top**, and independent thumb/finger picking.",
   "hard_change": "**D/B → D/B♭** while keeping the picking pattern unbroken: only the 5th-string finger moves.",
-  "theory": "I over a D pedal with a chromatic bass. ♭VII (C) gives Mixolydian colour; the bridge's F and A♭ are ♭III and ♭V.",
+  "theory": "I over a D pedal with a chromatic bass; the verse ends ♭VII–IV–I (C, G, D), Mixolydian colour. The bridge's F and A♭ are ♭III and ♭V.",
   "steps": [
     "Retune to drop D. The verse loop alone, slowly, thumb only.",
     "With the picking pattern at 70% (about 53 bpm, two chords a bar).",
-    "With the record."
+    "With the record (it speeds up in the last verse)."
   ],
   "sources": [
     "https://recmusicbeatles.com/public/files/awp/dp.html",
     "https://laurenbateman.com/?p=3916",
     "https://www.ethanhein.com/wp/2020/dear-prudence/"
   ],
+  "timing": {
+    "recording": "The Beatles [White Album] (1968), 3:56",
+    "tempo": 77.1,
+    "anchors": [[1, 6.28], [2, 9.54], [3, 12.82], [4, 16.12], [5, 19.4], [6, 22.7], [7, 26.04], [8, 29.58], [9, 32.62], [10, 35.2], [11, 37.82], [12, 40.94], [13, 44.18], [14, 47.42], [15, 50.66], [16, 53.88], [17, 57.12], [18, 60.4], [19, 63.62], [20, 66.84], [21, 70.02], [22, 73.16], [23, 76.34], [24, 79.54], [25, 82.72], [26, 85.88], [27, 89.02], [28, 92.2], [29, 95.38], [30, 98.58], [31, 101.82], [32, 105.04], [33, 108.26], [34, 111.46], [35, 114.62], [36, 117.46], [37, 119.94], [38, 122.5], [39, 125.62], [40, 128.84], [41, 132.08], [42, 135.3], [43, 138.5], [44, 141.7], [45, 144.88], [46, 148.08], [47, 151.24], [48, 154.36], [49, 157.48], [50, 160.64], [51, 163.8], [52, 166.96], [53, 170.14], [54, 173.18], [55, 176.1], [56, 179.02], [57, 181.92], [58, 184.78], [59, 187.66], [60, 190.52], [61, 193.42], [62, 196.28], [63, 199.16], [64, 202.04], [65, 204.9], [66, 207.72], [67, 210.56], [68, 213.4], [69, 216.38], [70, 219.6], [71, 222.9], [72, 226.5], [73, 230.04], [74, 233.54]]
+  },
   "recording": {
     "artist": "The Beatles",
     "title": "Dear Prudence",

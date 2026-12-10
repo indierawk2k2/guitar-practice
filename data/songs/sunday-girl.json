@@ -8,11 +8,10 @@
   "mix": true,
   "confidence": "medium",
   "key": "D",
-  "play_tempo": 146,
-  "feel": "Bright eighth-note pop strum, about 146 bpm (measured on the record); modulates up to E",
+  "tempo": 146,
+  "feel": "Bright eighth-note pop strum, 146 bpm (measured on the record); modulates up to E",
   "chords": {
     "D": "D_open",
-    "A7": "A7_open",
     "G": "G_open",
     "A": "A_open",
     "E": "E_open",
@@ -24,79 +23,78 @@
   "sections": [
     {
       "name": "Intro",
-      "bars": "D | A7 | D | A7"
+      "bars": "D | % | % | %"
     },
     {
       "name": "Verse (in D)",
-      "bars": "D | G A | D | G A | D",
-      "note": "Continues on the same pattern; follow the record."
+      "bars": "D | G A | D | G A | D | G A | D | %"
     },
     {
       "name": "Pre-chorus",
-      "bars": "G | D | G | E . A B",
-      "note": "The pivot: A → B sets up the new key, E. Last-bar rhythm approximate."
+      "bars": "G | % | D | % | G | % | E | A | B",
+      "note": "Nine bars. The pivot: A → B sets up the new key, E."
     },
     {
       "name": "Verse (in E)",
-      "bars": "E | A B | E | A B | E | A B | C#m",
-      "note": "The E–(A B) pair repeats as long as the verse needs; the phrase ends on C♯m."
+      "bars": "E | A B | E | A B | E | A B | E | %"
+    },
+    {
+      "name": "Verse (in E), turn",
+      "bars": "E | A B | E | A B | E | A B | C#m | %",
+      "note": "The fourth verse ends on C♯m, into the bridge."
     },
     {
       "name": "Bridge",
-      "bars": "G#m | F# | A | B"
+      "bars": "G#m | % | F# | % | A | B"
     },
     {
       "name": "Outro",
-      "bars": "A | E",
-      "repeat": 3,
-      "note": "Fade."
+      "bars": "A | % | E | %",
+      "note": "Repeats as the record fades."
     }
   ],
   "form": [
     {
-      "section": "Intro",
-      "label": "Intro",
-      "repeat": 2
+      "section": "Intro"
     },
     {
       "section": "Verse (in D)",
-      "label": "Verse 1",
-      "repeat": 2
+      "label": "Verse 1"
     },
     {
       "section": "Verse (in D)",
-      "label": "Verse 2",
-      "repeat": 2
+      "label": "Verse 2"
     },
     {
       "section": "Pre-chorus"
     },
     {
       "section": "Verse (in E)",
-      "label": "Verse 3",
-      "repeat": 2
+      "label": "Verse 3"
     },
     {
-      "section": "Bridge",
-      "label": "Bridge 1"
+      "section": "Verse (in E), turn",
+      "label": "Verse 4"
+    },
+    {
+      "section": "Bridge"
     },
     {
       "section": "Verse (in E)",
-      "label": "Verse 4",
-      "repeat": 2
+      "label": "Verse 5"
     },
     {
-      "section": "Bridge",
-      "label": "Bridge 2"
+      "section": "Verse (in E)",
+      "label": "Verse 6"
     },
     {
       "section": "Outro",
       "label": "Outro (fade)",
-      "repeat": 6
+      "repeat": 10
     }
   ],
-  "form_confidence": "low",
-  "form_note": "The verse lengths and repeats are approximate; follow the record.",
+  "form_confidence": "high",
+  "form_note": "Measured on the Parallel Lines recording: two verses in D, the pre-chorus, four verses in E with the bridge after the fourth, and the A–E outro (ten passes mapped) into the fade.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU",
@@ -107,14 +105,19 @@
   "theory": "D → E through V/V (A–B in the pre-chorus). In E the bridge is iii (G♯m) – II (F♯, V/V) – IV – V.",
   "steps": [
     "Changes alone, slowly: C♯m → G♯m → F♯ → A → B.",
-    "With the rhythm at 70% (about 88 bpm).",
+    "With the rhythm at 70% (about 102 bpm).",
     "With the record."
   ],
-  "caveat": "Two tabs agree on the plan; the original key is reported as D or C (a transposed edition) — this chart uses D.",
+  "caveat": "The original key is reported as D or C (a transposed edition); this chart is in D, as the record sounds.",
   "sources": [
     "https://www.guitartabsexplorer.com/blondie/sunday-girl-(Ver2)-chords",
     "https://www.guitartabs.cc/tabs/b/blondie/sunday_girl_crd.html"
   ],
+  "timing": {
+    "recording": "Parallel Lines (1978), 3:00",
+    "tempo": 146.0,
+    "anchors": [[1, 0.54], [2, 2.18], [3, 3.82], [4, 5.48], [5, 7.12], [6, 8.76], [7, 10.38], [8, 12.02], [9, 13.64], [10, 15.28], [11, 16.88], [12, 18.54], [13, 20.16], [14, 21.82], [15, 23.48], [16, 25.12], [17, 26.76], [18, 28.4], [19, 30.04], [20, 31.7], [21, 33.36], [22, 35.0], [23, 36.62], [24, 38.24], [25, 39.86], [26, 41.48], [27, 43.1], [28, 44.76], [29, 46.4], [30, 48.04], [31, 49.7], [32, 51.36], [33, 53.0], [34, 54.66], [35, 56.3], [36, 57.96], [37, 59.66], [38, 61.3], [39, 63.0], [40, 64.68], [41, 66.34], [42, 68.02], [43, 69.68], [44, 71.32], [45, 72.98], [46, 74.64], [47, 76.32], [48, 77.94], [49, 79.58], [50, 81.26], [51, 82.94], [52, 84.62], [53, 86.3], [54, 87.98], [55, 89.64], [56, 91.32], [57, 93.0], [58, 94.66], [59, 96.34], [60, 97.98], [61, 99.66], [62, 101.34], [63, 103.02], [64, 104.7], [65, 106.34], [66, 108.0], [67, 109.68], [68, 111.32], [69, 112.96], [70, 114.62], [71, 116.24], [72, 117.88], [73, 119.52], [74, 121.16], [75, 122.82], [76, 124.46], [77, 126.1], [78, 127.74], [79, 129.4], [80, 131.02], [81, 132.66], [82, 134.28], [83, 135.94], [84, 137.56], [85, 139.2], [86, 140.82], [87, 142.42], [88, 144.04], [89, 145.66], [90, 147.26], [91, 148.84], [92, 150.44], [93, 152.04], [94, 153.66], [95, 155.28], [96, 156.9], [97, 158.52], [98, 160.14], [99, 161.8], [100, 163.42], [101, 165.06], [102, 166.7], [103, 168.34], [104, 169.96], [105, 171.6], [106, 173.2], [107, 174.84], [108, 176.44]]
+  },
   "recording": {
     "artist": "Blondie",
     "title": "Sunday Girl",

@@ -64,8 +64,8 @@
       "note": "Verses cycle G–D–C–(G)–D; the chorus uses the same chords with a Dsus4–D decoration."
     }
   ],
-  "form_confidence": "medium",
-  "form_note": "Verse and chorus share one cycle; the cycle counts per verse are approximate.",
+  "form_confidence": "low",
+  "form_note": "Only the tempo (88) and bar 1 are measured; the map is poor, so tap it in the player's Sync panel. At 88 the record seems to change chords twice as fast as charted (G D | C D …); the counts per verse are approximate.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU"
@@ -81,6 +81,11 @@
   "sources": [
     "https://majicat.com/guitartabs/herecomesmybabyguitar.htm"
   ],
+  "timing": {
+    "recording": "On the Road to Find Out (2001), 2:58",
+    "tempo": 86.9,
+    "anchors": [[1, 0.76]]
+  },
   "recording": {
     "artist": "Cat Stevens",
     "title": "Here Comes My Baby",

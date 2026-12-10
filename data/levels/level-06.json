@@ -99,7 +99,7 @@
       "Ab_dropD"
      ],
      "song": "dear-prudence",
-     "loop": "F Ab",
+     "loop": "Dsus4 F | Ab G",
      "where": "Dear Prudence, bridge turn",
      "anchor": "The same shape slides up three frets (xx3211 → xx6544): keep the grip and move the arm."
     },
@@ -110,8 +110,8 @@
       "D_dropD"
      ],
      "song": "dear-prudence",
-     "loop": "F Ab | G D",
-     "where": "Dear Prudence, bridge turn"
+     "loop": "Ab G | D D/C",
+     "where": "Dear Prudence, bridge turn into the verse loop"
     },
     {
      "chords": [
@@ -414,7 +414,7 @@
   },
   {
    "name": "2 · Dear Prudence loop, picking unbroken, bpm",
-   "target": "76"
+   "target": "75"
   },
   {
    "name": "3 · F (xx3211) ↔ A♭ (xx6544), changes/min",
@@ -426,7 +426,7 @@
   },
   {
    "name": "4 · Harvest Moon riff, low ×2 + high ×2, bpm",
-   "target": "110"
+   "target": "113"
   },
   {
    "name": "5 · Em (222000) ↔ G (5x0003), changes/min",
@@ -541,7 +541,7 @@
      "drill": "bass-under-d",
      "metronome": {
       "start": 46,
-      "target": 76
+      "target": 75
      }
     },
     {

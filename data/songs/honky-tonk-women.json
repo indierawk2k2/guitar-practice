@@ -75,7 +75,7 @@
     }
   ],
   "form_confidence": "low",
-  "form_note": "The verse layout is reconstructed; intro and chorus repeats are approximate.",
+  "form_note": "The verse layout is reconstructed; intro and chorus repeats are approximate. Only bar 1 (the first guitar chord, after the cowbell) and the tempo are measured: tap the rest in the player's Sync panel.",
   "strum": {
     "unit": 8,
     "pattern": "D--U-UD-",
@@ -92,11 +92,16 @@
   "tips": [
     "G7 (x00003) is not from the sources — it is the obvious open-G grip for the I7 bar."
   ],
-  "caveat": "Tuning, key and chords agree across sources; the bar-by-bar verse layout is reconstructed — check it against the record.",
+  "caveat": "Tuning, key and chords agree across sources; the bar-by-bar verse layout is reconstructed — check it against the record. This recording sits about a quarter-tone sharp (between G and A♭) and speeds up from about 108 to 124; retune slightly sharp to play along.",
   "sources": [
     "https://www.jonmaclennan.com/blog/honkey-tonk-women-chords",
     "https://www.hooktheory.com/theorytab/view/the-rolling-stones/honky-tonk-women"
   ],
+  "timing": {
+    "recording": "Through the Past, Darkly (1969), 3:02",
+    "tempo": 115.4,
+    "anchors": [[1, 8.88]]
+  },
   "recording": {
     "artist": "The Rolling Stones",
     "title": "Honky Tonk Women",

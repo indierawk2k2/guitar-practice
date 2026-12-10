@@ -31,63 +31,54 @@
   "sections": [
     {
       "name": "Verse",
-      "bars": "Ab | Fm | Eb Db | Ab",
-      "repeat": 2
+      "bars": "Ab | % | Fm | % | Eb | Db | Ab | %",
+      "note": "Eight bars, one chord a bar. The record plays it once as the intro, then twice for verse 1."
     },
     {
       "name": "Chorus",
-      "bars": "Eb Db | Ab",
-      "repeat": 4
+      "bars": "Eb | Db | Ab",
+      "repeat": 4,
+      "note": "Four times after verse 1, five times at the end."
     }
   ],
   "form": [
     {
-      "section": "Chorus",
-      "label": "Intro",
+      "section": "Verse",
+      "label": "Intro"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1",
       "repeat": 2
     },
     {
-      "section": "Verse",
-      "label": "Verse 1"
+      "section": "Chorus",
+      "label": "Chorus 1",
+      "repeat": 4
+    },
+    {
+      "label": "Instrumental",
+      "bars": "Ab | Fm | % | Ab | Ab | Fm | % | Eb | Db | Ab | % | %"
+    },
+    {
+      "label": "Verse 2",
+      "bars": "Ab | Fm | % | Eb | Db | Ab | %"
     },
     {
       "section": "Chorus",
-      "label": "Chorus 1"
-    },
-    {
-      "section": "Verse",
-      "label": "Verse 2"
-    },
-    {
-      "section": "Chorus",
-      "label": "Chorus 2"
-    },
-    {
-      "section": "Verse",
-      "label": "Verse 3"
-    },
-    {
-      "section": "Chorus",
-      "label": "Chorus 3"
-    },
-    {
-      "section": "Verse",
-      "label": "Verse 4"
-    },
-    {
-      "section": "Chorus",
-      "label": "Chorus 4"
+      "label": "Chorus 2",
+      "repeat": 5
     }
   ],
-  "form_confidence": "low",
-  "form_note": "The intro and the number of verse and chorus rounds are approximate; follow the record.",
+  "form_confidence": "high",
+  "form_note": "Measured on the 69 Love Songs recording: intro (one verse), verse 1 twice, chorus ×4, an instrumental verse, a shorter verse 2 (seven bars) and chorus ×5. The record has two sung verses, not four.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU",
     "note": "Bright and bouncy."
   },
   "why": "A **flat key away from open position**: E-shape barres (A♭, Fm) mixed with A-shape barres (E♭, D♭).",
-  "hard_change": "**E♭ (A-shape, 6th fret) → D♭ (A-shape, 4th fret)** in half a bar: keep the shape frozen and slide it two frets.",
+  "hard_change": "**E♭ (A-shape, 6th fret) → D♭ (A-shape, 4th fret)**, a bar each: keep the shape frozen and slide it two frets.",
   "theory": "I–vi–V–IV in A♭; the chorus is V–IV–I.",
   "steps": [
     "Changes alone, slowly: A♭ → Fm, then E♭ → D♭ as a two-fret slide.",
@@ -98,6 +89,11 @@
     "https://www.guitartabs.cc/tabs/m/magnetic_fields/all_my_little_words_crd.html",
     "https://www.hooktheory.com/theorytab/view/the-magnetic-fields/all-my-little-words"
   ],
+  "timing": {
+    "recording": "69 Love Songs (1999), 2:44",
+    "tempo": 104.7,
+    "anchors": [[1, 0.2], [2, 2.64], [3, 5.02], [4, 7.36], [5, 9.7], [6, 12.02], [7, 14.28], [8, 16.54], [9, 18.82], [10, 21.1], [11, 23.38], [12, 25.68], [13, 28.0], [14, 30.34], [15, 32.66], [16, 34.96], [17, 37.22], [18, 39.5], [19, 41.78], [20, 44.06], [21, 46.36], [22, 48.68], [23, 50.98], [24, 53.24], [25, 55.52], [26, 57.8], [27, 60.12], [28, 62.42], [29, 64.66], [30, 66.94], [31, 69.22], [32, 71.48], [33, 73.74], [34, 76.02], [35, 78.28], [36, 80.5], [37, 82.74], [38, 84.98], [39, 87.24], [40, 89.5], [41, 91.8], [42, 94.1], [43, 96.4], [44, 98.74], [45, 101.04], [46, 103.36], [47, 105.68], [48, 108.0], [49, 110.28], [50, 112.58], [51, 114.88], [52, 117.18], [53, 119.48], [54, 121.8], [55, 124.06], [56, 126.36], [57, 128.66], [58, 130.92], [59, 133.22], [60, 135.5], [61, 137.74], [62, 140.04], [63, 142.34], [64, 144.66], [65, 146.94], [66, 149.24], [67, 151.52], [68, 153.78], [69, 156.04], [70, 158.34], [71, 160.68]]
+  },
   "recording": {
     "artist": "The Magnetic Fields",
     "title": "All My Little Words",

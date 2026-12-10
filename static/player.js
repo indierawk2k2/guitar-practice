@@ -85,6 +85,8 @@
     playing: false,
     speed: clampSpeed(lsGet('speed', 100)) / 100,
     click: lsGet('click', true),
+    recClick: lsGet('recclick', false),   // the beat click over a recording (checking a timing map by ear)
+    recVol: Math.min(100, Math.max(0, +lsGet('recclickvol', 60) || 0)),
     countIn: lsGet('countin', false),
     loop: null,             // {a, b}: first and last bar (0-based, inclusive)
     counting: null,         // {bar, start (perf ms), dur (ms)}
@@ -99,6 +101,11 @@
   audio.preload = 'auto';
   setPitch();
   var ctx = null, master = null, pending = [], schedUpTo = 0, wakeLock = null;
+  var recGain = null, recPending = [], clickLog = [];
+  /* The beat click over a recording follows the recording's own clock: RC maps audio.currentTime to the audio
+   * context's clock (a0 at c0, running at rate), learned once the recording is seen moving and re-learned after a
+   * seek, a loop wrap, a stall or a speed change. Clicks are scheduled up to 0.2 s ahead from `from` (song time). */
+  var RC = {live: false, lastA: -1, a0: 0, c0: 0, rate: 1, from: 0};
 
   function clampSpeed(p) { p = Math.round(+p || 100); return Math.min(100, Math.max(50, p)); }
   function setPitch() {
@@ -111,7 +118,10 @@
     if (!ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      try { ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); } catch (e) { ctx = null; }
+      try {
+        ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination);
+        recGain = ctx.createGain(); recGain.gain.value = volGain(S.recVol); recGain.connect(ctx.destination);
+      } catch (e) { ctx = null; }
     }
     if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { /* needs a gesture */ } }
     return ctx;
@@ -138,11 +148,77 @@
     if (pending.length > 64) pending = pending.filter(function (p) { return p.t > ctx.currentTime - 0.2; });
   }
   function cancelClicks() {
+    cancelRecClicks();
     if (!ctx) { pending = []; return; }
     pending.forEach(function (p) { if (p.t > ctx.currentTime) { try { p.g.disconnect(); } catch (e) { /* gone */ } } });
     pending = [];
   }
   function barClicks(b) { return D.meters[D.bars[b].m].clicks; }
+
+  // ------------------------------------------------------------------ the beat click over a recording
+  function volGain(v) { return 1.1 * Math.pow(v / 100, 2); }  // the slider in steps that sound even
+  function recClickAt(t, accent) {  // t: audio-context seconds
+    var osc = ctx.createOscillator(), g = ctx.createGain(), peak = accent ? 1 : 0.3;
+    osc.type = 'sine';
+    osc.frequency.value = accent ? 1760 : 1320;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+    osc.connect(g); g.connect(recGain);
+    osc.start(t); osc.stop(t + 0.06);
+    recPending.push({g: g, t: t});
+    if (recPending.length > 64) recPending = recPending.filter(function (p) { return p.t > ctx.currentTime - 0.2; });
+  }
+  function cancelRecClicks() {
+    if (ctx) recPending.forEach(function (p) { if (p.t > ctx.currentTime) { try { p.g.disconnect(); } catch (e) { /* gone */ } } });
+    recPending = [];
+  }
+  function recReset() {  // forget the clock and the clicks ahead; start again from where the recording is now
+    cancelRecClicks();
+    RC.live = false; RC.lastA = -1; RC.from = (audio.currentTime || 0) - 0.002;
+  }
+  function scheduleRecClicks() {
+    var want = S.mode === 'audio' && S.recClick && S.playing && !S.counting && ctx && ctx.state === 'running' &&
+      !audio.paused && !audio.seeking && audio.readyState >= 3;
+    if (!want) { if (RC.live || RC.lastA >= 0) recReset(); return; }
+    var a = audio.currentTime, c = ctx.currentTime, rate = audio.playbackRate || 1;
+    if (!RC.live) {  // wait until the recording is seen moving: play() and seeks take a moment to start
+      if (RC.lastA < 0 || a === RC.lastA) { RC.lastA = a; return; }
+      RC.live = true; RC.a0 = a; RC.c0 = c; RC.rate = rate;
+    } else {
+      var pred = RC.a0 + (c - RC.c0) * RC.rate, err = a - pred;
+      if (Math.abs(err) > 0.05 || rate !== RC.rate) {  // a jump or a new speed: re-learn, don't play anything twice
+        cancelRecClicks();
+        RC.from = Math.max(a, pred) - 0.002; RC.a0 = a; RC.c0 = c; RC.rate = rate;
+      } else if (Math.abs(err) > 0.004) RC.a0 += err * 0.25;  // follow small drift gently
+    }
+    var nowS = RC.a0 + (c - RC.c0) * RC.rate;
+    var end = S.loop ? S.T[S.loop.b + 1] : S.T[NB];
+    var upto = Math.min(nowS + 0.2 * RC.rate, end - 1e-6);
+    if (upto <= RC.from) return;
+    for (var b = Math.max(locate(Math.max(RC.from, S.T[0])).bar, 0); b < NB && S.T[b] <= upto; b++) {
+      var dur = S.T[b + 1] - S.T[b], q = D.meters[D.bars[b].m].q, cl = barClicks(b);
+      for (var j = 0; j < cl.length; j++) {
+        var ts = S.T[b] + cl[j][0] * dur / q;
+        if (ts <= RC.from || ts > upto) continue;
+        var ct = RC.c0 + (ts - RC.a0) / RC.rate;
+        if (ct < c - 0.08) continue;  // long gone (only just after a jump)
+        recClickAt(Math.max(ct, c), cl[j][1] === 1);
+        clickLog.push({bar: b + 1, beat: j + 1, song: ts, ctx: Math.max(ct, c), rate: RC.rate});
+        if (clickLog.length > 400) clickLog.shift();
+      }
+    }
+    RC.from = upto;
+  }
+  function setRecClick(v) {
+    S.recClick = !!v; lsSet('recclick', S.recClick);
+    if (S.recClick) ensureCtx();
+    recReset(); refreshButtons();
+  }
+  function setRecVol(v) {
+    S.recVol = Math.min(100, Math.max(0, Math.round(+v || 0))); lsSet('recclickvol', S.recVol);
+    if (recGain) { try { recGain.gain.setTargetAtTime(volGain(S.recVol), ctx.currentTime, 0.02); } catch (e) { recGain.gain.value = volGain(S.recVol); } }
+  }
 
   // ------------------------------------------------------------------ the clock
   function songTime() {
@@ -249,6 +325,7 @@
   }
   function seekBar(b) {
     b = Math.max(0, Math.min(b, NB - 1));
+    fixSticky = null;
     if (S.loop && (b < S.loop.a || b > S.loop.b)) setLoop(null);
     var wasCounting = !!S.counting;
     seek(S.T[b]);
@@ -418,6 +495,7 @@
       var chip = document.querySelector('#pl-occs .bar[data-bar="' + (o.first + (shown - o.first) % o.per) + '"]');
       if (chip && b >= 0 && b < NB) chip.classList.add('now');
       S.lastBar = b; S.lastEv = ''; S.lastStep = -1;
+      fixFrom();
     }
     // chord highlight and diagrams
     var counting = !!S.counting;
@@ -513,9 +591,13 @@
     var b = $('pl-play');
     b.innerHTML = on ? ICON.pause : ICON.play;
     b.setAttribute('aria-label', on ? 'Pause' : 'Play');
-    $('pl-click').setAttribute('aria-pressed', S.click ? 'true' : 'false');
-    $('pl-click').hidden = S.mode !== 'metro';
+    var audioMode = S.mode === 'audio';
+    $('pl-click').setAttribute('aria-pressed', (audioMode ? S.recClick : S.click) ? 'true' : 'false');
+    $('pl-click').setAttribute('aria-label', audioMode ? 'Beat click over the recording' : 'Metronome click');
+    $('pl-click').title = audioMode ? 'Beat click over the recording (to check the timing)' : 'Metronome click';
     $('pl-countin').checked = S.countIn;
+    $('pl-recclick').checked = S.recClick;
+    $('pl-play2').textContent = on ? 'Pause' : 'Play';
   }
   function status(msg) { $('pl-status').textContent = msg || ''; }
 
@@ -597,6 +679,7 @@
   audio.addEventListener('ended', function () { if (S.mode === 'audio') { S.playing = false; keepAwake(false); refreshButtons(); } });
   audio.addEventListener('pause', function () { if (S.mode === 'audio' && !S.counting && S.playing && !audio.ended) { S.playing = false; refreshButtons(); } });
   audio.addEventListener('loadedmetadata', function () { refreshSync(); draw(); });
+  ['seeking', 'playing', 'ratechange', 'waiting'].forEach(function (ev) { audio.addEventListener(ev, recReset); });
   audio.addEventListener('error', function () { if (S.rec) status('This browser cannot play that file. Try an MP3, M4A/AAC or WAV.'); });
 
   // ------------------------------------------------------------------ timing maps and the sync panel
@@ -609,15 +692,108 @@
   }
   function applyMap(save) {
     S.T = computeT(S.map);
+    recReset();
     if (save) { lsSet('timing', S.map); S.mapSource = 'device'; }
     S.lastBar = -2;
     refreshSync(); showSpeed(); draw();
   }
-  function shiftMap(d) {
-    S.map.anchors = S.map.anchors.map(function (a) { return [a[0], Math.max(0, Math.round((a[1] + d) * 1000) / 1000)]; });
-    applyMap(true);
+  function shiftMap(d, what) {
+    editMap(what || ('whole map moved ' + (d > 0 ? '+' : '') + d + ' s'), function () {
+      S.map.anchors = S.map.anchors.map(function (a) { return [a[0], Math.max(0, Math.round((a[1] + d) * 1000) / 1000)]; });
+    });
   }
   function mapTempo() { return S.map.tempo || D.tempo; }
+
+  /* Undo for every change to the timing (kept on this device with the map, last 30 changes). */
+  var undoStack = lsGet('timing-undo', null) || [];
+  function pushUndo(what) {
+    undoStack.push({map: JSON.parse(JSON.stringify(S.map)), source: S.mapSource, what: what});
+    if (undoStack.length > 30) undoStack.shift();
+    lsSet('timing-undo', undoStack);
+  }
+  function undoTiming() {
+    var u = undoStack.pop();
+    if (!u) return;
+    fixSticky = null;
+    lsSet('timing-undo', undoStack.length ? undoStack : null);
+    S.map = u.map;
+    if (u.source === 'device') applyMap(true);
+    else { lsSet('timing', null); S.mapSource = u.source; applyMap(false); }
+    status('Undone: ' + u.what + '.');
+  }
+
+  /* One-tap bar correction: move bar c (0-based) and every bar after it by one beat or one bar, keeping the bars
+   * before it where they are. Later by a beat (one beat of bar c, in seconds): the bar before gains a beat. Earlier
+   * by a beat: it loses one. Later
+   * by a bar: bar c starts where bar c + 1 did (the bar before now spans two bars of the record). Earlier by a bar:
+   * bar c + 1 starts where bar c did, and bars c − 1 and c share the bar of the record before it. */
+  function timeAtQ(T, q) {  // the time of a position in quarters from the top, under bar times T (extended at both ends)
+    var lo = 0, hi = NB - 1;
+    if (q >= Q[NB]) lo = NB - 1;
+    else if (q > 0) { while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (Q[mid] <= q) lo = mid; else hi = mid - 1; } }
+    return T[lo] + (q - Q[lo]) / Math.max(Q[lo + 1] - Q[lo], 1e-9) * (T[lo + 1] - T[lo]);
+  }
+  function beatQ(b) {  // quarters in one beat at bar b
+    var cl = barClicks(b);
+    return cl.length > 1 ? cl[1][0] - cl[0][0] : D.meters[D.bars[b].m].q;
+  }
+  function shiftedTimes(c, dir, unit) {
+    var T0 = S.T, Tn = new Float64Array(T0), k;
+    if (unit === 'beat') {  // every downbeat from bar c on moves by one beat of bar c
+      var beat = beatQ(c) / (Q[c + 1] - Q[c]) * (T0[c + 1] - T0[c]);
+      for (k = c; k <= NB; k++) Tn[k] = T0[k] + dir * beat;
+    } else if (dir > 0) {
+      for (k = c; k <= NB; k++) Tn[k] = k < NB ? T0[k + 1] : timeAtQ(T0, Q[NB] + (Q[NB] - Q[NB - 1]));
+    } else {
+      for (k = NB; k > c; k--) Tn[k] = T0[k - 1];
+      Tn[c] = c > 0 ? (T0[c - 1] + T0[c]) / 2 : T0[0] - (T0[1] - T0[0]);
+    }
+    return Tn;
+  }
+  function anchorsFor(Tn, c) {  // the map's own anchors before bar c, then Tn bar by bar (straight runs merged)
+    var from = Math.max(c - 1, 0), out = [];
+    S.map.anchors.forEach(function (a) { if (a[0] - 1 < from) out.push([a[0], a[1]]); });
+    if (from > 0 && !(out.length && out[0][0] === 1)) out.unshift([1, Math.round(S.T[0] * 1000) / 1000]);
+    var pts = [];
+    for (var k = from; k <= NB; k++) pts.push(k);
+    var kept = [pts[0]];
+    for (var i = 1; i < pts.length - 1; i++) {  // drop a bar whose time lies on the line between its neighbours
+      var p = kept[kept.length - 1], nx = pts[i + 1], straight = true;
+      for (var j = p + 1; j < nx && straight; j++) {
+        var lin = Tn[p] + (Q[j] - Q[p]) / (Q[nx] - Q[p]) * (Tn[nx] - Tn[p]);
+        if (Math.abs(lin - Tn[j]) > 0.002) straight = false;
+      }
+      if (!straight) kept.push(pts[i]);
+    }
+    if (pts.length > 1) kept.push(pts[pts.length - 1]);
+    kept.forEach(function (k) { out.push([k + 1, Math.round(Tn[k] * 1000) / 1000]); });
+    return out.filter(function (a, i) { return a[1] >= 0 && (i === 0 || a[1] > out[i - 1][1]); });
+  }
+  /* The bar a fix starts from: the bar playing, except that right after a fix it stays on the fixed bar while the
+   * playhead is in it or next to it (a fix later moves the playhead into the bar before, a fix earlier can move it
+   * into the bar after), so repeated taps add up and opposite taps cancel. Cleared by a jump, an undo or playing on. */
+  var fixSticky = null;
+  function fixBar() {
+    var b = curBar(), f = fixSticky;
+    if (f && b >= f.lo && b <= f.hi) return f.bar;
+    fixSticky = null;
+    return b;
+  }
+  function fixTiming(dir, unit) {
+    if (S.mode !== 'audio' || !S.map || S.tap) return;
+    var c = fixBar();
+    var Tn = shiftedTimes(c, dir, unit);
+    for (var k = 1; k <= NB; k++) {
+      if (Tn[k] - Tn[k - 1] < 0.05) { status('Bar ' + k + ' would be too short. Try the other size, or Undo an earlier fix.'); return; }
+    }
+    var what = 'bars ' + (c + 1) + '–' + NB + ' moved ' + (unit === 'beat' ? 'one beat' : 'one bar') + (dir > 0 ? ' later' : ' earlier');
+    pushUndo(what);
+    S.map = {anchors: anchorsFor(Tn, c), tempo: S.map.tempo || null};
+    applyMap(true);
+    fixSticky = {bar: c, lo: c - 1, hi: c + 1}; fixFrom();
+    status('Timing fixed: ' + what + ' (saved on this device). Undo takes it back.');
+  }
+  function editMap(what, fn) { pushUndo(what); fn(); applyMap(true); }
   function exportJson() {
     var m = {recording: S.rec && isFinite(audio.duration) ? 'Recording ' + fmt(audio.duration) + ' long' : 'Recording',
       anchors: S.map.anchors.map(function (a) { return [a[0], Math.round(a[1] * 100) / 100]; })};
@@ -636,6 +812,11 @@
     $('pl-tempo').textContent = (Math.round(mapTempo() * 10) / 10).toFixed(1);
     $('pl-tempo-h').textContent = S.map.anchors.length > 1 ? ' (only used outside the tapped bars)' : '';
     $('pl-reset').hidden = S.mapSource !== 'device';
+    $('pl-undo').hidden = !undoStack.length;
+    if (undoStack.length) $('pl-undo').textContent = 'Undo (' + undoStack[undoStack.length - 1].what + ')';
+    var fixOk = !!S.rec && !tp;
+    document.querySelectorAll('[data-fix]').forEach(function (x) { x.disabled = !fixOk; });
+    fixFrom();
     var tp = S.tap;
     $('pl-tapstart').hidden = !!tp; $('pl-tapdone').hidden = !tp; $('pl-tap').hidden = !tp; $('pl-tapundo').hidden = !tp; $('pl-tapcancel').hidden = !tp;
     if (tp) {
@@ -645,6 +826,11 @@
         ' (' + D.occs[occOf[target]].label + ')') + '. ' + tp.taps.length + ' tapped.';
     } else $('pl-tapnext').textContent = '';
     $('pl-json').value = exportJson();
+  }
+  function fixFrom() {  // the bar the timing fixes start from, in the sync panel
+    if (S.mode !== 'audio') return;
+    var b = fixBar();
+    $('pl-fixfrom').textContent = 'From bar ' + (b + 1) + ' (' + D.occs[occOf[b]].label + ') to the end:';
   }
   function tapStart() {
     if (S.mode !== 'audio') return;
@@ -670,8 +856,7 @@
     var tp = S.tap; S.tap = null;
     if (tp && tp.taps.length) {
       var keep = tp.taps.length > 1 ? null : S.map.tempo;
-      S.map = {anchors: tp.taps, tempo: keep};
-      applyMap(true);
+      editMap('tapped ' + tp.taps.length + ' bars', function () { S.map = {anchors: tp.taps, tempo: keep}; });
       status('Timing saved on this device: ' + tp.taps.length + ' taps. Export it to keep it in the song data.');
     } else refreshSync();
   }
@@ -699,6 +884,7 @@
     $('pl-click').innerHTML = ICON.click + '<span>Click</span>';
     buildSections();
     $('pl-speed').value = Math.round(S.speed * 100);
+    $('pl-recvol').value = S.recVol;
     $('pl-app').hidden = false;
 
     on('pl-play', 'click', toggle);
@@ -706,7 +892,17 @@
     on('pl-prev', 'click', function () { stepBar(-1); });
     on('pl-next', 'click', function () { stepBar(1); });
     on('pl-loop', 'click', toggleLoop);
-    on('pl-click', 'click', function () { S.click = !S.click; lsSet('click', S.click); if (!S.click) cancelClicks(); else schedUpTo = songTime(); refreshButtons(); });
+    on('pl-click', 'click', function () {
+      if (S.mode === 'audio') { setRecClick(!S.recClick); return; }
+      S.click = !S.click; lsSet('click', S.click); if (!S.click) cancelClicks(); else schedUpTo = songTime(); refreshButtons();
+    });
+    on('pl-recclick', 'change', function (e) { setRecClick(e.target.checked); });
+    on('pl-recvol', 'input', function (e) { setRecVol(e.target.value); });
+    on('pl-play2', 'click', toggle);
+    on('pl-undo', 'click', undoTiming);
+    document.querySelectorAll('[data-fix]').forEach(function (b) {
+      b.addEventListener('click', function () { var f = b.dataset.fix.split(','); fixTiming(+f[0], f[1]); });
+    });
     on('pl-speed', 'input', function (e) { setSpeed(e.target.value); });
     on('pl-slower', 'click', function () { setSpeed(Math.round(S.speed * 100) - 1); });
     on('pl-faster', 'click', function () { setSpeed(Math.round(S.speed * 100) + 1); });
@@ -745,12 +941,15 @@
     // sync panel
     on('pl-bar1', 'click', function () {
       var t = audio.currentTime || 0, d = t - S.T[0];
-      if (S.map.anchors.length === 1) { S.map.anchors = [[1, Math.round(t * 1000) / 1000]]; applyMap(true); } else shiftMap(d);
+      if (S.map.anchors.length === 1) editMap('bar 1 set to ' + fmt(t), function () { S.map.anchors = [[1, Math.round(t * 1000) / 1000]]; });
+      else shiftMap(d, 'bar 1 set to ' + fmt(t));
     });
     document.querySelectorAll('[data-nudge]').forEach(function (b) { b.addEventListener('click', function () { shiftMap(+b.dataset.nudge); }); });
     document.querySelectorAll('[data-tempo]').forEach(function (b) {
       b.addEventListener('click', function () {
-        S.map.tempo = Math.max(20, Math.round((mapTempo() + (+b.dataset.tempo)) * 10) / 10); applyMap(true);
+        editMap('tempo ' + (+b.dataset.tempo > 0 ? '+' : '') + b.dataset.tempo, function () {
+          S.map.tempo = Math.max(20, Math.round((mapTempo() + (+b.dataset.tempo)) * 10) / 10);
+        });
       });
     });
     on('pl-tapstart', 'click', tapStart);
@@ -759,7 +958,7 @@
     on('pl-tapundo', 'click', tapUndo);
     on('pl-tapdone', 'click', tapDone);
     on('pl-tapcancel', 'click', function () { S.tap = null; refreshSync(); });
-    on('pl-reset', 'click', function () { lsSet('timing', null); loadMap(); applyMap(false); status('Using ' + (D.timing ? 'the timing in the song data.' : 'the estimate (bar 1 at 0:00).')); });
+    on('pl-reset', 'click', function () { pushUndo('forget my timing'); lsSet('timing', null); loadMap(); applyMap(false); status('Using ' + (D.timing ? 'the timing in the song data.' : 'the estimate (bar 1 at 0:00).')); });
     on('pl-copy', 'click', function () {
       var txt = exportJson();
       $('pl-json').value = txt;
@@ -780,8 +979,8 @@
         var an = m.anchors.filter(function (a) { return a.length === 2 && a[0] >= 1 && a[0] <= NB + 1 && a[1] >= 0; })
           .sort(function (x, y) { return x[0] - y[0]; });
         if (!an.length) throw new Error('no anchors');
-        S.map = {anchors: an, tempo: m.tempo || null};
-        applyMap(true); status('Pasted timing in use and saved on this device.');
+        editMap('pasted timing', function () { S.map = {anchors: an, tempo: m.tempo || null}; });
+        status('Pasted timing in use and saved on this device.');
       } catch (e) { status('That is not a timing map: it needs {"anchors": [[bar, seconds], ...]}.'); }
     });
     // drag and drop a recording anywhere on the page
@@ -815,7 +1014,7 @@
     $('pl-stage').dataset.mode = S.mode;
     draw();
     restoreRecording();
-    setInterval(function () { checkLoop(); checkEnd(); scheduleClicks(); if (document.hidden) draw(); }, 10);
+    setInterval(function () { checkLoop(); checkEnd(); scheduleClicks(); scheduleRecClicks(); if (document.hidden) draw(); }, 10);
     (function frame() { draw(); window.requestAnimationFrame(frame); })();
   }
 
@@ -837,6 +1036,10 @@
     useUrl: function (url, name) { useRecording(url, name || url, 'file'); },
     setMap: function (m) { S.map = {anchors: m.anchors, tempo: m.tempo || null}; applyMap(false); S.mapSource = 'test'; },
     times: function () { return Array.prototype.slice.call(S.T); },
+    map: function () { return JSON.parse(JSON.stringify(S.map)); },
+    setRecClick: setRecClick, fix: fixTiming, undo: undoTiming,
+    clickLog: function () { return clickLog.slice(); }, clearClickLog: function () { clickLog = []; },
+    clocks: function () { return ctx ? {ctx: ctx.currentTime, audio: audio.currentTime, rate: audio.playbackRate} : null; },
     data: D
   };
 

@@ -19,7 +19,7 @@
   "sections": [
     {
       "name": "The vamp (whole song)",
-      "bars": "Em7 | D5 | Am11 | %",
+      "bars": "Em7 | % | D5 | % | Am11 | % | % | %",
       "note": "Repeated throughout; the solos run over the same loop. Add hammer-ons inside Em7 and on the B string over Am11."
     }
   ],
@@ -27,53 +27,52 @@
     {
       "section": "The vamp (whole song)",
       "label": "Intro solo",
-      "repeat": 24
+      "repeat": 12
     },
     {
       "section": "The vamp (whole song)",
-      "label": "Verse 1",
-      "repeat": 4
-    },
-    {
-      "section": "The vamp (whole song)",
-      "label": "Verse 2",
-      "repeat": 4
-    },
-    {
-      "section": "The vamp (whole song)",
-      "label": "Verse 3",
+      "label": "Verses 1 and 2",
       "repeat": 4
     },
     {
       "section": "The vamp (whole song)",
       "label": "Solo",
-      "repeat": 6
+      "repeat": 3
     },
     {
       "section": "The vamp (whole song)",
-      "label": "Verse 4",
-      "repeat": 4
+      "label": "Verse 3",
+      "repeat": 3
     },
     {
       "section": "The vamp (whole song)",
-      "label": "Verse 5",
-      "repeat": 4
+      "label": "Solo 2",
+      "repeat": 2
+    },
+    {
+      "section": "The vamp (whole song)",
+      "label": "Last verse",
+      "repeat": 1
     },
     {
       "section": "The vamp (whole song)",
       "label": "Outro solo",
-      "repeat": 6
+      "repeat": 1
+    },
+    {
+      "label": "Ending (cut)",
+      "bars": "Em7 | % | D5 | %"
     }
   ],
-  "form_confidence": "low",
-  "form_note": "One loop throughout; the long intro solo and the pass counts per verse are approximate.",
+  "form_confidence": "high",
+  "form_note": "Measured on the Zuma recording: twelve loops of intro solo, then the vocal and solo passes as listed; the record cuts off four bars into the last loop.",
   "strum": {
     "unit": 8,
     "pattern": "D-D-DUDU",
     "note": "Laid back; let the open D strings ring and add the hammer-ons."
   },
   "why": "A **modal vamp with common-tone voice leading** — the open top strings hold G–B–D across all three chords — and a first altered tuning.",
-  "hard_change": "Keeping **hammer-on embellishments in time** across the 4-bar cycle.",
+  "hard_change": "**Keeping hammer-on embellishments in time** across the 8-bar loop.",
   "theory": "i7–♭VII–iv7 in E Aeolian. The open D on top makes every chord a 7th or 11th.",
   "steps": [
     "Retune to double drop D (both E strings down to D). Changes alone, slowly.",
@@ -84,6 +83,11 @@
     "https://www.guitartabsexplorer.com/young-neil/cortez-the-killer-crd",
     "https://www.hooktheory.com/theorytab/view/neil-young/cortez-the-killer"
   ],
+  "timing": {
+    "recording": "Zuma (1975), 7:31",
+    "tempo": 113.9,
+    "anchors": [[1, 0.64], [2, 2.78], [3, 4.94], [4, 7.1], [5, 9.22], [6, 11.36], [7, 13.52], [8, 15.68], [9, 17.78], [10, 19.96], [11, 22.1], [12, 24.26], [13, 26.36], [14, 28.54], [15, 30.68], [16, 32.84], [17, 34.96], [18, 37.18], [19, 39.32], [20, 41.46], [21, 43.56], [22, 45.68], [23, 47.78], [24, 49.88], [25, 51.96], [26, 54.1], [27, 56.18], [28, 58.3], [29, 60.44], [30, 62.58], [31, 64.68], [32, 66.78], [33, 68.86], [34, 70.96], [35, 73.06], [36, 75.18], [37, 77.28], [38, 79.4], [39, 81.48], [40, 83.64], [41, 85.72], [42, 87.92], [43, 90.0], [44, 92.16], [45, 94.26], [46, 96.42], [47, 98.54], [48, 100.68], [49, 102.74], [50, 104.88], [51, 106.98], [52, 109.12], [53, 111.22], [54, 113.36], [55, 115.46], [56, 117.54], [57, 119.64], [58, 121.78], [59, 123.88], [60, 126.02], [61, 128.1], [62, 130.24], [63, 132.36], [64, 134.46], [65, 136.52], [66, 138.66], [67, 140.76], [68, 142.9], [69, 144.98], [70, 147.1], [71, 149.2], [72, 151.3], [73, 153.4], [74, 155.52], [75, 157.6], [76, 159.68], [77, 161.72], [78, 163.82], [79, 165.9], [80, 168.0], [81, 170.06], [82, 172.2], [83, 174.32], [84, 176.46], [85, 178.54], [86, 180.64], [87, 182.7], [88, 184.84], [89, 186.9], [90, 189.0], [91, 191.1], [92, 193.22], [93, 195.32], [94, 197.42], [95, 199.52], [96, 201.62], [97, 203.66], [98, 205.78], [99, 207.9], [100, 210.02], [101, 212.14], [102, 214.26], [103, 216.36], [104, 218.46], [105, 220.52], [106, 222.64], [107, 224.74], [108, 226.86], [109, 228.94], [110, 231.06], [111, 233.12], [112, 235.2], [113, 237.24], [114, 239.38], [115, 241.44], [116, 243.56], [117, 245.62], [118, 247.72], [119, 249.84], [120, 251.96], [121, 254.02], [122, 256.14], [123, 258.24], [124, 260.4], [125, 262.54], [126, 264.68], [127, 266.76], [128, 268.86], [129, 270.96], [130, 273.02], [131, 275.12], [132, 277.22], [133, 279.28], [134, 281.36], [135, 283.44], [136, 285.5], [137, 287.56], [138, 289.64], [139, 291.72], [140, 293.8], [141, 295.86], [142, 297.94], [143, 300.02], [144, 302.1], [145, 304.2], [146, 306.26], [147, 308.38], [148, 310.5], [149, 312.62], [150, 314.7], [151, 316.82], [152, 318.92], [153, 321.04], [154, 323.22], [155, 325.3], [156, 327.44], [157, 329.52], [158, 331.62], [159, 333.7], [160, 335.78], [161, 337.88], [162, 340.02], [163, 342.1], [164, 344.2], [165, 346.32], [166, 348.42], [167, 350.52], [168, 352.6], [169, 354.68], [170, 356.8], [171, 358.86], [172, 360.98], [173, 363.06], [174, 365.2], [175, 367.26], [176, 369.36], [177, 371.44], [178, 373.54], [179, 375.62], [180, 377.74], [181, 379.82], [182, 381.94], [183, 384.0], [184, 386.1], [185, 388.18], [186, 390.34], [187, 392.46], [188, 394.54], [189, 396.66], [190, 398.78], [191, 400.84], [192, 402.96], [193, 405.04], [194, 407.2], [195, 409.3], [196, 411.44], [197, 413.56], [198, 415.7], [199, 417.78], [200, 419.94], [201, 422.04], [202, 424.2], [203, 426.3], [204, 428.44], [205, 430.52], [206, 432.64], [207, 434.76], [208, 436.86], [209, 438.96], [210, 441.1], [211, 443.2], [212, 445.3], [213, 447.44]]
+  },
   "recording": {
     "artist": "Neil Young & Crazy Horse",
     "title": "Cortez the Killer",

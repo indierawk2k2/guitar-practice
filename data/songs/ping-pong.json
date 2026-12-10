@@ -8,14 +8,14 @@
   "mix": false,
   "confidence": "medium",
   "key": "C#m",
-  "tempo": 168,
+  "tempo": 167,
   "feel": "Muted, choppy eighth-note comping (felt in 2); C♯ Dorian",
   "chords": {
     "C#m7": "Csharpm7_barre_A4",
     "D#m7": "Dsharpm7_barre_A6",
     "Emaj7": "Emaj7_barre_A7",
-    "Bm7": "Bm7_barre_A2",
-    "Am7": "Am7_open"
+    "Am7": "Am7_open",
+    "F#": "Fsharp_barre_E2"
   },
   "alt_voicings": [
     {
@@ -24,7 +24,7 @@
         "Dmaj7_part_A5",
         "Am9_open"
       ],
-      "note": "Dmaj7 → Am9 in place of Bm7 → Am7"
+      "note": "Dmaj7 → Am9 in place of Emaj7 → Am7"
     }
   ],
   "sections": [
@@ -35,7 +35,14 @@
     },
     {
       "name": "Chorus",
-      "bars": "C#m7 | D#m7 | Emaj7 | Bm7 | Am7"
+      "bars": "C#m7 | D#m7 | Emaj7 | Am7",
+      "repeat": 2
+    },
+    {
+      "name": "Post-chorus",
+      "bars": "C#m7 | D#m7 | F# | D#m7",
+      "repeat": 2,
+      "note": "After choruses 2, 3 and 4."
     }
   ],
   "form": [
@@ -47,7 +54,7 @@
     {
       "section": "Intro / Verse",
       "label": "Verse 1",
-      "repeat": 5
+      "repeat": 4
     },
     {
       "section": "Chorus",
@@ -63,49 +70,64 @@
       "label": "Chorus 2"
     },
     {
-      "section": "Intro / Verse",
-      "label": "Instrumental",
-      "repeat": 4
+      "section": "Post-chorus",
+      "label": "Post-chorus 1"
     },
     {
       "section": "Intro / Verse",
-      "label": "Verse 3",
-      "repeat": 7
+      "label": "Instrumental",
+      "repeat": 4
     },
     {
       "section": "Chorus",
       "label": "Chorus 3"
     },
     {
+      "section": "Post-chorus",
+      "label": "Post-chorus 2"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 4"
+    },
+    {
+      "section": "Post-chorus",
+      "label": "Post-chorus 3"
+    },
+    {
       "section": "Intro / Verse",
       "label": "Outro",
-      "repeat": 6
+      "repeat": 2
+    },
+    {
+      "label": "Ending",
+      "bars": "C#m7 | D#m7 | Emaj7"
     }
   ],
-  "form_confidence": "medium",
-  "form_note": "Pass counts were measured on the Mars Audiac Quintet recording (each chorus is one pass); the split of the identical loop between intro and verse 1, and instrumental and verse 3, is a guess.",
+  "form_confidence": "high",
+  "form_note": "Measured on the Mars Audiac Quintet recording: the loop ×6 (intro and verse 1), chorus, loop ×4, then chorus and post-chorus three times with the loop ×4 between the first two; the loop to end. Where the intro ends and verse 1 begins inside the loop is a guess.",
   "strum": {
     "unit": 8,
     "pattern": "D-DUD-DU",
     "note": "Muted and choppy; release each chord right away."
   },
   "why": "A **Stereolab-style m7/maj7 vamp**: one A-string-rooted shape slid in whole and half steps while the quality changes.",
-  "hard_change": "**Emaj7 → Bm7 → Am7**, a slide down into a foreign key.",
-  "theory": "i7–ii7–IIImaj7 in C♯ Dorian (ii7 with natural 6 = Dorian). The chorus drops to ♭-side chords (Bm7, Am7).",
+  "hard_change": "**Emaj7 → Am7**, a jump down into a foreign key, and back to C♯m7.",
+  "theory": "i7–ii7–IIImaj7 in C♯ Dorian (ii7 with natural 6 = Dorian). The chorus ends on a foreign Am7; the post-chorus has a major II (F♯).",
   "steps": [
     "Changes alone, slowly: C♯m7 → D♯m7 → Emaj7, shape held.",
-    "With the rhythm at 70% (about 118 bpm), muted eighths.",
+    "With the rhythm at 70% (about 117 bpm), muted eighths.",
     "With the record."
   ],
-  "caveat": "The chorus tail differs between sources (Bm7 → Am7 vs Dmaj7 → Am9); voicings vary between transcriptions — trust your ear and your teacher's version.",
+  "caveat": "The chorus tail differs between sources (Hooktheory has Dmaj7 → Am9); the record has Am7 for a whole bar. Voicings vary between transcriptions — trust your ear and your teacher's version.",
   "sources": [
     "https://www.guitartabsexplorer.com/stereolab/ping-pong-chords",
     "https://www.hooktheory.com/theorytab/view/stereolab/ping-pong"
   ],
   "timing": {
     "recording": "Mars Audiac Quintet (1994), 3:03",
-    "tempo": 171.4,
-    "anchors": [[1, 0.63], [2, 2.16], [3, 3.65], [4, 5.11], [5, 6.55], [6, 8.03], [7, 9.47], [8, 10.96], [9, 12.38], [10, 13.84], [11, 15.3], [12, 16.74], [13, 18.16], [14, 19.62], [15, 21.06], [16, 22.5], [17, 23.92], [18, 25.38], [19, 26.82], [20, 28.28], [21, 29.74], [22, 31.21], [23, 32.65], [24, 34.11], [25, 35.53], [26, 36.99], [28, 39.69], [29, 41.13], [30, 42.6], [31, 44.06], [34, 47.14], [35, 48.62], [36, 50.04], [37, 51.5], [38, 52.9], [39, 54.36], [40, 55.82], [41, 57.26], [42, 58.68], [43, 60.12], [44, 61.56], [45, 63.0], [46, 64.44], [47, 65.88], [48, 67.31], [49, 68.75], [50, 70.15], [51, 71.59], [55, 75.88], [56, 77.39], [57, 78.83], [58, 80.27], [59, 81.76], [60, 83.27], [61, 84.68], [62, 86.12], [63, 87.54], [64, 89.0], [65, 90.4], [66, 91.83], [67, 93.25], [68, 94.69], [69, 96.13], [70, 97.55], [71, 98.96], [72, 100.4], [73, 101.82], [74, 103.24], [75, 104.63], [76, 106.07], [77, 107.49], [78, 108.92], [79, 110.34], [80, 111.78], [81, 113.22], [82, 114.68], [83, 116.08], [84, 117.52], [85, 118.93], [87, 121.63], [88, 123.05], [89, 124.49], [90, 125.95], [91, 127.38], [92, 128.86], [93, 130.25], [94, 131.69], [95, 133.06], [96, 134.49], [97, 135.89], [98, 137.33], [99, 138.73], [100, 140.16], [101, 141.57], [104, 144.61], [105, 146.03], [106, 147.47], [107, 148.86], [108, 150.33], [109, 151.77], [110, 153.18], [111, 154.6], [112, 155.99], [113, 157.38], [114, 158.8], [115, 160.24], [116, 161.61], [117, 163.05], [118, 164.47], [119, 165.88], [120, 167.25], [121, 168.65], [122, 170.09], [123, 171.48], [124, 172.87], [125, 174.27], [126, 175.68], [127, 177.1], [128, 178.49]]
+    "tempo": 167.3,
+    "anchors": [[1, 0.66], [2, 2.16], [3, 3.66], [4, 5.12], [5, 6.56], [6, 8.04], [7, 9.5], [8, 10.96], [9, 12.4], [10, 13.84], [11, 15.3], [12, 16.76], [13, 18.18], [14, 19.62], [15, 21.08], [16, 22.52], [17, 23.94], [18, 25.38], [19, 26.84], [20, 28.3], [21, 29.78], [22, 31.22], [23, 32.68], [24, 34.12], [25, 35.56], [26, 37.0], [27, 38.44], [28, 39.9], [29, 41.34], [30, 42.8], [31, 44.26], [32, 45.7], [33, 47.16], [34, 48.62], [35, 50.08], [36, 51.52], [37, 52.94], [38, 54.38], [39, 55.84], [40, 57.28], [41, 58.7], [42, 60.14], [43, 61.58], [44, 63.02], [45, 64.46], [46, 65.9], [47, 67.34], [48, 68.78], [49, 70.18], [50, 71.62], [51, 73.06], [52, 74.5], [53, 75.96], [54, 77.42], [55, 78.86], [56, 80.32], [57, 81.8], [58, 83.26], [59, 84.72], [60, 86.14], [61, 87.58], [62, 89.02], [63, 90.44], [64, 91.86], [65, 93.28], [66, 94.7], [67, 96.14], [68, 97.56], [69, 98.98], [70, 100.42], [71, 101.84], [72, 103.26], [73, 104.66], [74, 106.08], [75, 107.52], [76, 108.96], [77, 110.38], [78, 111.82], [79, 113.26], [80, 114.7], [81, 116.12], [82, 117.52], [83, 118.96], [84, 120.38], [85, 121.84], [86, 123.26], [87, 124.7], [88, 126.14], [89, 127.6], [90, 129.04], [91, 130.46], [92, 131.88], [93, 133.26], [94, 134.68], [95, 136.1], [96, 137.52], [97, 138.92], [98, 140.34], [99, 141.78], [100, 143.18], [101, 144.62], [102, 146.04], [103, 147.48], [104, 148.9], [105, 150.36], [106, 151.76], [107, 153.2], [108, 154.62], [109, 156.0], [110, 157.4], [111, 158.84], [112, 160.24], [113, 161.64], [114, 163.06], [115, 164.48], [116, 165.88], [117, 167.26], [118, 168.66], [119, 170.1], [120, 171.5], [121, 172.86], [122, 174.26], [123, 175.7], [124, 177.12]]
   },
   "recording": {
     "artist": "Stereolab",

@@ -8,12 +8,13 @@
   "mix": true,
   "confidence": "medium",
   "key": "G",
-  "tempo": 95,
+  "tempo": 96,
   "feel": "Strummed eighths with a pushed “and” of 2",
   "chords": {
     "G": "G_open2",
     "D": "D_open",
-    "C": "C_open"
+    "C": "C_open",
+    "Em": "Em_open"
   },
   "alt_voicings": [
     {
@@ -28,12 +29,18 @@
   "sections": [
     {
       "name": "Intro",
-      "bars": "G | D | C | D"
+      "bars": "G D | C D",
+      "repeat": 2
     },
     {
       "name": "Verse & chorus (cycle)",
-      "bars": "G | D | C | D",
-      "note": "Verses and choruses ride the same G–D–C–D cycle; follow the record for how many times."
+      "bars": "G D | C D",
+      "note": "Two beats a chord. Verses and choruses ride this cycle; the second chorus swaps C for Em (G D | Em D)."
+    },
+    {
+      "name": "Turn",
+      "bars": "C | D | %",
+      "note": "Leads into choruses 1 and 2."
     }
   ],
   "form": [
@@ -46,46 +53,68 @@
       "repeat": 4
     },
     {
-      "section": "Verse & chorus (cycle)",
+      "section": "Turn",
+      "label": "Turn 1"
+    },
+    {
       "label": "Chorus 1",
-      "repeat": 4
+      "bars": "G D | C D | G D | C D | G D | C D | G D | C D | G D | C D | G C | D C | G D"
     },
     {
-      "section": "Verse & chorus (cycle)",
+      "section": "Turn",
+      "label": "Turn 2"
+    },
+    {
       "label": "Verse 2",
-      "repeat": 4
+      "bars": "G D | C D | G D | C D | G D | C D | G D | C G | G C"
     },
     {
-      "section": "Verse & chorus (cycle)",
+      "label": "Stop",
+      "bars": "D | %"
+    },
+    {
       "label": "Chorus 2",
-      "repeat": 4
+      "bars": "G D | Em D | G D | Em D | G D | C D | G C | D C | G D | C D | G D | C D | G D | C D"
+    },
+    {
+      "label": "Break",
+      "bars": "D | D G | D C | C G"
     },
     {
       "section": "Verse & chorus (cycle)",
       "label": "Chorus 3 (outro)",
-      "repeat": 2
+      "repeat": 6
+    },
+    {
+      "label": "Ending",
+      "bars": "G"
     }
   ],
-  "form_confidence": "low",
-  "form_note": "Verses and choruses ride one cycle; how many cycles each takes is approximate.",
+  "form_confidence": "medium",
+  "form_note": "Measured on the recording (usable map): the chords change every two beats; the passes with their own bars (the turns into the chorus, the D stop, the break) follow the record, but where each chorus starts inside the repeating cycle is approximate.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU",
-    "note": "Push the and of 2: the up-stroke ties over beat 3."
+    "note": "Push the and of 2: the up-stroke ties over beat 3, where the chord changes."
   },
   "why": "A **pivot-finger economy** drill: G, Cadd9 and Dsus4 share the same 3rd-fret anchor on the top two strings.",
   "hard_change": "None of the changes is hard; the work is **keeping the voicings consistent** — same G grip, same anchor, every time.",
   "theory": "I–V–IV–V in G. Covers move it: Sheryl Crow plays it in D, Rod Stewart in C.",
   "steps": [
     "Changes alone, slowly: G → Cadd9 → Dsus4 → D, anchor fingers never leaving the strings.",
-    "With the strum at 70% (about 66 bpm), pushing the “and” of 2.",
+    "With the strum at 70% (about 67 bpm), two beats a chord, pushing the “and” of 2.",
     "With Cat Stevens's own recording (in G)."
   ],
-  "caveat": "Key and chords agree across three sources, but no full section map was checked — count the cycles from the record.",
+  "caveat": "Key and chords agree across three sources; the section boundaries inside the repeating cycle are approximate.",
   "sources": [
     "https://www.andyguitar.co.uk/videos/first-cut-is-the-deepest-cat-stevens-others",
     "https://www.musicnotes.com/l/LRKhm"
   ],
+  "timing": {
+    "recording": "On the Road to Find Out (2001), 3:04",
+    "tempo": 97.0,
+    "anchors": [[1, 0.82], [2, 3.36], [3, 5.88], [4, 8.36], [5, 10.86], [6, 13.34], [7, 15.84], [8, 18.32], [9, 20.84], [10, 23.32], [11, 25.8], [12, 28.22], [13, 30.82], [14, 33.32], [15, 35.74], [16, 38.18], [17, 40.68], [18, 43.16], [19, 45.66], [20, 48.16], [21, 50.66], [22, 53.14], [23, 55.64], [24, 58.12], [25, 60.62], [26, 63.12], [27, 65.64], [28, 68.14], [29, 70.32], [30, 72.22], [31, 74.42], [32, 76.9], [33, 79.42], [34, 81.9], [35, 84.42], [36, 86.94], [37, 89.48], [38, 92.02], [39, 94.56], [40, 97.1], [41, 99.7], [42, 102.2], [43, 104.68], [44, 107.22], [45, 109.74], [46, 112.28], [47, 114.78], [48, 117.28], [49, 119.78], [50, 122.28], [51, 124.8], [52, 127.32], [53, 129.82], [54, 132.32], [55, 134.82], [56, 137.34], [57, 139.86], [58, 142.38], [59, 145.02], [60, 147.28], [61, 149.18], [62, 151.38], [63, 153.88], [64, 156.42], [65, 158.94], [66, 161.46], [67, 163.96], [68, 166.48], [69, 168.96], [70, 171.5], [71, 174.0], [72, 176.52], [73, 179.0], [74, 181.48]]
+  },
   "recording": {
     "artist": "Cat Stevens",
     "title": "The First Cut Is the Deepest",

@@ -1135,7 +1135,23 @@ PLAY_HTML = """<p class="crumb"><a href="index.html">Play along</a> &middot; <a 
  <summary>Sync to your recording</summary>
  <div id="pl-sync-off"><p class="muted">Load a recording first. The bars of a recording only line up with the chart once the player knows where bar 1 starts and the tempo, or a tapped timing map.</p></div>
  <div id="pl-sync-on" hidden>
-  <p>Timing: <span id="pl-mapsrc"></span> <button type="button" id="pl-reset" hidden>Forget my timing</button></p>
+  <p>Timing: <span id="pl-mapsrc"></span> <button type="button" id="pl-undo" hidden>Undo</button> <button type="button" id="pl-reset" hidden>Forget my timing</button></p>
+  <h3>Check it by ear</h3>
+  <p class="muted small">Turn on the beat click and play the recording: a high click on beat 1 of every bar and quieter clicks on the other beats, placed by the timing. If the high click lands where the record's bars begin, the timing is right. The <strong>Click</strong> button by the play button does the same.</p>
+  <div class="checkrow">
+   <label class="check"><input type="checkbox" id="pl-recclick"> Beat click over the recording</label>
+   <label class="vol">Click volume <input type="range" id="pl-recvol" min="0" max="100" step="5" value="60"></label>
+   <button type="button" id="pl-play2">Play</button>
+  </div>
+  <h3>Fix a bar that is off</h3>
+  <p class="muted small">If the chart (the highlight and the click) is ahead of the record or behind it from some bar on, play or step to that bar and tap a fix. It moves this bar and every bar after it; the bars before stay where they are. Not right? Undo.</p>
+  <p id="pl-fixfrom" class="fixfrom"></p>
+  <div class="fix">
+   <p class="fix-lbl">The chart comes in <strong>too early</strong>:</p>
+   <button type="button" data-fix="1,beat">Later by 1 beat</button><button type="button" data-fix="1,bar">Later by 1 bar</button>
+   <p class="fix-lbl">The chart comes in <strong>too late</strong>:</p>
+   <button type="button" data-fix="-1,beat">Earlier by 1 beat</button><button type="button" data-fix="-1,bar">Earlier by 1 bar</button>
+  </div>
   <h3>Bar 1</h3>
   <p>Starts at <strong id="pl-offset"></strong> <button type="button" id="pl-bar1">Tap: bar 1 starts now</button></p>
   <p class="nudge"><button type="button" data-nudge="-0.5">−0.5 s</button><button type="button" data-nudge="-0.05">−0.05 s</button><button type="button" data-nudge="0.05">+0.05 s</button><button type="button" data-nudge="0.5">+0.5 s</button></p>
@@ -1148,7 +1164,7 @@ PLAY_HTML = """<p class="crumb"><a href="index.html">Play along</a> &middot; <a 
   <p id="pl-tapnext" role="status"></p>
   <p><button type="button" id="pl-tap" class="tap" hidden>Tap</button> <button type="button" id="pl-tapundo" hidden>Undo</button> <button type="button" id="pl-tapdone" hidden>Finish</button> <button type="button" id="pl-tapcancel" hidden>Cancel</button></p>
   <h3>Export</h3>
-  <p class="muted small">To keep a timing map, paste it into the song's data as <code>"timing"</code> (AUTHORING.md). Or paste one here and use it.</p>
+  <p class="muted small">This is the timing in use, your fixes included. To keep it, paste it into the song's data as <code>"timing"</code> (AUTHORING.md). Or paste one here and use it.</p>
   <textarea id="pl-json" rows="3" spellcheck="false" aria-label="Timing map as JSON"></textarea>
   <p><button type="button" id="pl-copy">Copy</button> <button type="button" id="pl-download">Download</button> <button type="button" id="pl-import">Use pasted timing</button></p>
  </div>
@@ -1156,7 +1172,7 @@ PLAY_HTML = """<p class="crumb"><a href="index.html">Play along</a> &middot; <a 
 <details class="panel">
  <summary>Keys and tips</summary>
  <ul class="small">
-  <li><kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> previous / next bar · <kbd>↑</kbd> <kbd>↓</kbd> (or <kbd>Shift</kbd>+arrows) previous / next section · <kbd>L</kbd> loop this section · <kbd>M</kbd> click on/off · <kbd>−</kbd> <kbd>+</kbd> speed.</li>
+  <li><kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> previous / next bar · <kbd>↑</kbd> <kbd>↓</kbd> (or <kbd>Shift</kbd>+arrows) previous / next section · <kbd>L</kbd> loop this section · <kbd>M</kbd> click on/off (with a recording: the beat click) · <kbd>−</kbd> <kbd>+</kbd> speed.</li>
   <li>The strum row is a <strong>suggested</strong> pattern to play along with, not a transcription.</li>
   <li>The screen stays awake while playing where the browser allows it.</li>
  </ul>

@@ -9,7 +9,7 @@
   "confidence": "high",
   "key": "Am",
   "tempo": 138,
-  "feel": "Continuous arpeggio: bass note, then open G / open E / moving B-string note",
+  "feel": "Continuous arpeggio: bass note, open G, open E, moving B-string note",
   "chords": {
     "Am": "Am_open",
     "Asus4": "Asus4_open",
@@ -19,41 +19,63 @@
     "C/E": "C_over_E_open_arp",
     "C": "C_open",
     "Cadd9": "Cadd9_open_x32030",
-    "Cmaj7": "Cmaj7_open"
+    "Cmaj7": "Cmaj7_open",
+    "G": "G_open",
+    "E": "E_open"
   },
   "form": [
     {
       "section": "Intro",
-      "label": "Intro",
       "repeat": 4
+    },
+    {
+      "section": "Em turn",
+      "label": "Em turn"
     },
     {
       "section": "Verse",
       "label": "Verse 1",
-      "repeat": 3
+      "repeat": 2
     },
     {
-      "section": "Instrumental",
-      "label": "Instrumental 1"
+      "section": "Intro",
+      "label": "Interlude 1 (Am)",
+      "repeat": 2
+    },
+    {
+      "section": "Em turn",
+      "label": "Interlude 1 (Em)"
     },
     {
       "section": "Verse",
       "label": "Verse 2",
-      "repeat": 6
+      "repeat": 4
     },
     {
-      "section": "Instrumental",
-      "label": "Instrumental 2",
+      "section": "Intro",
+      "label": "Interlude 2 (Am)",
+      "repeat": 2
+    },
+    {
+      "section": "Em turn",
+      "label": "Interlude 2 (Em)"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3",
       "repeat": 4
     },
     {
       "section": "Outro",
-      "label": "Outro",
-      "repeat": 12
+      "label": "Outro"
+    },
+    {
+      "label": "Outro 2",
+      "bars": "Am | % | % | % | G | % | E | %"
     },
     {
       "label": "Final chord",
-      "bars": "Am"
+      "bars": "Am | %"
     }
   ],
   "print_form": true,
@@ -65,7 +87,8 @@
     },
     {
       "name": "Figure 2 (Em)",
-      "bars": "[1/4] Em | Em7 | C/E | Em"
+      "bars": "[1/4] Em | Em7 | C/E | Em",
+      "note": "Tabs call the third chord “Em6”; with C on the B string it is really C/E."
     },
     {
       "name": "Figure 3 (C)",
@@ -74,27 +97,28 @@
     {
       "name": "Intro",
       "bars": "Am | % | % | %",
+      "repeat": 4,
       "note": "From here on, Am = Figure 1, Em = Figure 2, C = Figure 3."
     },
     {
-      "name": "Verse",
-      "bars": "Am | Em | Am | Am | C | Em",
-      "repeat": 2
+      "name": "Em turn",
+      "bars": "Em | % | % | %",
+      "note": "After the intro; between verses, after 8 bars of Am."
     },
     {
-      "name": "Instrumental",
-      "bars": "C | C | Am | Am",
-      "repeat": 2
+      "name": "Verse",
+      "bars": "Am | % | % | % | C | % | Em | %",
+      "repeat": 2,
+      "note": "Verse 1 ×2; verses 2 and 3 ×4."
     },
     {
       "name": "Outro",
-      "bars": "C | Em | Am",
-      "repeat": 2,
-      "note": "Then a final Am figure."
+      "bars": "Am | % | % | % | G | % | Em | E",
+      "note": "Then again ending G | % | E | %, and a held Am."
     }
   ],
-  "form_confidence": "low",
-  "form_note": "Pass counts are approximate (the record has three verses); follow the record.",
+  "form_confidence": "high",
+  "form_note": "Measured on The Bends recording: intro 16 bars of Am and 4 of the Em figure; each verse line is 8 bars (Am ×4, C ×2, Em ×2); an Am–Em interlude after verses 1 and 2; the outro twice and a held Am. The outro's G may be the C figure over a G bass; check by ear. The record is about a third of a semitone flat.",
   "strum": {
     "style": "arpeggio",
     "note": "Continuous eighth-note arpeggio: bass note, open G, open E, then the moving B-string note."
@@ -104,17 +128,18 @@
   "theory": "i–v–III (Am–Em–C), Aeolian. Every change inside a figure is a suspension (4–3, 2–1).",
   "steps": [
     "Changes alone, slowly: each figure as four block chords, then arpeggiated.",
-    "With the rhythm at 70% (about 96 bpm), eighth-note arpeggio.",
-    "With the record."
-  ],
-  "tips": [
-    "Tabs call the third Em-figure chord “Em6”; with C on the B string it is really C/E. Corrected here."
+    "At 70% (about 96 bpm), then with the record."
   ],
   "sources": [
     "https://www.guitartabs.cc/tabs/r/radiohead/street_spirit_tab_ver_2.html",
     "https://guitartabsexplorer.com/radiohead/street-spirit-fade-out-crd",
     "https://songbpm.com/@radiohead/street-spirit-fade-out"
   ],
+  "timing": {
+    "recording": "The Bends (1995), 4:13",
+    "tempo": 138.1,
+    "anchors": [[1, 0.44], [2, 2.2], [3, 3.94], [4, 5.66], [5, 7.4], [6, 9.14], [7, 10.88], [8, 12.62], [9, 14.38], [10, 16.1], [11, 17.84], [12, 19.58], [13, 21.32], [14, 23.08], [15, 24.78], [16, 26.54], [17, 28.28], [18, 30.0], [19, 31.74], [20, 33.5], [21, 35.24], [22, 36.98], [23, 38.68], [24, 40.38], [25, 42.16], [26, 43.92], [27, 45.66], [28, 47.38], [29, 49.06], [30, 50.78], [31, 52.56], [32, 54.32], [33, 56.06], [34, 57.82], [35, 59.5], [36, 61.2], [37, 62.94], [38, 64.68], [39, 66.4], [40, 68.14], [41, 69.92], [42, 71.66], [43, 73.38], [44, 75.08], [45, 76.82], [46, 78.58], [47, 80.3], [48, 82.04], [49, 83.78], [50, 85.5], [51, 87.22], [52, 88.98], [53, 90.7], [54, 92.46], [55, 94.2], [56, 95.92], [57, 97.66], [58, 99.4], [59, 101.16], [60, 102.86], [61, 104.62], [62, 106.36], [63, 108.08], [64, 109.82], [65, 111.56], [66, 113.3], [67, 115.04], [68, 116.8], [69, 118.56], [70, 120.34], [71, 122.06], [72, 123.8], [73, 125.54], [74, 127.28], [75, 129.0], [76, 130.76], [77, 132.48], [78, 134.24], [79, 135.96], [80, 137.7], [81, 139.42], [82, 141.16], [83, 142.9], [84, 144.64], [85, 146.38], [86, 148.1], [87, 149.84], [88, 151.58], [89, 153.3], [90, 155.06], [91, 156.8], [92, 158.54], [93, 160.26], [94, 162.0], [95, 163.74], [96, 165.48], [97, 167.22], [98, 168.96], [99, 170.7], [100, 172.44], [101, 174.16], [102, 175.9], [103, 177.62], [104, 179.38], [105, 181.12], [106, 182.86], [107, 184.58], [108, 186.32], [109, 188.06], [110, 189.8], [111, 191.54], [112, 193.26], [113, 195.0], [114, 196.76], [115, 198.48], [116, 200.2], [117, 201.96], [118, 203.7], [119, 205.42], [120, 207.16], [121, 208.9], [122, 210.66], [123, 212.38], [124, 214.12], [125, 215.84], [126, 217.58], [127, 219.32], [128, 221.06], [129, 222.78], [130, 224.54], [131, 226.26], [132, 228.0], [133, 229.74], [134, 231.48], [135, 233.22], [136, 234.96], [137, 236.7], [138, 238.46], [139, 240.2], [140, 241.92], [141, 243.68], [142, 245.42], [143, 247.14]]
+  },
   "recording": {
     "artist": "Radiohead",
     "title": "Street Spirit (Fade Out)",
