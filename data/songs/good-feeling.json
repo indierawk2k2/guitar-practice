@@ -94,5 +94,12 @@
   "caveat": "Only the verse line is confirmed (two sources, neither fetched in full); work out the rest of the map by ear.",
   "sources": [
     "https://yousician.com/chords/good-feeling/61ea31151f280a3302ef9ee4"
-  ]
+  ],
+  "recording": {
+    "artist": "Violent Femmes",
+    "title": "Good Feeling",
+    "album": "Violent Femmes",
+    "duration": 232.4,
+    "file": "Violent Femmes - Good Feeling.mp3"
+  }
 }

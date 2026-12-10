@@ -48,53 +48,52 @@
   ],
   "form": [
     {
-      "label": "Intro",
-      "bars": "A | % | % | %"
-    },
-    {
-      "section": "Section A (the verse)",
-      "label": "Verse 1"
-    },
-    {
-      "section": "Section B (the turn)",
-      "label": "Turn 1",
+      "label": "Verse 1",
+      "bars": "A | A Asus4 | Dmaj9/F# | Dmaj9/F# E | Dsus2 | A | Dsus2 | %",
       "repeat": 2
     },
     {
-      "section": "Section A (the verse)",
-      "label": "Verse 2"
+      "label": "Turn 1",
+      "bars": "Bm7(add11) | % | A | %",
+      "repeat": 2
     },
     {
-      "section": "Section B (the turn)",
+      "label": "Verse 2",
+      "bars": "A | A Asus4 | Dmaj9/F# | Dmaj9/F# E | Dsus2 | A | Dsus2 | %",
+      "repeat": 2
+    },
+    {
       "label": "Turn 2",
-      "repeat": 4
+      "bars": "Bm7(add11) | % | A | %",
+      "repeat": 2
     },
     {
-      "section": "Section A (the verse)",
-      "label": "Verse 3"
+      "label": "Verse 3",
+      "bars": "A | A Asus4 | Dmaj9/F# | Dmaj9/F# E | Dsus2 | A | Dsus2 | %",
+      "repeat": 2
     },
     {
-      "section": "Section B (the turn)",
       "label": "Turn 3",
-      "repeat": 4
+      "bars": "Bm7(add11) | % | A | %",
+      "repeat": 2
     },
     {
-      "section": "Section B (the turn)",
       "label": "Bridge",
-      "repeat": 3
+      "bars": "Bm7(add11) | % | A | %",
+      "repeat": 2
     },
     {
-      "section": "Outro",
       "label": "Outro",
+      "bars": "Bm7(add11) | % | A | %",
       "repeat": 2
     },
     {
       "label": "Ending",
-      "bars": "A | %"
+      "bars": "A"
     }
   ],
-  "form_confidence": "medium",
-  "form_note": "The order (verse and turn three times, the bridge, the outro) is the record's; the intro length and the passes of each turn and of the outro are by ear and the record runs a little longer, so tap it along in the sync panel.",
+  "form_confidence": "high",
+  "form_note": "Running order checked against The Bends recording: each verse is an eight-bar pattern played twice (A, A then Asus4, the F♯ chord, the F♯ chord then E, then Dsus2, A, Dsus2, Dsus2: the record holds the A and F♯ chords half as long as the printed Section A), each turn holds Bm7(add11) and A two bars each, and after verse 3 the turn runs six more times, quietly, ending on A. The printed Outro (A F♯m D A) is not on this recording.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU",
@@ -112,5 +111,17 @@
   "sources": [
     "https://www.guitartabsexplorer.com/radiohead/fake-plastic-trees-crd",
     "https://www.guitartabs.cc/tabs/r/radiohead/fake_plastic_trees_crd.html"
-  ]
+  ],
+  "timing": {
+    "recording": "The Bends (1995), 4:51",
+    "tempo": 73.7,
+    "anchors": [[1, 0.33], [2, 3.53], [3, 6.85], [4, 10.08], [5, 13.33], [6, 16.6], [7, 19.83], [8, 23.13], [9, 26.4], [10, 29.65], [11, 32.95], [12, 36.2], [13, 39.45], [14, 42.72], [15, 46.0], [16, 49.3], [17, 52.5], [18, 55.8], [19, 59.07], [20, 62.3], [21, 65.55], [22, 68.85], [23, 72.14], [24, 75.4], [25, 78.65], [26, 81.9], [27, 85.17], [28, 88.38], [29, 91.7], [30, 94.95], [31, 98.17], [32, 101.45], [33, 104.75], [34, 108.0], [35, 111.25], [36, 114.5], [37, 117.77], [38, 121.07], [39, 124.32], [40, 127.57], [41, 130.8], [42, 134.12], [43, 137.32], [44, 140.62], [45, 143.85], [46, 147.12], [47, 150.4], [48, 153.67], [49, 156.9], [50, 160.17], [51, 163.47], [52, 166.67], [53, 169.92], [54, 173.22], [55, 176.49], [56, 179.75], [57, 182.97], [58, 186.27], [59, 189.52], [60, 192.8], [61, 196.07], [62, 199.34], [63, 202.59], [64, 205.91], [65, 209.12], [66, 212.42], [67, 215.67], [68, 218.94], [69, 222.19], [70, 225.47], [71, 228.72], [72, 232.01], [73, 235.26], [74, 238.42], [75, 241.74], [76, 244.99], [77, 248.29], [78, 251.56], [80, 257.3], [81, 260.55], [82, 263.8], [83, 267.08], [84, 270.33], [85, 273.6], [86, 276.85], [87, 280.15], [88, 283.45], [89, 286.77], [90, 290.06]]
+  },
+  "recording": {
+    "artist": "Radiohead",
+    "title": "Fake Plastic Trees",
+    "album": "The Bends",
+    "duration": 290.6,
+    "file": "Radiohead - Fake Plastic Trees.mp3"
+  }
 }

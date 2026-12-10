@@ -106,5 +106,12 @@
   "sources": [
     "https://www.guitartabsexplorer.com/smith-elliott/needle-in-the-hay-crd",
     "https://www.hooktheory.com/theorytab/view/elliott-smith/needle-in-the-hay"
-  ]
+  ],
+  "recording": {
+    "artist": "Elliott Smith",
+    "title": "Needle in the Hay",
+    "album": "Elliott Smith",
+    "duration": 256.6,
+    "file": "Elliott Smith - Needle in the Hay.mp3"
+  }
 }

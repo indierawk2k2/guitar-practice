@@ -105,5 +105,12 @@
     "https://recmusicbeatles.com/public/files/awp/dp.html",
     "https://laurenbateman.com/?p=3916",
     "https://www.ethanhein.com/wp/2020/dear-prudence/"
-  ]
+  ],
+  "recording": {
+    "artist": "The Beatles",
+    "title": "Dear Prudence",
+    "album": "The Beatles [White Album] Disc 1",
+    "duration": 235.8,
+    "file": "The Beatles - Dear Prudence.mp3"
+  }
 }

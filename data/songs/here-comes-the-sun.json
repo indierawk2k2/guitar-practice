@@ -41,7 +41,8 @@
     },
     {
       "section": "Refrain",
-      "label": "Refrain 1"
+      "label": "Refrain 1",
+      "bars": "D | D | G | E7 | D | Em7/G . D/F# Em | D A7"
     },
     {
       "section": "Intro / Verse",
@@ -73,15 +74,17 @@
     },
     {
       "section": "Refrain",
-      "label": "Refrain 4"
+      "label": "Refrain 4",
+      "bars": "D | D | G | E7 | D | Em7/G . D/F# Em | D A7"
     },
     {
       "section": "Refrain",
-      "label": "Refrain 5"
+      "label": "Refrain 5",
+      "bars": "D | D | G | E7 | D | Em7/G . D/F# Em | D A7"
     },
     {
       "label": "Outro",
-      "bars": "[11/8=3+3+3+2] F . . C . . G . . D . | [4/4] D"
+      "bars": "D | Em7/G . D/F# Em | [7/8=2+2+3] A7 | [11/8=3+3+3+2] F . . C . . G . . D . | [4/4] D"
     }
   ],
   "print_form": true,
@@ -109,7 +112,7 @@
     }
   ],
   "form_confidence": "high",
-  "form_note": "The two-bar outro (the bridge figure once more, then D) is by ear.",
+  "form_note": "Checked against the Abbey Road recording (and a play-along lesson agrees): each refrain is seven bars (D D G E7 D and the two-bar turnaround); only refrains 2 and 3 add the D bar and the 7/8 A7 bar. The outro is D, the turnaround, a 7/8 bar of A7, the bridge figure once and D.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU",
@@ -130,5 +133,17 @@
   "sources": [
     "https://recmusicbeatles.com/public/files/awp/hcts.html",
     "https://pickuptheguitar.com/here-comes-the-sun-chords"
-  ]
+  ],
+  "timing": {
+    "recording": "Abbey Road (1969), 3:06",
+    "tempo": 129.3,
+    "anchors": [[1, 0.23], [2, 1.86], [3, 3.72], [4, 5.57], [5, 7.41], [6, 9.26], [7, 11.1], [8, 12.93], [9, 14.79], [10, 16.65], [11, 18.48], [12, 20.29], [13, 22.15], [14, 23.94], [15, 25.77], [16, 27.59], [17, 29.49], [18, 31.35], [19, 33.2], [20, 35.06], [21, 36.94], [22, 38.82], [23, 40.68], [24, 42.56], [25, 44.44], [26, 46.3], [27, 48.18], [28, 50.04], [29, 51.9], [30, 53.75], [31, 55.64], [32, 57.49], [33, 59.33], [34, 61.18], [35, 63.07], [36, 64.92], [37, 66.8], [38, 68.68], [39, 70.57], [40, 72.45], [41, 74.33], [42, 76.23], [43, 78.09], [44, 79.97], [45, 81.85], [46, 83.71], [47, 85.57], [48, 87.4], [49, 89.3], [50, 90.91], [51, 93.39], [52, 95.2], [53, 96.78], [54, 99.29], [55, 101.12], [56, 102.7], [57, 105.19], [58, 107.02], [59, 108.55], [60, 111.08], [61, 112.9], [62, 114.45], [63, 116.96], [64, 118.79], [65, 120.33], [66, 122.81], [67, 124.64], [68, 126.48], [69, 128.27], [70, 130.08], [71, 131.91], [72, 133.82], [73, 135.67], [74, 137.53], [75, 139.39], [76, 141.27], [77, 143.13], [78, 145.01], [79, 146.87], [80, 148.77], [81, 150.63], [82, 152.51], [83, 154.37], [84, 156.25], [85, 158.1], [86, 159.89], [87, 161.8], [88, 163.65], [89, 165.51], [90, 167.39], [91, 169.25], [92, 171.13], [93, 172.94], [94, 174.82], [95, 176.94], [96, 178.54], [97, 181.42], [98, 183.28]]
+  },
+  "recording": {
+    "artist": "The Beatles",
+    "title": "Here Comes the Sun",
+    "album": "Abbey Road",
+    "duration": 185.8,
+    "file": "The Beatles - Here Comes the Sun.mp3"
+  }
 }

@@ -740,6 +740,10 @@ body.play main { max-width: 46rem; }
 .rec-rows .rf { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; font-size: .92rem; }
 .rec-rows select { font: inherit; min-height: 40px; max-width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; }
 .rec-has { font-size: .75rem; color: var(--accent); font-weight: 600; }
+.rec-has.no { color: var(--muted); font-weight: 400; }
+.rec-file code, .rec-missing code { overflow-wrap: anywhere; }
+.rec-missing summary { cursor: pointer; }
+.rec-where { margin: .4rem 0 0; overflow-wrap: anywhere; }
 @media (min-width: 640px) {
   .player .dgm, .player .dgm .dg { flex-basis: 10rem; max-width: 10rem; }
   .player .ch { font-size: 1.25rem; }

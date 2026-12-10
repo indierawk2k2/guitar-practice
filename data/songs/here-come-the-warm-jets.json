@@ -8,7 +8,7 @@
   "mix": true,
   "confidence": "medium",
   "key": "Eb",
-  "play_tempo": 140,
+  "play_tempo": 131,
   "detune": 1,
   "feel": "Layered, repeating electric guitars (instrumental), about 4 minutes",
   "chords": {
@@ -77,5 +77,12 @@
   "caveat": "Only one tab states the tuning; the progression agrees across both sources.",
   "sources": [
     "https://www.guitartabs.cc/tabs/b/brian_eno/here_come_the_warm_jets_tab.html"
-  ]
+  ],
+  "recording": {
+    "artist": "Brian Eno",
+    "title": "Here Come the Warm Jets",
+    "album": "Here Come the Warm Jets",
+    "duration": 244.8,
+    "file": "Brian Eno - Here Come the Warm Jets.mp3"
+  }
 }

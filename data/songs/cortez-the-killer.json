@@ -83,5 +83,12 @@
   "sources": [
     "https://www.guitartabsexplorer.com/young-neil/cortez-the-killer-crd",
     "https://www.hooktheory.com/theorytab/view/neil-young/cortez-the-killer"
-  ]
+  ],
+  "recording": {
+    "artist": "Neil Young & Crazy Horse",
+    "title": "Cortez the Killer",
+    "album": "Zuma",
+    "duration": 451.3,
+    "file": "Neil Young & Crazy Horse - Cortez the Killer.mp3"
+  }
 }

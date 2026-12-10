@@ -68,7 +68,7 @@
     {
       "section": "Outro",
       "label": "Outro",
-      "repeat": 6
+      "repeat": 7
     },
     {
       "label": "Ending",
@@ -76,7 +76,7 @@
     }
   ],
   "form_confidence": "medium",
-  "form_note": "Outro repeats and the final Am are approximate; follow the record.",
+  "form_note": "Checked against the OK Computer recording: the outro figure runs seven times; the final Am bars are under the feedback, so follow the record there.",
   "strum": {
     "unit": 8,
     "pattern": "D-D-D-DU",
@@ -93,5 +93,17 @@
   "sources": [
     "https://www.heartwoodguitar.com/chords/radiohead-karma-police/?print=1",
     "https://hooktheory.com/theorytab/view/radiohead/karma-police"
-  ]
+  ],
+  "timing": {
+    "recording": "OK Computer (1997), 4:22",
+    "tempo": 75.0,
+    "anchors": [[1, 0.12], [2, 3.41], [3, 6.69], [4, 10.03], [5, 13.28], [6, 16.6], [7, 19.9], [8, 23.2], [9, 26.49], [10, 29.72], [11, 32.95], [12, 36.15], [13, 39.36], [14, 42.59], [15, 45.86], [16, 49.11], [17, 52.31], [18, 55.54], [19, 58.75], [20, 61.93], [21, 65.13], [22, 68.34], [23, 71.61], [24, 74.84], [25, 78.04], [26, 81.22], [27, 84.38], [28, 87.52], [29, 90.72], [30, 93.86], [31, 97.01], [32, 100.15], [33, 103.28], [34, 106.46], [35, 109.67], [36, 112.85], [37, 116.03], [38, 119.21], [39, 122.42], [40, 125.6], [41, 128.75], [42, 131.91], [43, 135.12], [44, 138.34], [45, 141.6], [46, 144.73], [47, 147.98], [48, 151.07], [49, 154.13], [50, 157.27], [51, 160.45], [52, 163.63], [53, 166.86], [54, 170.02], [55, 173.17], [56, 176.38], [57, 179.56], [58, 182.74], [59, 185.9], [60, 189.1], [61, 192.28], [62, 195.47], [63, 198.65], [64, 201.83], [65, 205.01], [66, 208.19], [67, 211.37], [68, 214.58], [69, 217.76], [70, 220.94], [71, 224.1], [72, 227.3], [73, 230.48], [74, 233.66], [75, 236.84], [76, 240.02], [77, 243.23], [78, 246.43], [79, 249.59], [80, 252.89], [81, 256.12]]
+  },
+  "recording": {
+    "artist": "Radiohead",
+    "title": "Karma Police",
+    "album": "OK Computer",
+    "duration": 261.7,
+    "file": "Radiohead - Karma Police.mp3"
+  }
 }

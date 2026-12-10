@@ -8,8 +8,8 @@
   "mix": true,
   "confidence": "high",
   "key": "G",
-  "play_tempo": 70,
-  "feel": "Slow ballad, about 70 bpm (estimate); sparse quarter-note strum or thumb-and-fingers pluck",
+  "play_tempo": 66,
+  "feel": "Slow ballad, about 66 bpm (measured on the record); sparse quarter-note strum or thumb-and-fingers pluck",
   "chords": {
     "G": "G_open",
     "C": "C_open",
@@ -96,5 +96,12 @@
   ],
   "sources": [
     "https://www.guitartabsexplorer.com/magnetic-fields/the-book-of-love-crd"
-  ]
+  ],
+  "recording": {
+    "artist": "The Magnetic Fields",
+    "title": "The Book of Love",
+    "album": "69 Love Songs",
+    "duration": 160.3,
+    "file": "The Magnetic Fields - The Book of Love.mp3"
+  }
 }

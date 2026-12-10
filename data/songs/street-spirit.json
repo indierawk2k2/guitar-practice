@@ -114,5 +114,12 @@
     "https://www.guitartabs.cc/tabs/r/radiohead/street_spirit_tab_ver_2.html",
     "https://guitartabsexplorer.com/radiohead/street-spirit-fade-out-crd",
     "https://songbpm.com/@radiohead/street-spirit-fade-out"
-  ]
+  ],
+  "recording": {
+    "artist": "Radiohead",
+    "title": "Street Spirit (Fade Out)",
+    "album": "The Bends",
+    "duration": 252.6,
+    "file": "Radiohead - Street Spirit (Fade Out).mp3"
+  }
 }

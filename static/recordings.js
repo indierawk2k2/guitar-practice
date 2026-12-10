@@ -1,7 +1,9 @@
 /* GuitarPractice "Add my recordings" (the Play along index page). Plain JavaScript, no dependencies.
  *
- * Pick (or drop) many audio files or a whole folder at once; each file is matched to a song by its tags (ID3v2
- * title/artist in MP3s) or its file name ("07 Fake Plastic Trees.m4a"), the match list can be fixed by hand, and
+ * Pick (or drop) many audio files or a whole folder at once; each file is matched to a song first by its exact expected
+ * file name (the song's `recording.file`, e.g. "Radiohead - Fake Plastic Trees.mp3", as staged in the recordings
+ * folder named in data/site.json), then by its tags (ID3v2 title/artist in MP3s) or a looser reading of its file name
+ * ("07 Fake Plastic Trees.m4a"). The match list can be fixed by hand, and
  * the files are stored in this browser's IndexedDB ("gp-play" / "recordings", keyed by song id — the same store
  * the player reads). Nothing is uploaded: the files never leave the device.
  */
@@ -9,7 +11,7 @@
   'use strict';
   var dataEl = document.getElementById('rec-data');
   if (!dataEl) return;
-  var SONGS = JSON.parse(dataEl.textContent);  // [{id, title, artist, level}]
+  var SONGS = JSON.parse(dataEl.textContent);  // [{id, title, artist, level, file}]
   var $ = function (id) { return document.getElementById(id); };
   var AUDIO_EXT = /\.(mp3|m4a|aac|mp4|wav|aif|aiff|flac|ogg|oga|opus|webm|caf|alac)$/i;
   var pending = [];  // [{file, title, artist, match: song id or '', how}]
@@ -69,6 +71,10 @@
     });
     return best;
   }
+  // exact expected file names (case and Unicode form ignored: macOS hands over decomposed accents)
+  function fileKey(name) { return String(name || '').normalize('NFC').toLowerCase().trim(); }
+  var BY_FILE = {};
+  SONGS.forEach(function (s) { if (s.file) BY_FILE[fileKey(s.file)] = s.id; });
   function stripName(name) { return name.replace(/\.[^.]+$/, '').replace(/^\s*(\d{1,2}[-.]?)?\d{1,3}[\s._-]+/, ''); }
 
   // ID3v2 title/artist (MP3): read the first 128 KB only
@@ -122,6 +128,8 @@
     if (!files.length) { msg('No audio files there (MP3, M4A/AAC, WAV, AIFF, FLAC, Ogg).'); return; }
     msg('Reading ' + files.length + ' file' + (files.length === 1 ? '' : 's') + '…');
     Promise.all(files.map(function (f) {
+      var exact = BY_FILE[fileKey(f.name)];
+      if (exact) return Promise.resolve({file: f, match: exact, how: 'exact file name'});
       return readTags(f).then(function (tags) {
         var byTag = tags ? score(tags.title, tags.artist) : {s: 0};
         var byName = score(stripName(f.name), '');
@@ -132,13 +140,20 @@
       var seen = {};
       pending.forEach(function (r) { seen[r.file.name + r.file.size] = 1; });
       rows.forEach(function (r) { if (!seen[r.file.name + r.file.size]) pending.push(r); });
-      // keep songs to one file each: the first match wins, later ones are set to skip
+      // keep songs to one file each: exact file-name matches first, then the first other match; the rest skip
       var taken = {};
-      pending.forEach(function (r) { if (r.match) { if (taken[r.match]) { r.match = ''; r.how = 'duplicate'; } else taken[r.match] = 1; } });
+      pending.forEach(function (r) { if (r.how === 'exact file name') taken[r.match] = 1; });
+      pending.forEach(function (r) {
+        if (r.match && r.how !== 'exact file name') { if (taken[r.match]) { r.match = ''; r.how = 'duplicate'; } else taken[r.match] = 1; }
+      });
       pending.sort(function (a, b) { return (a.match ? 0 : 1) - (b.match ? 0 : 1) || a.file.name.localeCompare(b.file.name); });
       drawPending();
       var n = pending.filter(function (r) { return r.match; }).length;
-      msg(n + ' of ' + pending.length + ' files matched to a song. Check the list, then save.');
+      var exact = pending.filter(function (r) { return r.how === 'exact file name'; }).length;
+      var notThere = SONGS.filter(function (s) { return s.file && !taken[s.id]; });
+      msg(n + ' of ' + pending.length + ' files matched to a song (' + exact + ' by exact file name). ' +
+        (notThere.length ? notThere.length + ' song' + (notThere.length === 1 ? ' has' : 's have') + ' no file in this choice: ' +
+          notThere.map(function (s) { return s.file; }).join(', ') + '. ' : 'Every song has a file. ') + 'Check the list, then save.');
     });
   }
 
@@ -166,14 +181,27 @@
   function drawStored() {
     return listStored().then(function (st) {
       var total = 0, have = 0;
+      var missing = [];
       SONGS.forEach(function (s) {
         var cell = document.querySelector('[data-rec="' + s.id + '"]');
         var r = st[s.id];
-        if (r) { total += r.size; have++; }
-        if (cell) { cell.textContent = r ? 'Recording on this device' : ''; cell.title = r ? r.name : ''; }
+        if (r) { total += r.size; have++; } else missing.push(s);
+        if (cell) {
+          cell.textContent = r ? 'Recording on this device' : 'No recording yet';
+          cell.className = 'rec-has ' + (r ? 'yes' : 'no');
+          cell.title = r ? r.name : (s.file ? 'Expected file: ' + s.file : '');
+        }
       });
-      $('rec-have').textContent = have ? have + ' of ' + SONGS.length + ' songs have a recording on this device (' + mb(total) + ').'
-        : 'No recordings on this device yet: every player runs in metronome mode.';
+      var box = $('rec-missing-box');
+      if (box) {
+        box.hidden = !have || !missing.length;
+        $('rec-missing-sum').textContent = missing.length + ' of ' + SONGS.length + ' songs have no recording on this device yet';
+        $('rec-missing').innerHTML = missing.map(function (s) {
+          return '<li>' + esc(s.title) + ' — ' + esc(s.artist) + (s.file ? ' <span class="muted">(<code>' + esc(s.file) + '</code>)</span>' : '') + '</li>';
+        }).join('');
+      }
+      $('rec-have').textContent = have ? have + ' of ' + SONGS.length + ' songs have a recording on this device (' + mb(total) + ')' +
+        (have === SONGS.length ? ': all loaded.' : '.') : 'No recordings on this device yet: every player runs in metronome mode.';
       $('rec-clear').hidden = !have;
       if (navigator.storage && navigator.storage.estimate) {
         navigator.storage.estimate().then(function (e) {
@@ -232,5 +260,6 @@
     } else if (dt && dt.files) addFiles(Array.prototype.slice.call(dt.files));
   });
   drawStored();
-  window.GPRecordings = {addFiles: addFiles, pending: function () { return pending; }, save: save, score: score, norm: norm};
+  window.GPRecordings = {addFiles: addFiles, pending: function () { return pending; }, save: save, score: score, norm: norm,
+                         byFile: function (name) { return BY_FILE[fileKey(name)] || ''; }};
 })();

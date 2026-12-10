@@ -8,8 +8,8 @@
   "mix": true,
   "confidence": "medium",
   "key": "G",
-  "play_tempo": 120,
-  "feel": "Driving eighths, about 120 bpm (estimate)",
+  "play_tempo": 74,
+  "feel": "Driving eighths, about 74 bpm with two chords a bar (measured on the Fall recording)",
   "chords": {
     "G": "G_open",
     "D": "D_open",
@@ -108,9 +108,16 @@
     "With the rhythm at 70% (about 84 bpm), driving eighths.",
     "With the record (Kinks in G; check the Fall cover against your mix copy)."
   ],
-  "caveat": "Chords are the Kinks original in G; the Fall cover's key is unverified — if it doesn't match your mix, move the shapes.",
+  "caveat": "Chords are the Kinks original in G. The Fall's cover (the one in your mix) is also in G, but its sections run differently: follow the record.",
   "sources": [
     "https://www.guitartabsexplorer.com/kinks/victoria-crd",
     "https://www.kindakinks.net/discography/showsong.php?chord=422"
-  ]
+  ],
+  "recording": {
+    "artist": "The Fall",
+    "title": "Victoria",
+    "album": "458489 A-Sides",
+    "duration": 165.8,
+    "file": "The Fall - Victoria.mp3"
+  }
 }

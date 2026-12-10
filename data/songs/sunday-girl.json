@@ -8,8 +8,8 @@
   "mix": true,
   "confidence": "medium",
   "key": "D",
-  "play_tempo": 126,
-  "feel": "Bright eighth-note pop strum, about 126 bpm (estimate); modulates up to E",
+  "play_tempo": 146,
+  "feel": "Bright eighth-note pop strum, about 146 bpm (measured on the record); modulates up to E",
   "chords": {
     "D": "D_open",
     "A7": "A7_open",
@@ -114,5 +114,12 @@
   "sources": [
     "https://www.guitartabsexplorer.com/blondie/sunday-girl-(Ver2)-chords",
     "https://www.guitartabs.cc/tabs/b/blondie/sunday_girl_crd.html"
-  ]
+  ],
+  "recording": {
+    "artist": "Blondie",
+    "title": "Sunday Girl",
+    "album": "Parallel Lines",
+    "duration": 179.5,
+    "file": "Blondie - Sunday Girl.mp3"
+  }
 }

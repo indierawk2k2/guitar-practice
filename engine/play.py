@@ -281,8 +281,9 @@ def normalize(s, raw, rep, check_fields, parse_bars):
         if not check_fields(item, "form_item", fw, rep):
             ok = False
             continue
-        if ("section" in item) == ("bars" in item):
-            rep.error(fw, "give either \"section\" (a section name) or \"bars\" (an ending the chart doesn't draw), not both")
+        if "section" not in item and "bars" not in item:
+            rep.error(fw, "give \"section\" (a section name), \"bars\" (an ending the chart doesn't draw), or both "
+                          "(a pass of that section that plays differently on the record)")
             ok = False
             continue
         rpt = item.get("repeat")
@@ -299,6 +300,14 @@ def normalize(s, raw, rep, check_fields, parse_bars):
                 continue
             bars, rpt = sec["bars"], rpt or sec["repeat"]
             strum = sec_strum.get(sec["name"], song_strum)
+            if "bars" in item:  # this pass of the section plays differently on the record (shorter, varied)
+                bars = parse_bars(item["bars"])
+                if not bars or not check_bar_tokens(bars, raw["chords"], fw, rep):
+                    if not bars:
+                        rep.error(fw, "has no bars")
+                    ok = False
+                    continue
+                rpt = item.get("repeat") or 1
         else:
             if "label" not in item:
                 rep.error(fw, "an occurrence with its own bars needs a label")
@@ -338,6 +347,7 @@ def normalize(s, raw, rep, check_fields, parse_bars):
     s["occurrences"] = occs
     s["form_print"] = [o["section"] for o in occs if o["section"]] if raw.get("print_form") else []
     s["strum"] = song_strum
+    s["recording"] = check_recording(raw.get("recording"), where, rep, check_fields)
     if not ok:
         return None
 
@@ -379,6 +389,28 @@ def normalize(s, raw, rep, check_fields, parse_bars):
             return None
         s["play"]["timing"] = {"anchors": anchors, "tempo": t_tempo, "recording": tm.get("recording", "")}
     return s
+
+
+AUDIO_FILE_RE = re.compile(r"^[^/\\:*?\"<>|]+\.(mp3|m4a|aac|mp4|wav|aiff?|flac|ogg|oga|opus|webm)$", re.I)
+
+
+def check_recording(rec, where, rep, check_fields):
+    """`recording`: the recording the player is expected to have — facts only, and the file name to look for in the
+    recordings folder (data/site.json). Returns the normalised dict or None."""
+    if rec is None:
+        return None
+    rw = where + " recording"
+    if not check_fields(rec, "recording", rw, rep):
+        return None
+    ok = True
+    d = rec["duration"]
+    if not isinstance(d, (int, float)) or isinstance(d, bool) or not 10 <= d <= 3600:
+        rep.error(rw, "duration must be the length in seconds (10-3600), e.g. 290.6")
+        ok = False
+    if not AUDIO_FILE_RE.match(rec["file"]):
+        rep.error(rw, "file must be a bare audio file name (no folders), e.g. \"Radiohead - Fake Plastic Trees.mp3\"")
+        ok = False
+    return dict(rec) if ok else None
 
 
 def expand(s, occs, tempo):

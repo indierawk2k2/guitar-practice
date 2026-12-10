@@ -109,5 +109,12 @@
   "sources": [
     "https://www.heartwoodguitar.com/chords/zombies-the-shes-not-there/?print=1",
     "https://hooktheory.com/theorytab/view/the-zombies/shes-not-there"
-  ]
+  ],
+  "recording": {
+    "artist": "The Zombies",
+    "title": "She's Not There",
+    "album": "Zombie Heaven Disc 1",
+    "duration": 146.4,
+    "file": "The Zombies - She's Not There.mp3"
+  }
 }

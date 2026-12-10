@@ -97,5 +97,12 @@
   "sources": [
     "https://www.hakwright.co.uk/music/tab/cinnamon.txt",
     "https://en.wikipedia.org/wiki/Cinnamon_Girl"
-  ]
+  ],
+  "recording": {
+    "artist": "Neil Young with Crazy Horse",
+    "title": "Cinnamon Girl",
+    "album": "Everybody Knows This Is Nowhere",
+    "duration": 180.3,
+    "file": "Neil Young with Crazy Horse - Cinnamon Girl.mp3"
+  }
 }

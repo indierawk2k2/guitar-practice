@@ -72,41 +72,45 @@
     },
     {
       "label": "Outro",
-      "bars": "F | Eb G | C"
+      "bars": "A | F . Eb G | C"
     }
   ],
   "print_form": true,
   "sections": [
     {
       "name": "Intro",
-      "bars": "F | Eb G | C"
+      "bars": "F . Eb G",
+      "note": "The F–E♭–G turnaround in one bar: F two beats, E♭ and G one each."
     },
     {
       "name": "Verse",
-      "bars": "C | % | Cmaj7 | % | C7 | % | F | % | D | % | G | %",
-      "note": "Commonly played one chord per bar: C Cmaj7 C7 F D G."
+      "bars": "C | Cmaj7 | C7 | F | D | G"
     },
     {
       "name": "Refrain",
-      "bars": "Am | Am(maj7)/G# | Am/G | D9/F# | F Eb G | C",
-      "note": "Bar 5 holds three chords (rhythm approximate)."
+      "bars": "Am Am(maj7)/G# | Am/G D9/F# | F . Eb G",
+      "note": "Two chords a bar. Bar 3 is the turnaround: F for two beats, then E♭ and G one beat each."
     },
     {
       "name": "Bridge",
-      "bars": "A | C#m/G# | F#m | A/E | D | G | A",
-      "note": "Led in by F E♭ G."
+      "bars": "A | A C#m/G# | F#m A/E | D G | A",
+      "note": "Led in by F E♭ G. Two chords a bar; the first time, A is held a bar before the change."
     },
     {
       "name": "Bridge, 2nd time",
-      "bars": "A | C#m/G# | F#m | A/E | D | G | C"
+      "bars": "A C#m/G# | F#m A/E | D | G",
+      "note": "D and G a bar each; the solo starts on C."
     }
   ],
   "form_confidence": "medium",
-  "form_note": "The verse is charted at two bars per chord; the outro is approximate. Follow the record.",
+  "form_note": "Bar lengths checked against the Abbey Road recording; the first bridge holds A for a bar before the change, and the ending (A, then the F–E♭–G turnaround to C) is read from the audio.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU",
-    "note": "Gentle; let the bass walk in the refrain."
+    "note": "Gentle; let the bass walk in the refrain.",
+    "patterns": {
+      "2/4": "D-DU"
+    }
   },
   "why": "**Two line clichés** (C–Cmaj7–C7 and Am–Am(maj7)–Am/G–D9/F♯), ♭III, and an augmented sound hidden in Am(maj7)/G♯.",
   "hard_change": "**D9/F♯ → F → E♭ → G** within two bars. The Am fingers stay for the whole cliché; only the bass note moves.",
@@ -119,5 +123,17 @@
   "sources": [
     "https://recmusicbeatles.com/public/files/awp/s.html",
     "https://www.guitartabsexplorer.com/beatles/something-crd"
-  ]
+  ],
+  "timing": {
+    "recording": "Abbey Road (1969), 3:02",
+    "tempo": 66.8,
+    "anchors": [[1, 1.3], [2, 5.18], [3, 8.92], [4, 12.59], [5, 16.25], [6, 19.92], [7, 23.59], [8, 27.26], [9, 30.93], [10, 34.5], [11, 38.27], [12, 42.03], [13, 45.63], [14, 49.3], [15, 52.9], [16, 56.56], [17, 60.16], [18, 63.76], [19, 67.38], [20, 71.1], [21, 74.77], [22, 78.18], [23, 81.57], [24, 84.96], [25, 88.44], [26, 91.81], [27, 95.16], [28, 98.52], [29, 102.01], [30, 105.65], [31, 109.18], [32, 112.78], [33, 116.26], [34, 119.86], [35, 123.46], [36, 127.04], [37, 130.52], [38, 134.14], [39, 137.81], [40, 141.43], [41, 145.06], [42, 148.58], [43, 152.25], [44, 155.81], [45, 159.38], [46, 163.0], [47, 166.65], [48, 170.16], [49, 173.89], [50, 177.47]]
+  },
+  "recording": {
+    "artist": "The Beatles",
+    "title": "Something",
+    "album": "Abbey Road",
+    "duration": 182.3,
+    "file": "The Beatles - Something.mp3"
+  }
 }

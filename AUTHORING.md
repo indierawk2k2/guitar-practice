@@ -54,8 +54,10 @@ static/style.css            the one stylesheet (screen light/dark + print)
 static/player.js            the play-along player (plain JavaScript, no dependencies)
 static/recordings.js        "Add my recordings" on the Play along index page
 local/audio/                YOUR recordings for `build.py serve` — git-ignored, never committed or deployed
+local/onedrive/             a staged copy of the recordings for your cloud folder (git-ignored; see "The recordings folder")
+tools/timing_map.py         optional offline tool: measure a song's timing map from a recording (not used by build.py)
 data/
-  site.json                   site title and tagline
+  site.json                   site title, tagline, and the recordings folder the player points to
   chords/*.json               chord shapes
   scales/*.json               scale patterns and whole-neck diagrams
   songs/*.json                song charts (one song per file)
@@ -389,6 +391,7 @@ for lyrics and unknown fields are rejected.
 | `form_note` | with medium/low | One line saying what is approximate ("Repeat counts of the vamp are by ear"). |
 | `strum` | no (give it) | The suggested play-along strum, or a style instead of one (below). A section may carry its own `strum`. |
 | `timing` | no | A timing map for a recording (below). |
+| `recording` | no (give it) | The recording the player is expected to have, as facts only (below). |
 | `play_tempo` | if no `tempo` | BPM the player runs at, for songs with no printed `tempo` (not printed). |
 | `why`, `hard_change` | yes | Teaching notes. `**bold**` / `*italic*` allowed. |
 | `tips` | no | List of strings. |
@@ -463,7 +466,7 @@ player chooses on their own device, and nothing is uploaded.
 | Key | Meaning |
 |---|---|
 | `section` | A section name. The occurrence plays that section's bars. |
-| `bars` | Instead of `section`: the occurrence's own bars (bar syntax), for an ending or tag the chart doesn't draw. Needs `label`. Not printed. |
+| `bars` | Instead of `section`: the occurrence's own bars (bar syntax), for an ending or tag the chart doesn't draw. Needs `label`. Not printed. **With** `section`: this pass of that section plays differently on the record (a shorter first refrain, a varied last one); the player uses these bars, and the printed Form line still names the section. `repeat` then defaults to 1. |
 | `label` | What the player shows ("Verse 2", "Chorus 1", "Solo"). Default: the section name, numbered when the section occurs more than once. **Section names only, never lyric lines.** |
 | `repeat` | Passes of the bars in this occurrence (default: the section's `repeat`). |
 | `strum` | A strum for this occurrence only. |
@@ -503,18 +506,48 @@ proportion to their length; before the first and after the last the map's `tempo
 the nearest pair of anchors, else the song's). One anchor = "bar 1 starts here, at this tempo"; one per bar =
 a tapped map. `recording` says which recording it fits (no personal details).
 
+**Measured maps.** The committed maps (one anchor per bar) were measured from the exact files in the recordings
+folder with `tools/timing_map.py` (below) and graded: *good* (most bars match their chart chord, almost no inserted or
+skipped beats, a one-bar shift scores far worse) or *usable* (the same, weaker). A *poor* fit is never committed:
+those songs have no `timing`, and the player's Sync panel taps one in. A map belongs to one file: another master,
+edit or fade of the same song needs its own map (the start is what matters most; a single anchor at bar 1 with a
+tempo is a fair start). When a map changes the `form` to match the record (repeat counts, a varied pass), say so in
+`form_note`.
+
+**`recording` — the file the player is expected to have.** Facts only, never a path on anyone's computer:
+
+```json
+"recording": {"artist": "Radiohead", "title": "Fake Plastic Trees", "album": "The Bends", "duration": 290.6,
+              "file": "Radiohead - Fake Plastic Trees.mp3"}
+```
+
+`file` is the exact file name in the recordings folder (`"<Artist> - <Title>.<ext>"`, no folders; MP3 or M4A so
+every browser plays it); `duration` is its length in seconds (it tells two edits of a song apart). The Play along
+index lists each song's `file`, *Add my recordings* matches files by exactly that name first, and the player page
+says which file to pick from which folder.
+
 The player's **Sync** panel makes maps on the device: set where bar 1 starts ("Tap: bar 1 starts now", ± nudges),
 fine-tune the tempo, or **tap along** with the recording on every downbeat or every section start. A map is saved
 in that browser (`localStorage`, per song) and used before the one in the data; **Export** copies or downloads it
 in exactly this format, to paste into the song file as `timing`.
 
+**The recordings folder.** `data/site.json` names the folder the player is pointed to — `"recordings_folder":
+"Guitar Practice Songs"` and `"recordings_place": "OneDrive"` — so the Play along index and every player say:
+choose **OneDrive › Guitar Practice Songs** (on iPhone: Files › OneDrive). A static public site cannot read
+anyone's OneDrive and must not link to a share: this is guidance plus exact name matching, nothing more. The folder
+is filled from `local/onedrive/Guitar Practice Songs/` (git-ignored), which holds one file per song under its
+`recording.file` name, with a `README.txt` listing them; upload it through the OneDrive website. Change the two
+keys to point at another folder or service; keep the file names.
+
 **Recordings on the device.** The player looks for a recording in this order (`SOURCES` in `static/player.js`;
 a new kind of source is one more entry there): the browser's own store (IndexedDB `gp-play` / `recordings`,
 keyed by song id), then the local folder below. "Choose your recording" (or dropping a file on the page) loads a
 file with an object URL and stores it for that song. **Add my recordings** on `play/index.html` takes many files
-or a whole folder at once, matches each to a song by its ID3 title/artist (MP3) or its file name
-("07 Fake Plastic Trees.m4a"), shows the matches to fix or skip, stores them, and shows which songs have one,
-the storage used and a "remove recordings from this device" button. If storage is unavailable or full, everything
+or a whole folder at once, matches each to a song by its exact expected file name (`recording.file`; case and
+Unicode form ignored), then by its ID3 title/artist (MP3) or a looser reading of its file name ("07 Fake Plastic
+Trees.m4a"), shows the matches to fix or skip (and which expected files were not in the choice), stores them, and
+shows which songs have one, which are still missing (with their expected file names), the storage used and a
+"remove recordings from this device" button. If storage is unavailable or full, everything
 still works in metronome mode, and a picked file plays for that visit.
 
 **Local audio (on the Mac).** Put files named `<song-id>.<ext>` (`fake-plastic-trees.m4a`; mp3, m4a, aac, wav,
@@ -523,9 +556,21 @@ aiff, flac, ogg…) in `local/audio/` (git-ignored) and run `python3 build.py se
 folder is never built into `site/`, so nothing of it reaches GitHub Pages; the player only asks for it on
 `localhost`.
 
+**Measuring a timing map (optional, on a Mac).** `python3 tools/timing_map.py <song-id> <audio file>` decodes the
+file with macOS's built-in `afconvert` into a temporary folder and, in plain Python, tracks the beats and aligns the
+song's form bar by bar to them (each chart chord, at sounding pitch, against the beat's pitch classes and bass
+note). It prints the tempo, a match score per section, the beats it had to insert or skip, a one-bar phase test, a
+grade (good / usable / poor) and the `timing` object to paste; it writes nothing in the repository and is never
+run by `build.py`. Useful options: `--free-repeats` (let the record choose each repeated occurrence's pass count and
+print them: put them in the `form`, then run again), `--tempo` (when the chart's tempo is far off), `--eighths`
+(odd-meter songs; automatic with 7/8 or 11/8 bars), `--bass` (weight of the bass note), `--cache DIR` (keep the
+decoded features outside the repository for quick re-runs), `--recording "Album (year), m:ss"`. A section that
+scores far below the rest usually means the form is wrong there. Commit only good or usable maps.
+
 **Validation** (`python3 build.py`): `form` sections exist, own-bars use the song's chord symbols, labels are
 given where needed, repeats ≥ 1; strum styles, units, step characters and step counts per time signature; timing
-anchors in range and rising; every song has a tempo for the player. Warnings: a song with no `form` or no `strum`,
+anchors in range and rising; every song has a tempo for the player; `recording` has a duration and a bare audio
+file name. Warnings: a song with no `form` or no `strum`,
 and medium/low confidence without a `form_note`. For testing in a browser console, `GPPlayer.info()` reports the
 position, chord, loop and timing (also `seekBar`, `play`, `pause`, `setSpeed`, `setLoop`).
 
@@ -877,7 +922,9 @@ option separator (for `grid`, the bar separator; options go after `;`).
 
 ## 8. Site text
 
-- `data/site.json`: `{"title": "...", "tagline": "..."}`. No personal details.
+- `data/site.json`: `{"title": "...", "tagline": "...", "recordings_folder": "Guitar Practice Songs",
+  "recordings_place": "OneDrive"}`. The last two name the folder the play-along pages tell the player to choose
+  (§5, "The recordings folder"); leave them out and the pages just say "choose your recording". No personal details.
 - Optional intro fragments (HTML + shortcodes, no front matter), placed at the
   top of generated pages: `content/pages/home.html`, `learn.html`,
   `chords.html`, `scales.html`, `songs.html`, `practice.html`, `play.html` (the Play along index: "How to use

@@ -96,5 +96,12 @@
   "sources": [
     "https://www.jonmaclennan.com/blog/honkey-tonk-women-chords",
     "https://www.hooktheory.com/theorytab/view/the-rolling-stones/honky-tonk-women"
-  ]
+  ],
+  "recording": {
+    "artist": "The Rolling Stones",
+    "title": "Honky Tonk Women",
+    "album": "Through the Past, Darkly",
+    "duration": 182.1,
+    "file": "The Rolling Stones - Honky Tonk Women.mp3"
+  }
 }

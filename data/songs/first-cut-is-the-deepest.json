@@ -85,5 +85,12 @@
   "sources": [
     "https://www.andyguitar.co.uk/videos/first-cut-is-the-deepest-cat-stevens-others",
     "https://www.musicnotes.com/l/LRKhm"
-  ]
+  ],
+  "recording": {
+    "artist": "Cat Stevens",
+    "title": "The First Cut Is the Deepest",
+    "album": "On the Road to Find Out",
+    "duration": 183.7,
+    "file": "Cat Stevens - The First Cut Is the Deepest.mp3"
+  }
 }

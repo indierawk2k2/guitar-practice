@@ -63,7 +63,8 @@
     },
     {
       "label": "Outro",
-      "bars": "A | E | Dm | A"
+      "bars": "A | E | Dm | A",
+      "repeat": 2
     }
   ],
   "print_form": true,
@@ -88,7 +89,7 @@
     }
   ],
   "form_confidence": "medium",
-  "form_note": "The outro (riff, last line, riff) is approximate.",
+  "form_note": "Checked against the Rubber Soul recording: the outro (riff, last line, riff) is played twice; the ritardando at the very end is not mapped.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU"
@@ -104,5 +105,17 @@
   "sources": [
     "https://recmusicbeatles.com/public/files/awp/iml.html",
     "https://www.guitartabsexplorer.com/beatles/in-my-life-crd"
-  ]
+  ],
+  "timing": {
+    "recording": "Rubber Soul (1965), 2:26",
+    "tempo": 103.6,
+    "anchors": [[1, 0.24], [2, 2.46], [3, 4.7], [4, 7.04], [5, 9.59], [6, 11.94], [7, 14.28], [8, 16.6], [9, 18.9], [10, 21.22], [11, 23.55], [12, 25.89], [13, 28.21], [14, 30.53], [15, 32.88], [16, 35.18], [17, 37.48], [18, 39.8], [19, 42.1], [20, 44.4], [21, 46.67], [22, 49.06], [23, 51.39], [24, 53.73], [25, 56.05], [26, 58.44], [27, 60.81], [28, 63.14], [29, 65.46], [30, 67.85], [31, 70.17], [32, 72.52], [33, 74.79], [34, 77.11], [35, 79.41], [36, 81.76], [37, 84.1], [38, 86.38], [39, 88.65], [40, 91.02], [41, 93.34], [42, 95.67], [43, 97.99], [44, 100.31], [45, 102.59], [46, 104.91], [47, 107.23], [48, 109.55], [49, 111.83], [50, 114.13], [51, 116.4], [52, 118.77], [53, 121.07], [55, 125.33], [56, 127.66], [57, 130.0], [58, 132.23], [59, 134.72], [60, 137.11], [62, 141.53], [63, 143.85]]
+  },
+  "recording": {
+    "artist": "The Beatles",
+    "title": "In My Life",
+    "album": "Rubber Soul",
+    "duration": 146.4,
+    "file": "The Beatles - In My Life.mp3"
+  }
 }

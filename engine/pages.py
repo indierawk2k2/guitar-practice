@@ -354,7 +354,7 @@ class SiteWriter:
         role_order = {"core": 0, "alternate": 1}
         body = ['<p class="crumb"><a href="../songs/index.html">Songs</a> &middot; <a href="../practice/index.html">Practice</a></p>',
                 '<h1>Play along</h1>', self.fragment("play", 1)]
-        body.append(RECORDINGS_HTML)
+        body.append(RECORDINGS_HTML % self.rec_folder_html())
         rec = []
         for n in sorted(by_level):
             songs = sorted(by_level[n], key=lambda s: (s.get("order", 99), role_order.get(s.get("role"), 2)))
@@ -364,20 +364,43 @@ class SiteWriter:
                 head += ': <a href="%s">%s</a>' % (C.level_href(1, lv["id"]), escape(lv["title"]))
             items = []
             for s in songs:
-                rec.append({"id": s["id"], "title": s["title"], "artist": s["artist"], "level": s.get("level") or 0})
+                expect = (s.get("recording") or {}).get("file", "")
+                rec.append({"id": s["id"], "title": s["title"], "artist": s["artist"], "level": s.get("level") or 0,
+                            "file": expect})
                 st = s.get("strum") or {}
                 kind = ("suggested strum" if st.get("style", "strum") == "strum" else st["style"]) if st else "no strum"
                 approx = ' <span class="badge">structure approximate</span>' if s["form_confidence"] != "high" else ""
+                synced = ' &middot; synced to the record' if s["play"]["timing"] else ''
                 items.append('<li><a href="%s.html"><strong>%s</strong></a> — %s%s%s <span class="rec-has" data-rec="%s"></span>'
-                             '<br><span class="muted">%d bars &middot; %s &middot; ♩ = %d &middot; %s</span></li>'
+                             '<br><span class="muted">%d bars &middot; %s &middot; ♩ = %d &middot; %s%s</span>%s</li>'
                              % (s["id"], escape(s["title"]), escape(s["artist"]), C.song_badges(dict(s, level=None, mix=None)),
-                                approx, s["id"], len(s["play"]["bars"]), escape(s["time"]), s["play"]["tempo"], kind))
+                                approx, s["id"], len(s["play"]["bars"]), escape(s["time"]), s["play"]["tempo"], kind, synced,
+                                ('<br><span class="muted small rec-file">File: <code>%s</code></span>' % escape(expect)) if expect else ''))
             body.append('<h2 id="level-%d">%s</h2><ul class="toc">%s</ul>' % (n, head, "".join(items)))
         body.append('<script type="application/json" id="rec-data">%s</script><script src="../recordings.js" defer></script>'
                     % json.dumps(rec, ensure_ascii=False).replace("</", "<\\/"))
         self.page("play/index.html", "Play along", "\n".join(body), "songs", "prose")
         for s in self.proj.songs.values():
             self.page("play/%s.html" % s["id"], "Play along: %s" % s["title"], self.play_page(s), "songs", "wide play")
+
+    def rec_where(self, s):
+        """The player page's line saying which file to pick and where (empty without a recording descriptor)."""
+        rec = s.get("recording")
+        if not rec:
+            return ""
+        folder = self.rec_folder_html()
+        sync = (" This player is synced to that recording (%s)." % escape(s["play"]["timing"]["recording"])) if s["play"]["timing"] else ""
+        return ('<p class="rec-where">Pick <strong>%s</strong>%s.%s</p>'
+                % (escape(rec["file"]), (" from " + folder) if folder else "", sync))
+
+    def rec_folder_html(self):
+        """Where the player is told to look for their recordings (data/site.json), as HTML."""
+        place, folder = self.site.get("recordings_place", ""), self.site.get("recordings_folder", "")
+        if not folder:
+            return ""
+        path = ("%s › %s" % (place, folder)) if place else folder
+        iphone = (" (on iPhone: Files › %s)" % escape(place)) if place else ""
+        return '<strong>%s</strong>%s' % (escape(path), iphone)
 
     def play_page(self, s):
         p = s["play"]
@@ -394,7 +417,8 @@ class SiteWriter:
             approx.append('<p class="play-approx muted">%s</p>' % C.inline(s["form_note"]))
         return PLAY_HTML % {
             "id": s["id"], "title": escape(s["title"]), "artist": escape(s["artist"]),
-            "meta": escape(" · ".join(meta)), "notes": "".join(notes), "approx": "".join(approx), "data": self.play_data(s), "nbars": len(p["bars"])}
+            "meta": escape(" · ".join(meta)), "notes": "".join(notes), "approx": "".join(approx), "data": self.play_data(s), "nbars": len(p["bars"]),
+            "where": self.rec_where(s)}
 
     @staticmethod
     def kicker(lv):
@@ -1029,9 +1053,10 @@ PLAY_LINK = ('<h2>Play along</h2><p>Every song in the program has a <a href="../
 
 RECORDINGS_HTML = """<section class="rec-box" id="recordings">
 <h2>Add my recordings</h2>
-<p>Do this once on each device: pick your own copies of the songs (many files, or a whole folder) and each is matched to its song by
-its tags or file name. They are kept in this browser, on this device only; <strong>nothing is uploaded</strong>. Every player then
-opens with its recording loaded. Without recordings the players run in metronome mode.</p>
+<p>Do this once on each device: choose the folder %s and every song is matched by its exact file name (listed under each
+song below); other files are matched by their tags or a looser reading of the name. They are kept in this browser, on this device
+only; <strong>nothing is uploaded</strong>. Every player then opens with its recording loaded. Without recordings the players run in
+metronome mode.</p>
 <noscript><p>Adding recordings needs JavaScript.</p></noscript>
 <div id="rec-app" class="rec-app" hidden>
 <div class="rec-pick">
@@ -1045,6 +1070,7 @@ opens with its recording loaded. Without recordings the players run in metronome
 <p><button type="button" id="rec-save" class="primary">Save matched recordings on this device</button> <button type="button" id="rec-cancel">Clear list</button></p>
 </div>
 <p><span id="rec-have"></span> <span id="rec-quota" class="muted"></span></p>
+<details id="rec-missing-box" class="rec-missing" hidden><summary id="rec-missing-sum"></summary><ul id="rec-missing"></ul></details>
 <p><button type="button" id="rec-clear" hidden>Remove recordings from this device</button></p>
 </div>
 </section>"""
@@ -1088,6 +1114,7 @@ PLAY_HTML = """<p class="crumb"><a href="index.html">Play along</a> &middot; <a 
  <div class="modes" id="pl-modes" role="group" aria-label="Play with" hidden>
   <button type="button" data-mode="audio" aria-pressed="false">Recording</button><button type="button" data-mode="metro" aria-pressed="true">Metronome</button>
  </div>
+%(where)s
  <p class="rec-hint muted">Your own file, played in this browser: nothing is uploaded. Drop a file here, or <a href="index.html#recordings">add all your recordings at once</a>.</p>
  <p id="pl-status" class="status" role="status"></p>
 </section>

@@ -44,19 +44,26 @@
       "label": "Verse 2"
     },
     {
+      "section": "Verse",
+      "label": "Verse 3",
+      "repeat": 1
+    },
+    {
       "section": "Instrumental turn",
       "label": "Instrumental"
     },
     {
       "section": "Verse",
-      "label": "Verse 3"
+      "label": "Verse 4",
+      "repeat": 1
     },
     {
       "section": "Bridge"
     },
     {
       "section": "Verse",
-      "label": "Verse 4 (outro)"
+      "label": "Verse 5 (outro)",
+      "bars": "G G/F# | Em D | G G/F# | Em D | C Em7/B | A"
     }
   ],
   "print_form": true,
@@ -77,7 +84,7 @@
       "note": "Then a riff (G F Em, Em C)."
     }
   ],
-  "form_confidence": "high",
+  "form_confidence": "medium",
   "strum": {
     "unit": 16,
     "pattern": "D-D-D-DU D-D-D-DU",
@@ -97,5 +104,18 @@
   "sources": [
     "https://www.heartwoodguitar.com/chords/elliott-smith-say-yes/?print=1",
     "https://hooktheory.com/theorytab/view/elliott-smith/say-yes"
-  ]
+  ],
+  "form_note": "Checked against the recording: verses 1 and 2 run twice, verses 3 and 4 once, with the instrumental turn between them; the last verse repeats its first line before the ending.",
+  "timing": {
+    "recording": "Either/Or (1997), mix copy, 2:17",
+    "tempo": 76.5,
+    "anchors": [[1, 4.3], [2, 7.41], [3, 10.57], [4, 13.72], [5, 16.86], [6, 19.99], [7, 23.1], [8, 26.28], [9, 29.42], [10, 32.58], [11, 35.67], [12, 38.75], [13, 41.87], [14, 44.95], [15, 47.93], [16, 51.25], [17, 54.38], [18, 57.52], [19, 60.51], [20, 63.81], [21, 66.94], [22, 69.85], [23, 73.17], [24, 76.25], [25, 79.32], [26, 82.45], [27, 85.57], [28, 88.72], [29, 91.88], [30, 95.02], [31, 97.94], [32, 101.31], [33, 104.37], [34, 107.51], [35, 110.57], [36, 113.73], [37, 116.87], [38, 120.05], [39, 123.27], [40, 126.48], [41, 129.66], [42, 132.86], [43, 136.14]]
+  },
+  "recording": {
+    "artist": "Elliott Smith",
+    "title": "Say Yes",
+    "album": "Either/Or",
+    "duration": 137.3,
+    "file": "Elliott Smith - Say Yes.mp3"
+  }
 }

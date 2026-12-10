@@ -55,7 +55,7 @@
       "label": "Verse 2"
     },
     {
-      "section": "Verse′",
+      "section": "Verse",
       "label": "Verse 2 (second half)"
     },
     {
@@ -67,11 +67,11 @@
       "label": "Refrain 2"
     },
     {
-      "section": "Verse",
+      "section": "Verse′",
       "label": "Verse 3"
     },
     {
-      "section": "Verse′",
+      "section": "Verse",
       "label": "Verse 3 (second half)"
     },
     {
@@ -85,40 +85,44 @@
     {
       "label": "Outro (fade)",
       "bars": "D | % | % | %",
-      "repeat": 2
+      "repeat": 3
     }
   ],
   "print_form": true,
   "sections": [
     {
       "name": "Intro",
-      "bars": "D | % | F#m | % | A | %"
+      "bars": "D | F#m | A"
     },
     {
       "name": "Verse",
-      "bars": "D | Bm | F#m | % | Em7 | % | A | A7"
+      "bars": "D Bm | F#m | Em7 | A A7",
+      "note": "Two chords in bars 1 and 4: two beats each."
     },
     {
       "name": "Verse′",
-      "bars": "D | Bm | F#m | % | Em7 | Gm | %",
-      "note": "Seven bars: V is replaced by the borrowed iv (Gm)."
+      "bars": "D Bm | F#m | Em7 Gm | [2/4] Gm",
+      "note": "Three and a half bars: V is replaced by the borrowed iv (Gm), and the last bar is 2/4."
     },
     {
       "name": "Mantra",
-      "bars": "D | % | % | % | A7 | %"
+      "bars": "D | D | A7"
     },
     {
       "name": "Refrain",
-      "bars": "A7 | % | % | % | G | % | D | %",
+      "bars": "A7 | A7 | G | D",
       "repeat": 2
     }
   ],
   "form_confidence": "medium",
-  "form_note": "The fading outro (the mantra over a D drone) is approximate; follow the record.",
+  "form_note": "Checked against the Let It Be recording: the half-line with Gm closes verse 1, is missing from verse 2 (whose last bar is held a beat long) and opens verse 3. The fade-out is twelve bars of D over the mantra.",
   "strum": {
     "unit": 8,
     "pattern": "D-DU-UDU",
-    "note": "Light and even; keep the pulse gentle."
+    "note": "Light and even; keep the pulse gentle.",
+    "patterns": {
+      "2/4": "D-DU"
+    }
   },
   "why": "Three minor colours in a row (Bm, F♯m, Em7) and the **iv minor** (Gm in D) as an E-shape barre.",
   "hard_change": "**Em7 → Gm barre**. Keep the G on the top string as the common tone; land the barre on beat 1.",
@@ -134,5 +138,17 @@
   "sources": [
     "https://recmusicbeatles.com/public/files/awp/atu.html",
     "https://www.guitartabsexplorer.com/beatles/across-the-universe-crd"
-  ]
+  ],
+  "timing": {
+    "recording": "Let It Be (1970), 3:48; sounds a half step low",
+    "tempo": 75.8,
+    "anchors": [[1, 0.35], [2, 3.6], [3, 6.83], [4, 10.1], [5, 13.28], [6, 16.46], [7, 19.62], [8, 23.55], [9, 26.75], [10, 29.93], [11, 33.11], [12, 34.69], [13, 37.89], [14, 41.19], [15, 44.4], [16, 47.58], [17, 50.76], [18, 53.89], [19, 57.03], [20, 60.19], [21, 63.32], [22, 66.5], [23, 69.66], [24, 72.75], [25, 75.93], [26, 79.09], [27, 82.2], [28, 85.33], [29, 88.47], [30, 91.67], [31, 95.57], [32, 98.8], [33, 102.01], [34, 105.21], [35, 108.34], [36, 111.53], [37, 114.66], [38, 117.79], [39, 120.93], [40, 124.02], [41, 127.13], [42, 130.26], [43, 133.38], [44, 136.44], [45, 139.51], [46, 141.11], [47, 144.2], [48, 147.31], [49, 150.47], [50, 153.51], [51, 156.69], [52, 159.87], [53, 163.03], [54, 166.12], [55, 169.23], [56, 172.36], [57, 175.47], [58, 178.61], [59, 181.7], [60, 184.81], [61, 187.85], [62, 190.98], [63, 194.1], [64, 197.63], [65, 200.74], [66, 203.8], [67, 206.89], [68, 209.98], [69, 213.02], [70, 216.08], [71, 219.15], [72, 222.21], [73, 225.3]]
+  },
+  "recording": {
+    "artist": "The Beatles",
+    "title": "Across the Universe",
+    "album": "Let It Be",
+    "duration": 228.2,
+    "file": "The Beatles - Across the Universe.mp3"
+  }
 }
