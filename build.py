@@ -14,9 +14,12 @@ Python 3 standard library only. See AUTHORING.md.
 
 import functools
 import http.server
+import json
 import os
+import re
 import shutil
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -25,6 +28,9 @@ from engine import content, model, pdf  # noqa: E402
 from engine.pages import FLASH_PER_PAGE, SiteWriter, flashcards_name, layout  # noqa: E402
 
 SITE = os.path.join(ROOT, "site")
+LOCAL_AUDIO = os.path.join(ROOT, "local", "audio")  # the player's own recordings; git-ignored, served by `serve` only
+AUDIO_EXTS = (".mp3", ".m4a", ".aac", ".mp4", ".wav", ".aif", ".aiff", ".flac", ".ogg", ".oga", ".opus", ".webm", ".caf")
+STATIC_FILES = ("style.css", "player.js", "recordings.js")
 OUT = os.path.join(ROOT, "out")
 
 
@@ -65,7 +71,8 @@ def build(pdf_links=False):
     w = SiteWriter(ROOT, proj, chapters, renderer, pdf_links=pdf_links)
     w.build_all()  # shortcode errors are found while rendering
     report(proj, "rendering content")
-    shutil.copy(os.path.join(ROOT, "static", "style.css"), os.path.join(SITE, "style.css"))
+    for name in STATIC_FILES:
+        shutil.copy(os.path.join(ROOT, "static", name), os.path.join(SITE, name))
     open(os.path.join(SITE, ".nojekyll"), "w").close()
     print("OK  %d chords, %d scales, %d songs, %d levels, %d chapters -> %d pages in site/"
           % (len(proj.chords), len(proj.scales), len(proj.songs), len(proj.levels), len(chapters), len(w.written)))
@@ -205,12 +212,89 @@ def check_sheets(browser, w, lv):
     return errors
 
 
+class Handler(http.server.SimpleHTTPRequestHandler):
+    """site/, plus /local-audio/: the git-ignored local/audio/<song-id>.<ext> files and a manifest of them, so the
+    play-along player opens with the recording loaded on this machine. Nothing under local/ is ever built into
+    site/ or deployed."""
+
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if path == "/local-audio/manifest.json":
+            songs = {}
+            if os.path.isdir(LOCAL_AUDIO):
+                for f in sorted(os.listdir(LOCAL_AUDIO)):
+                    sid, ext = os.path.splitext(f)
+                    if ext.lower() in AUDIO_EXTS:
+                        songs.setdefault(sid, f)
+            body = json.dumps({"songs": songs}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if path.startswith("/local-audio/"):
+            self.send_audio(self.translate_path(path))
+            return
+        super().do_GET()
+
+    def send_audio(self, fpath):
+        """A recording, with HTTP Range support so the player can seek in it."""
+        if not os.path.isfile(fpath):
+            self.send_error(404, "No such recording in local/audio/")
+            return
+        size = os.path.getsize(fpath)
+        start, end = 0, size - 1
+        rng = re.match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range", "") or "")
+        if rng and (rng.group(1) or rng.group(2)):
+            if rng.group(1):
+                start = int(rng.group(1))
+                end = min(int(rng.group(2)), size - 1) if rng.group(2) else size - 1
+            else:
+                start = max(0, size - int(rng.group(2)))
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", "bytes */%d" % size)
+                self.end_headers()
+                return
+            self.send_response(206)
+            self.send_header("Content-Range", "bytes %d-%d/%d" % (start, end, size))
+        else:
+            self.send_response(200)
+        self.send_header("Content-Type", self.guess_type(fpath))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.end_headers()
+        with open(fpath, "rb") as fh:
+            fh.seek(start)
+            left = end - start + 1
+            while left > 0:
+                chunk = fh.read(min(65536, left))
+                if not chunk:
+                    break
+                try:
+                    self.wfile.write(chunk)
+                except (BrokenPipeError, ConnectionResetError):
+                    return
+                left -= len(chunk)
+
+    def translate_path(self, path):
+        p = urllib.parse.unquote(path.split("?", 1)[0].split("#", 1)[0])
+        if p.startswith("/local-audio/"):
+            name = os.path.basename(p[len("/local-audio/"):])
+            return os.path.join(LOCAL_AUDIO, name) if name else LOCAL_AUDIO + os.sep
+        return super().translate_path(path)
+
+
 def serve(port):
     if not os.path.isdir(SITE):
         build()
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=SITE)
+    handler = functools.partial(Handler, directory=SITE)
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
         print("Serving site/ at http://localhost:%d/  (Ctrl+C to stop)" % port)
+        if os.path.isdir(LOCAL_AUDIO):
+            print("Play-along recordings from local/audio/ at /local-audio/")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

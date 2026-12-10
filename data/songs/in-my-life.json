@@ -30,19 +30,52 @@
     }
   ],
   "form": [
-    "Intro",
-    "Verse",
-    "Bridge",
-    "Verse",
-    "Bridge",
-    "Verse",
-    "Bridge"
+    {
+      "section": "Intro"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 1"
+    },
+    {
+      "label": "Riff",
+      "bars": "A | E"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 2"
+    },
+    {
+      "section": "Verse",
+      "label": "Piano solo"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 3"
+    },
+    {
+      "label": "Outro",
+      "bars": "A | E | Dm | A"
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Intro",
       "bars": "A | E | A | E",
-      "note": "Lennon's riff over A–E. Two bars of it also come after the first bridge."
+      "note": "Lennon's riff over A–E. Two bars of it also come after the first bridge.",
+      "strum": {
+        "style": "riff",
+        "note": "Lennon's riff on the top strings over A and E (from the tab), or strum A and E."
+      }
     },
     {
       "name": "Verse",
@@ -54,6 +87,12 @@
       "bars": "F#m | D | G | A | F#m | B7 | Dm | A"
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "The outro (riff, last line, riff) is approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU"
+  },
   "why": "The **borrowed iv minor** (D → Dm) and **♭VII** (G in A) — two sounds the Beatles used everywhere — plus F♯m as an E-shape barre.",
   "hard_change": "**F♯m barre → A7 → D → Dm**, all inside two bars. Practise D → Dm alone first: only the top string moves (2 → 1).",
   "theory": "iv (Dm) and ♭VII (G) are borrowed from A minor; A7 is V/IV; B7 is V/V.",

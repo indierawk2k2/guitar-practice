@@ -32,14 +32,39 @@
     }
   ],
   "form": [
-    "Intro",
-    "Verse loop",
-    "Verse loop",
-    "Bridge",
-    "Bridge turn",
-    "Verse loop",
-    "Verse loop"
+    {
+      "section": "Intro"
+    },
+    {
+      "section": "Verse loop",
+      "label": "Verse 1",
+      "repeat": 4
+    },
+    {
+      "section": "Verse loop",
+      "label": "Verse 2",
+      "repeat": 4
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge",
+      "repeat": 4
+    },
+    {
+      "section": "Bridge turn"
+    },
+    {
+      "section": "Verse loop",
+      "label": "Verse 3",
+      "repeat": 4
+    },
+    {
+      "section": "Verse loop",
+      "label": "Verse 4 and outro",
+      "repeat": 6
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Intro",
@@ -62,6 +87,12 @@
       "note": "Back into the verse loop."
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "Each verse runs the loop (its C–G–D ending is not charted); pass counts are approximate.",
+  "strum": {
+    "style": "fingerpicked",
+    "note": "Thumb on the bass, fingers alternating on the top strings in steady eighths."
+  },
   "why": "**Drop D**, a **descending bass under a held top**, and independent thumb/finger picking.",
   "hard_change": "**D/B → D/B♭** while keeping the picking pattern unbroken: only the 5th-string finger moves.",
   "theory": "I over a D pedal with a chromatic bass. ♭VII (C) gives Mixolydian colour; the bridge's F and A♭ are ♭III and ♭V.",

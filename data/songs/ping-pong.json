@@ -38,6 +38,60 @@
       "bars": "C#m7 | D#m7 | Emaj7 | Bm7 | Am7"
     }
   ],
+  "form": [
+    {
+      "section": "Intro / Verse",
+      "label": "Intro",
+      "repeat": 2
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 1",
+      "repeat": 4
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 1",
+      "repeat": 2
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 2",
+      "repeat": 4
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 2",
+      "repeat": 2
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Instrumental",
+      "repeat": 4
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 3",
+      "repeat": 4
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 3",
+      "repeat": 2
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Outro",
+      "repeat": 4
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "Pass counts of the verse loop and chorus are approximate; follow the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DUD-DU",
+    "note": "Muted and choppy; release each chord right away."
+  },
   "why": "A **Stereolab-style m7/maj7 vamp**: one A-string-rooted shape slid in whole and half steps while the quality changes.",
   "hard_change": "**Emaj7 → Bm7 → Am7**, a slide down into a foreign key.",
   "theory": "i7–ii7–IIImaj7 in C♯ Dorian (ii7 with natural 6 = Dorian). The chorus drops to ♭-side chords (Bm7, Am7).",

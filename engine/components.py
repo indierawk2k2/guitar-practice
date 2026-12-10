@@ -220,8 +220,8 @@ def song_badges(s):
 
 def song_sections(s):
     out = []
-    if s.get("form"):
-        out.append('<p class="form"><strong>Form:</strong> %s</p>' % " &rarr; ".join(escape(f) for f in s["form"]))
+    if s.get("form_print"):
+        out.append('<p class="form"><strong>Form:</strong> %s</p>' % " &rarr; ".join(escape(f) for f in s["form_print"]))
     out.append('<div class="sections">%s</div>' % "".join(
         grid_html(sec["bars"], s["beats"], sec["repeat"], sec["name"], sec["note"]) for sec in s["sections"]))
     return "".join(out)

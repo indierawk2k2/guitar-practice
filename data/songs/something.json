@@ -28,18 +28,54 @@
     "A/E": "A_over_E_open"
   },
   "form": [
-    "Intro",
-    "Verse",
-    "Refrain",
-    "Verse",
-    "Refrain",
-    "Bridge",
-    "Bridge, 2nd time",
-    "Verse",
-    "Refrain",
-    "Verse",
-    "Refrain"
+    {
+      "section": "Intro"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 2"
+    },
+    {
+      "section": "Bridge"
+    },
+    {
+      "section": "Bridge, 2nd time",
+      "label": "Bridge (2nd time)"
+    },
+    {
+      "section": "Verse",
+      "label": "Solo"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 3"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 4"
+    },
+    {
+      "label": "Outro",
+      "bars": "F | Eb G | C"
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Intro",
@@ -65,6 +101,13 @@
       "bars": "A | C#m/G# | F#m | A/E | D | G | C"
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "The verse is charted at two bars per chord; the outro is approximate. Follow the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "note": "Gentle; let the bass walk in the refrain."
+  },
   "why": "**Two line clichés** (C–Cmaj7–C7 and Am–Am(maj7)–Am/G–D9/F♯), ♭III, and an augmented sound hidden in Am(maj7)/G♯.",
   "hard_change": "**D9/F♯ → F → E♭ → G** within two bars. The Am fingers stay for the whole cliché; only the bass note moves.",
   "theory": "C7 = V/IV, D = V/V, E♭ = ♭III (borrowed). The bridge moves to A via G (♭VII).",

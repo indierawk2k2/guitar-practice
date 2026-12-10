@@ -8,6 +8,7 @@
   "mix": true,
   "confidence": "high",
   "key": "G",
+  "play_tempo": 70,
   "feel": "Slow ballad, about 70 bpm (estimate); sparse quarter-note strum or thumb-and-fingers pluck",
   "chords": {
     "G": "G_open",
@@ -33,6 +34,55 @@
       "note": "The same four bars carry the whole song; play it as long as the record does."
     }
   ],
+  "form": [
+    {
+      "section": "The loop (every section)",
+      "label": "Intro",
+      "repeat": 1
+    },
+    {
+      "section": "The loop (every section)",
+      "label": "Verse 1",
+      "repeat": 2
+    },
+    {
+      "section": "The loop (every section)",
+      "label": "Refrain 1",
+      "repeat": 1
+    },
+    {
+      "section": "The loop (every section)",
+      "label": "Verse 2",
+      "repeat": 2
+    },
+    {
+      "section": "The loop (every section)",
+      "label": "Refrain 2",
+      "repeat": 1
+    },
+    {
+      "section": "The loop (every section)",
+      "label": "Verse 3",
+      "repeat": 2
+    },
+    {
+      "section": "The loop (every section)",
+      "label": "Refrain 3",
+      "repeat": 2
+    },
+    {
+      "section": "The loop (every section)",
+      "label": "Outro",
+      "repeat": 1
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "One four-bar loop all the way; how the passes split into verses and refrains is approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-D-D-D-",
+    "note": "Sparse quarter-note strums, or thumb on the bass and fingers on top."
+  },
   "why": "One loop for the whole song, so all your attention can go on your **first slash chord** (D/F♯) and a walking bass line.",
   "hard_change": "**C → D/F♯** with the thumb over the neck for the F♯. Practise it as a bass line: G – (A) – F♯ – G.",
   "theory": "I–IV–V6–I in G: the F♯ in the bass is the leading tone pulling back to G.",

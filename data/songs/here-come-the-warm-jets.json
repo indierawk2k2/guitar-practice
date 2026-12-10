@@ -8,6 +8,7 @@
   "mix": true,
   "confidence": "medium",
   "key": "Eb",
+  "play_tempo": 140,
   "detune": 1,
   "feel": "Layered, repeating electric guitars (instrumental), about 4 minutes",
   "chords": {
@@ -28,6 +29,43 @@
       "bars": "F#5 G#5 | B5 | F#5 G#5 | B5"
     }
   ],
+  "form": [
+    {
+      "section": "Main loop",
+      "label": "Intro",
+      "repeat": 4
+    },
+    {
+      "section": "Main loop",
+      "label": "Verse 1",
+      "repeat": 8
+    },
+    {
+      "section": "Turnaround",
+      "label": "Turnaround 1"
+    },
+    {
+      "section": "Main loop",
+      "label": "Verse 2",
+      "repeat": 8
+    },
+    {
+      "section": "Turnaround",
+      "label": "Turnaround 2"
+    },
+    {
+      "section": "Main loop",
+      "label": "Outro (build)",
+      "repeat": 13
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "Tempo and the loop counts are estimates; layer your part over the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "DDDDDDDD",
+    "note": "All down-strokes, steady eighths, at full volume."
+  },
   "why": "**Half-step-down tuning** and **building a multi-part arrangement**: loop the rhythm (record it or use a pedal) and play the slide lines over it.",
   "hard_change": "**F♯5 → G♯5 → A5** in a bar and a half at full volume.",
   "theory": "I–V–II–III–IV: the major II and III roots give a Lydian lift, implied only (power chords).",

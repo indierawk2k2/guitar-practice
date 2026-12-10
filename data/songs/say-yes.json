@@ -35,13 +35,31 @@
     }
   ],
   "form": [
-    "Verse",
-    "Verse",
-    "Instrumental turn",
-    "Verse",
-    "Bridge",
-    "Verse"
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Instrumental turn",
+      "label": "Instrumental"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Bridge"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 4 (outro)"
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Verse",
@@ -59,6 +77,12 @@
       "note": "Then a riff (G F Em, Em C)."
     }
   ],
+  "form_confidence": "high",
+  "strum": {
+    "unit": 16,
+    "pattern": "D-D-D-DU D-D-D-DU",
+    "note": "B B D DU twice a bar: the first two downs are single bass notes."
+  },
   "why": "A **chromatic line cliché in the bass** (D–D♯–E–F–E–D under G) — aug → 6 → 7 — and the **II-major chord** (A in G = V/V).",
   "hard_change": "**G/F → G/E → G/D**: one finger walks down the 4th string while the G on top keeps ringing.",
   "theory": "In G shapes: verse I–(V6)–vi–V–IV–vi–II (V/V, a Lydian flash). Bridge: I – I+ – I6 – I7 – I6 – I.",

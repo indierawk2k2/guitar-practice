@@ -8,6 +8,7 @@
   "mix": true,
   "confidence": "medium",
   "key": "F",
+  "play_tempo": 70,
   "feel": "Slow, gentle sustained strums, about 70 bpm (estimate)",
   "chords": {
     "F": "F_thumb_1x321x",
@@ -32,6 +33,36 @@
       "repeat": 4
     }
   ],
+  "form": [
+    {
+      "section": "Verse / chorus",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Verse / chorus",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Instrumental",
+      "label": "Instrumental 1"
+    },
+    {
+      "section": "Verse / chorus",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Instrumental",
+      "label": "Instrumental 2 (outro)",
+      "repeat": 8
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "Verse and instrumental counts are approximate; the long instrumental fades.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D---D---",
+    "note": "Gentle half-note strums; let the chords sustain."
+  },
   "why": "The classic **ascending line cliché** I – I+ – I6 – I7: one finger climbs C–C♯–D–E♭ on the B string. Plus a secondary dominant.",
   "hard_change": "**F7 → B♭/D**, a jump from 1st position to the 5th fret. Look at the 5th-fret marker before you leave F7.",
   "theory": "The line cliché turns I into V7/IV, which resolves to IV (B♭). G major is V/V → C (V).",

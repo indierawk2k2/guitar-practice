@@ -102,6 +102,7 @@ class SiteWriter:
         self.scale_library()
         self.songs()
         self.practice()
+        self.play_pages()
 
     # ---------------------------------------------------------------- home
 
@@ -250,7 +251,9 @@ class SiteWriter:
                 '<span class="badge core">Core</span> songs are the ones each level is built around; '
                 '<span class="badge">Alternate</span> songs teach the same things. '
                 '<span class="badge">From your mixes</span> marks songs from your own mixes. '
-                'Within each level, songs run from easiest to hardest.</p>']
+                'Within each level, songs run from easiest to hardest. '
+                '<a href="../play/index.html">Play along</a> with any of them: chords, strum and sections in time, '
+                'with a metronome or your own recording.</p>']
         levels = sorted(by_level)
         if len(levels) > 1:
             body.append('<nav class="jump">%s%s</nav>' % (" ".join(
@@ -282,16 +285,17 @@ class SiteWriter:
             pdf = ""
             if self.pdf_links:
                 pdf = ' <a href="../pdf/song-%s.pdf">Download PDF</a>' % s["id"]
-            body = ('<p class="crumb noprint"><a href="index.html">Songs</a></p>'
+            body = ('<p class="crumb noprint"><a href="index.html">Songs</a> &middot; <a href="../play/%s.html">'
+                    '<strong>Play along</strong></a></p>'
                     '<p class="print-hint noprint">Prints on one US Letter page.%s</p>'
-                    '<article class="sheet song-sheet">%s</article>' % (pdf, self.song_sheet(s, 1)))
+                    '<article class="sheet song-sheet">%s</article>' % (s["id"], pdf, self.song_sheet(s, 1)))
             self.page("songs/%s.html" % s["id"], s["title"], body, "songs", "wide packet")
 
     # ---------------------------------------------------------------- practice
 
     def practice(self):
-        body = ('<h1>Practice</h1>%s<h2>Levels</h2>%s<p class="muted">%s</p>'
-                % (self.fragment("practice", 1), self.roadmap(1, flashcards=True), FLASHCARD_HOWTO))
+        body = ('<h1>Practice</h1>%s<h2>Levels</h2>%s<p class="muted">%s</p>%s'
+                % (self.fragment("practice", 1), self.roadmap(1, flashcards=True), FLASHCARD_HOWTO, PLAY_LINK))
         self.page("practice/index.html", "Practice", body, "practice", "prose")
         for lv in self.proj.levels.values():
             self.page("practice/%s.html" % lv["id"], "Level %d: %s" % (lv["number"], lv["title"]),
@@ -301,6 +305,96 @@ class SiteWriter:
             for w in range(1, len(lv["week_plan"]) + 1):
                 self.page("practice/%s-week-%d.html" % (lv["id"], w),
                           "Level %d, week %d" % (lv["number"], w), self.week_page(lv, w), "practice", "wide packet")
+
+    # ---------------------------------------------------------------- play along (screen only; static/player.js)
+
+    def level_play(self, lv):
+        """On the level page (screen only): play-along links for the level's songs."""
+        ids = [i for i in self.proj.level_refs(lv)["songs"] if i in self.proj.songs]
+        if not ids:
+            return ""
+        return ('<p class="print-hint"><strong><a href="../play/index.html">Play along</a></strong> with this level’s '
+                'songs (chords, strum and sections in time, slowed down and looped): %s</p>'
+                % " &middot; ".join('<a href="../play/%s.html">%s</a>' % (i, escape(self.proj.songs[i]["title"])) for i in ids))
+
+    def play_data(self, s):
+        """Everything the player needs for one song, as JSON (see engine/play.py for the bar format)."""
+        from . import svg
+        p = s["play"]
+        diagrams, names = {}, {}
+        for sym in p["symbols"]:
+            names[sym] = T.pretty_symbol(sym)
+            ch = self.proj.chords.get(s["chords"].get(sym))
+            if ch:
+                diagrams[sym] = svg.chord_svg(ch, labels="none")
+        st = s.get("strum") or {}
+        d = {"id": s["id"], "title": s["title"], "tempo": p["tempo"], "qpb": p["qpb"], "time": p["time"],
+             "bars": p["bars"], "occs": p["occs"], "lines": p["lines"], "meters": p["meters"], "strums": p["strums"],
+             "names": names, "diagrams": diagrams, "timing": p["timing"], "formConfidence": s["form_confidence"],
+             "strumStyle": st.get("style", "")}
+        return json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    @staticmethod
+    def play_setup(s):
+        bits = []
+        if s.get("capo"):
+            bits.append("Capo %d: chord shapes as written, sounding in %s" % (s["capo"], T.pretty_acc(s["key"])))
+        if s.get("detune"):
+            down = s["detune"]
+            notes = " ".join(T.pretty_acc(T.pc_name(T.pc(n) - down, prefer_flat=True)) for n in s["tuning"])
+            bits.append("Tune down %s (%s); shapes as written" % ({1: "a half step", 2: "a whole step"}.get(down, "%d half steps" % down), notes))
+        elif s["tuning"] != T.STANDARD_TUNING:
+            bits.append("Tuning: " + T.tuning_label(s["tuning"]))
+        return " · ".join(bits)
+
+    def play_pages(self):
+        by_level = {}
+        for s in self.proj.songs.values():
+            by_level.setdefault(s.get("level") or 0, []).append(s)
+        role_order = {"core": 0, "alternate": 1}
+        body = ['<p class="crumb"><a href="../songs/index.html">Songs</a> &middot; <a href="../practice/index.html">Practice</a></p>',
+                '<h1>Play along</h1>', self.fragment("play", 1)]
+        body.append(RECORDINGS_HTML)
+        rec = []
+        for n in sorted(by_level):
+            songs = sorted(by_level[n], key=lambda s: (s.get("order", 99), role_order.get(s.get("role"), 2)))
+            lv = next((l for l in self.proj.levels.values() if l["number"] == n), None)
+            head = ("Level %d" % n) if n else "Other songs"
+            if lv:
+                head += ': <a href="%s">%s</a>' % (C.level_href(1, lv["id"]), escape(lv["title"]))
+            items = []
+            for s in songs:
+                rec.append({"id": s["id"], "title": s["title"], "artist": s["artist"], "level": s.get("level") or 0})
+                st = s.get("strum") or {}
+                kind = ("suggested strum" if st.get("style", "strum") == "strum" else st["style"]) if st else "no strum"
+                approx = ' <span class="badge">structure approximate</span>' if s["form_confidence"] != "high" else ""
+                items.append('<li><a href="%s.html"><strong>%s</strong></a> — %s%s%s <span class="rec-has" data-rec="%s"></span>'
+                             '<br><span class="muted">%d bars &middot; %s &middot; ♩ = %d &middot; %s</span></li>'
+                             % (s["id"], escape(s["title"]), escape(s["artist"]), C.song_badges(dict(s, level=None, mix=None)),
+                                approx, s["id"], len(s["play"]["bars"]), escape(s["time"]), s["play"]["tempo"], kind))
+            body.append('<h2 id="level-%d">%s</h2><ul class="toc">%s</ul>' % (n, head, "".join(items)))
+        body.append('<script type="application/json" id="rec-data">%s</script><script src="../recordings.js" defer></script>'
+                    % json.dumps(rec, ensure_ascii=False).replace("</", "<\\/"))
+        self.page("play/index.html", "Play along", "\n".join(body), "songs", "prose")
+        for s in self.proj.songs.values():
+            self.page("play/%s.html" % s["id"], "Play along: %s" % s["title"], self.play_page(s), "songs", "wide play")
+
+    def play_page(self, s):
+        p = s["play"]
+        meta = ["Key of %s" % T.pretty_acc(s["key"]), "♩ = %d%s" % (p["tempo"], "" if s.get("tempo") else " (estimate)"),
+                s["time"]]
+        setup = self.play_setup(s)
+        notes = []
+        approx = []
+        if setup:
+            notes.append('<p class="play-setup"><strong>%s</strong></p>' % escape(setup))
+        if s["form_confidence"] != "high":
+            approx.append('<p class="play-approx"><span class="badge">Structure approximate</span> %s</p>' % C.inline(s["form_note"]))
+        elif s["form_note"]:
+            approx.append('<p class="play-approx muted">%s</p>' % C.inline(s["form_note"]))
+        return PLAY_HTML % {
+            "id": s["id"], "title": escape(s["title"]), "artist": escape(s["artist"]),
+            "meta": escape(" · ".join(meta)), "notes": "".join(notes), "approx": "".join(approx), "data": self.play_data(s), "nbars": len(p["bars"])}
 
     @staticmethod
     def kicker(lv):
@@ -344,9 +438,10 @@ class SiteWriter:
                 '<span class="muted">Or print one week at a time (links below). US Letter, default margins, '
                 '“Headers and footers” off. The packet: cover, the month at a glance, 16 session sheets '
                 '(weeks 1–4 × A–D), then the songs, chords, scales and drills for reference, the practice log and '
-                'the check-in sheet.</span></p><p class="print-hint"><strong>%s</strong>: %d cards, 8 to a page. %s</p>%s</div>'
+                'the check-in sheet.</span></p><p class="print-hint"><strong>%s</strong>: %d cards, 8 to a page. %s</p>%s%s</div>'
                 % (lv["number"], escape(lv["title"]), C.sample_badge(lv), C.inline(lv["summary"]), pdf,
-                   self.flashcards_link(lv, 1), len(self.proj.flashcard_deck(lv)), FLASHCARD_HOWTO, self.weeks_nav(lv)))
+                   self.flashcards_link(lv, 1), len(self.proj.flashcard_deck(lv)), FLASHCARD_HOWTO,
+                   self.level_play(lv), self.weeks_nav(lv)))
         return head + self.packet(lv)
 
     def week_page(self, lv, w):
@@ -718,8 +813,8 @@ class SiteWriter:
         meta = " · ".join(x for x in [it["setup"][0].upper() + it["setup"][1:] if it["setup"] else "", "Key of %s" % T.pretty_acc(s["key"]),
                                       s["time"]] if x)
         form = ""
-        if s.get("form") and len(it["sections"]) == len(s["sections"]):
-            form = '<p class="bform"><strong>Form:</strong> %s</p>' % " → ".join(escape(f) for f in s["form"])
+        if s.get("form_print") and len(it["sections"]) == len(s["sections"]):
+            form = '<p class="bform"><strong>Form:</strong> %s</p>' % " → ".join(escape(f) for f in s["form_print"])
         return ('<div class="bsong"><h3>%s <span class="gnote">%s</span></h3>%s<div class="strips">%s</div></div>'
                 % (escape(s["title"]), escape(meta), form, grids))
 
@@ -928,6 +1023,123 @@ FLASH_MARKS = '<div class="fc-marks">%s</div>' % "".join(
     + ['<i class="v t" style="left:%d%%"></i><i class="v b" style="left:%d%%"></i>' % (x, x) for x in (0, 50, 100)]
     + ['<i class="h l" style="top:%d%%"></i><i class="h r" style="top:%d%%"></i>' % (y, y) for y in (0, 25, 50, 75, 100)])
 
+PLAY_LINK = ('<h2>Play along</h2><p>Every song in the program has a <a href="../play/index.html">play-along player</a>: the chords '
+             'bar by bar, a suggested strum, the sections to loop, from 50% to 100% speed, with a click or with your own '
+             'recording (it stays on your device).</p>')
+
+RECORDINGS_HTML = """<section class="rec-box" id="recordings">
+<h2>Add my recordings</h2>
+<p>Do this once on each device: pick your own copies of the songs (many files, or a whole folder) and each is matched to its song by
+its tags or file name. They are kept in this browser, on this device only; <strong>nothing is uploaded</strong>. Every player then
+opens with its recording loaded. Without recordings the players run in metronome mode.</p>
+<noscript><p>Adding recordings needs JavaScript.</p></noscript>
+<div id="rec-app" class="rec-app" hidden>
+<div class="rec-pick">
+<label class="btn primary">Choose audio files<input type="file" id="rec-files" accept="audio/*,.mp3,.m4a,.aac,.wav,.aif,.aiff,.flac,.ogg" multiple hidden></label>
+<label class="btn" id="rec-folder-btn">Choose a folder<input type="file" id="rec-folder" webkitdirectory multiple hidden></label>
+<span class="muted">or drop files or a folder here</span>
+</div>
+<p id="rec-msg" class="rec-msg" role="status"></p>
+<div id="rec-pending" hidden>
+<ol id="rec-rows" class="rec-rows"></ol>
+<p><button type="button" id="rec-save" class="primary">Save matched recordings on this device</button> <button type="button" id="rec-cancel">Clear list</button></p>
+</div>
+<p><span id="rec-have"></span> <span id="rec-quota" class="muted"></span></p>
+<p><button type="button" id="rec-clear" hidden>Remove recordings from this device</button></p>
+</div>
+</section>"""
+
+PLAY_HTML = """<p class="crumb"><a href="index.html">Play along</a> &middot; <a href="../songs/%(id)s.html">Chart</a> &middot; <a href="index.html#recordings">Add my recordings</a></p>
+<h1 class="play-title">%(title)s</h1>
+<p class="meta"><strong>%(artist)s</strong> &middot; %(meta)s</p>
+%(notes)s
+<noscript><p>The player needs JavaScript. The <a href="../songs/%(id)s.html">chart</a> works without it.</p></noscript>
+<div id="pl-app" class="player" hidden>
+<section class="stage" id="pl-stage" aria-label="Now playing">
+ <div class="banner"><span class="sec" id="pl-sec"></span><span class="pass" id="pl-pass"></span><span class="count" id="pl-count" hidden></span></div>
+ <div class="lines"><div class="line cur" id="pl-line0"></div><div class="line nxt" id="pl-line1"></div></div>
+ <div class="strum" id="pl-strum"></div>
+ <div class="dgms"><figure class="dgm" id="pl-dnow"></figure><figure class="dgm nxt" id="pl-dnext"></figure></div>
+</section>
+<section class="transport" aria-label="Transport">
+ <div class="tbtns">
+  <button type="button" id="pl-restart" aria-label="Back to the start (of the loop)"></button>
+  <button type="button" id="pl-prev" aria-label="Previous bar"></button>
+  <button type="button" id="pl-play" class="big" aria-label="Play"></button>
+  <button type="button" id="pl-next" aria-label="Next bar"></button>
+  <button type="button" id="pl-loop" aria-pressed="false" aria-label="Loop this section"></button>
+  <button type="button" id="pl-click" aria-pressed="true" aria-label="Metronome click"></button>
+ </div>
+ <p class="posline"><span id="pl-pos"></span> &middot; <span id="pl-time"></span> <span id="pl-loopname" class="loopname"></span></p>
+ <div class="speed">
+  <button type="button" id="pl-slower" aria-label="Slower by 1%%">−</button>
+  <input type="range" id="pl-speed" min="50" max="100" step="1" value="100" aria-label="Speed, percent">
+  <button type="button" id="pl-faster" aria-label="Faster by 1%%">+</button>
+  <output id="pl-speedout" for="pl-speed"></output>
+ </div>
+ <div class="presets" role="group" aria-label="Speed presets"><button type="button" data-speed="50">50%%</button><button type="button" data-speed="60">60%%</button><button type="button" data-speed="70">70%%</button><button type="button" data-speed="80">80%%</button><button type="button" data-speed="90">90%%</button><button type="button" data-speed="100">100%%</button></div>
+</section>
+<section class="rec" id="pl-rec" aria-label="Recording">
+ <div class="rec-row">
+  <label class="btn file">Choose your recording<input type="file" id="pl-file" accept="audio/*,.mp3,.m4a,.aac,.wav,.aif,.aiff,.flac,.ogg" hidden></label>
+  <span class="rec-now"><strong id="pl-recname">No recording loaded</strong> <span id="pl-recsrc" class="muted">metronome mode</span></span>
+  <button type="button" id="pl-forget" hidden>Forget</button>
+ </div>
+ <div class="modes" id="pl-modes" role="group" aria-label="Play with" hidden>
+  <button type="button" data-mode="audio" aria-pressed="false">Recording</button><button type="button" data-mode="metro" aria-pressed="true">Metronome</button>
+ </div>
+ <p class="rec-hint muted">Your own file, played in this browser: nothing is uploaded. Drop a file here, or <a href="index.html#recordings">add all your recordings at once</a>.</p>
+ <p id="pl-status" class="status" role="status"></p>
+</section>
+%(approx)s
+<section class="occs" aria-label="Sections">
+ <h2>Sections</h2>
+ <p class="muted small">In the song's running order (%(nbars)s bars). Tap a name to jump there, <strong>Loop</strong> to repeat it; tap any bar to jump to it.</p>
+ <ol id="pl-occs" class="occ-list"></ol>
+</section>
+<details class="panel" id="pl-loopbox">
+ <summary>Loop a range</summary>
+ <p><label>From <select id="pl-from"></select></label> <label>to <select id="pl-to"></select></label> <button type="button" id="pl-loopsecs">Loop sections</button></p>
+ <p><label>Bars <input type="number" id="pl-bara" min="1" value="1" inputmode="numeric"></label> <label>to <input type="number" id="pl-barb" min="1" inputmode="numeric"></label> <button type="button" id="pl-loopbars">Loop bars</button></p>
+ <p><label class="check"><input type="checkbox" id="pl-countin"> One-bar count-in before each pass (and when you press play)</label></p>
+ <p><span id="pl-loopstate" class="muted"></span> <button type="button" id="pl-loopoff">Stop looping</button></p>
+</details>
+<details class="panel" id="pl-sync">
+ <summary>Sync to your recording</summary>
+ <div id="pl-sync-off"><p class="muted">Load a recording first. The bars of a recording only line up with the chart once the player knows where bar 1 starts and the tempo, or a tapped timing map.</p></div>
+ <div id="pl-sync-on" hidden>
+  <p>Timing: <span id="pl-mapsrc"></span> <button type="button" id="pl-reset" hidden>Forget my timing</button></p>
+  <h3>Bar 1</h3>
+  <p>Starts at <strong id="pl-offset"></strong> <button type="button" id="pl-bar1">Tap: bar 1 starts now</button></p>
+  <p class="nudge"><button type="button" data-nudge="-0.5">−0.5 s</button><button type="button" data-nudge="-0.05">−0.05 s</button><button type="button" data-nudge="0.05">+0.05 s</button><button type="button" data-nudge="0.5">+0.5 s</button></p>
+  <h3>Tempo</h3>
+  <p>♩ = <strong id="pl-tempo"></strong><span id="pl-tempo-h" class="muted"></span></p>
+  <p class="nudge"><button type="button" data-tempo="-1">−1</button><button type="button" data-tempo="-0.1">−0.1</button><button type="button" data-tempo="0.1">+0.1</button><button type="button" data-tempo="1">+1</button></p>
+  <h3>Tap along</h3>
+  <p class="muted small">Play the recording and tap on each downbeat (or each section's first downbeat). The taps become the timing map, saved on this device. Space or T also taps.</p>
+  <p><label>Tap <select id="pl-tapmode"><option value="bars">every bar</option><option value="sections">each section start</option></select></label> <button type="button" id="pl-tapstart">Start tapping</button></p>
+  <p id="pl-tapnext" role="status"></p>
+  <p><button type="button" id="pl-tap" class="tap" hidden>Tap</button> <button type="button" id="pl-tapundo" hidden>Undo</button> <button type="button" id="pl-tapdone" hidden>Finish</button> <button type="button" id="pl-tapcancel" hidden>Cancel</button></p>
+  <h3>Export</h3>
+  <p class="muted small">To keep a timing map, paste it into the song's data as <code>"timing"</code> (AUTHORING.md). Or paste one here and use it.</p>
+  <textarea id="pl-json" rows="3" spellcheck="false" aria-label="Timing map as JSON"></textarea>
+  <p><button type="button" id="pl-copy">Copy</button> <button type="button" id="pl-download">Download</button> <button type="button" id="pl-import">Use pasted timing</button></p>
+ </div>
+</details>
+<details class="panel">
+ <summary>Keys and tips</summary>
+ <ul class="small">
+  <li><kbd>Space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> previous / next bar · <kbd>↑</kbd> <kbd>↓</kbd> (or <kbd>Shift</kbd>+arrows) previous / next section · <kbd>L</kbd> loop this section · <kbd>M</kbd> click on/off · <kbd>−</kbd> <kbd>+</kbd> speed.</li>
+  <li>The strum row is a <strong>suggested</strong> pattern to play along with, not a transcription.</li>
+  <li>The screen stays awake while playing where the browser allows it.</li>
+ </ul>
+</details>
+</div>
+<script type="application/json" id="play-data">%(data)s</script>
+<script src="../player.js" defer></script>
+"""
+
+
 
 def flashcards_name(lv):
     """'level-01' -> 'flashcards-level-01' (the page and PDF name)."""
@@ -1113,7 +1325,7 @@ def _estimate(proj, it, dense=0):
         s = proj.songs[it["song"]]
         hs = [0.24 + 0.29 * ((len(sec["bars"]) + 3) // 4) + (0.15 * (1 + len(sec["note"]) // 60) if sec["note"] else 0) + 0.06
               for sec in s["sections"] if sec["name"] in it["sections"]]
-        form = 0.2 * (1 + len(" → ".join(s["form"])) // 95) if s.get("form") and len(it["sections"]) == len(s["sections"]) else 0
+        form = 0.2 * (1 + len(" → ".join(s["form_print"])) // 95) if s.get("form_print") and len(it["sections"]) == len(s["sections"]) else 0
         return max(sum(hs) / 2.0 + 0.25, max(hs) if hs else 0) + 0.34 + form  # one song: strips in two columns
     if it["kind"] == "answer":
         return 0.45
@@ -1147,7 +1359,7 @@ def _songs_h(proj, songs, side):
     cols = []
     for sg in songs:
         s = proj.songs[sg["song"]]
-        form = 0.2 * (1 + len(" → ".join(s["form"])) // 50) if s.get("form") and len(sg["sections"]) == len(s["sections"]) else 0
+        form = 0.2 * (1 + len(" → ".join(s["form_print"])) // 50) if s.get("form_print") and len(sg["sections"]) == len(s["sections"]) else 0
         cols.append(sum(0.26 + 0.3 * ((len(sec["bars"]) + 3) // 4) + (0.15 * (1 + len(sec["note"]) // 45) if sec["note"] else 0)
                         + 0.06 for sec in s["sections"] if sec["name"] in sg["sections"]) + 0.34 + form)
     return max(cols)

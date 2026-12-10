@@ -28,14 +28,35 @@
     }
   ],
   "form": [
-    "Intro riff",
-    "Verse / chorus cycle"
+    {
+      "section": "Intro riff"
+    },
+    {
+      "section": "Verse / chorus cycle",
+      "label": "Verse 1 and chorus",
+      "repeat": 5
+    },
+    {
+      "label": "Verse 2 and chorus",
+      "bars": "G | D | C G | D",
+      "repeat": 5
+    },
+    {
+      "label": "Verse 3 and chorus",
+      "bars": "G | D | C G | D",
+      "repeat": 4
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Intro riff",
       "bars": "G | D | C | D",
-      "repeat": 2
+      "repeat": 2,
+      "strum": {
+        "style": "riff",
+        "note": "The top-string triad riff (G, then D and C as 1st inversions) from the tab."
+      }
     },
     {
       "name": "Verse / chorus cycle",
@@ -43,6 +64,12 @@
       "note": "Verses cycle G–D–C–(G)–D; the chorus uses the same chords with a Dsus4–D decoration."
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "Verse and chorus share one cycle; the cycle counts per verse are approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU"
+  },
   "why": "**Top-string triads as a riff**: C and D in first inversion (9-8-8, 11-10-10) and a root-position G (12-12-10), all on strings 3-2-1.",
   "hard_change": "**G triad (12-12-10) → D triad (11-10-10)**: the 3rd-string finger slides down a fret while the 1st string stays put.",
   "theory": "I–V–IV–V in G. G is a root-position triad; the D and C triads are 1st inversions (F♯ and E on the bottom).",

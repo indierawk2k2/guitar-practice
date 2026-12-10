@@ -31,20 +31,64 @@
     }
   ],
   "form": [
-    "Intro",
-    "Verse",
-    "Verse′",
-    "Mantra",
-    "Refrain",
-    "Verse",
-    "Verse′",
-    "Mantra",
-    "Refrain",
-    "Verse",
-    "Verse′",
-    "Mantra",
-    "Refrain"
+    {
+      "section": "Intro"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Verse′",
+      "label": "Verse 1 (second half)"
+    },
+    {
+      "section": "Mantra",
+      "label": "Mantra 1"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Verse′",
+      "label": "Verse 2 (second half)"
+    },
+    {
+      "section": "Mantra",
+      "label": "Mantra 2"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 2"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Verse′",
+      "label": "Verse 3 (second half)"
+    },
+    {
+      "section": "Mantra",
+      "label": "Mantra 3"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 3"
+    },
+    {
+      "label": "Outro (fade)",
+      "bars": "D | % | % | %",
+      "repeat": 2
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Intro",
@@ -69,6 +113,13 @@
       "repeat": 2
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "The fading outro (the mantra over a D drone) is approximate; follow the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "note": "Light and even; keep the pulse gentle."
+  },
   "why": "Three minor colours in a row (Bm, F♯m, Em7) and the **iv minor** (Gm in D) as an E-shape barre.",
   "hard_change": "**Em7 → Gm barre**. Keep the G on the top string as the common tone; land the barre on beat 1.",
   "theory": "I–vi–iii–ii–V; Verse′ swaps V for the borrowed iv (Gm), a B♮/B♭ cross-relation. The refrain is V–IV–I.",

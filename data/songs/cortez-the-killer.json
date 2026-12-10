@@ -23,6 +23,55 @@
       "note": "Repeated throughout; the solos run over the same loop. Add hammer-ons inside Em7 and on the B string over Am11."
     }
   ],
+  "form": [
+    {
+      "section": "The vamp (whole song)",
+      "label": "Intro solo",
+      "repeat": 24
+    },
+    {
+      "section": "The vamp (whole song)",
+      "label": "Verse 1",
+      "repeat": 4
+    },
+    {
+      "section": "The vamp (whole song)",
+      "label": "Verse 2",
+      "repeat": 4
+    },
+    {
+      "section": "The vamp (whole song)",
+      "label": "Verse 3",
+      "repeat": 4
+    },
+    {
+      "section": "The vamp (whole song)",
+      "label": "Solo",
+      "repeat": 6
+    },
+    {
+      "section": "The vamp (whole song)",
+      "label": "Verse 4",
+      "repeat": 4
+    },
+    {
+      "section": "The vamp (whole song)",
+      "label": "Verse 5",
+      "repeat": 4
+    },
+    {
+      "section": "The vamp (whole song)",
+      "label": "Outro solo",
+      "repeat": 6
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "One loop throughout; the long intro solo and the pass counts per verse are approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-D-DUDU",
+    "note": "Laid back; let the open D strings ring and add the hammer-ons."
+  },
   "why": "A **modal vamp with common-tone voice leading** — the open top strings hold G–B–D across all three chords — and a first altered tuning.",
   "hard_change": "Keeping **hammer-on embellishments in time** across the 4-bar cycle.",
   "theory": "i7–♭VII–iv7 in E Aeolian. The open D on top makes every chord a 7th or 11th.",

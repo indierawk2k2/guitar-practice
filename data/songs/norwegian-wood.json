@@ -36,7 +36,11 @@
       "name": "Intro (hook over D)",
       "bars": "D | % | % | % | % | % | % | %",
       "repeat": 2,
-      "note": "The hook melody uses the ♭7 (C on the B string, fret 1)."
+      "note": "The hook melody uses the ♭7 (C on the B string, fret 1).",
+      "strum": {
+        "style": "riff",
+        "note": "The hook melody inside the D shape (C on the B string), or strum D."
+      }
     },
     {
       "name": "Verse",
@@ -53,6 +57,63 @@
       "bars": "Dm | % | % | % | G | % | % | % | Dm | % | % | % | Em | % | A | %"
     }
   ],
+  "form": [
+    {
+      "section": "Intro (hook over D)",
+      "label": "Intro"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1",
+      "repeat": 2
+    },
+    {
+      "section": "Verse phrase end",
+      "label": "Verse 1 end"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2",
+      "repeat": 2
+    },
+    {
+      "section": "Verse phrase end",
+      "label": "Verse 2 end"
+    },
+    {
+      "section": "Intro (hook over D)",
+      "label": "Instrumental"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 2"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3",
+      "repeat": 2
+    },
+    {
+      "section": "Verse phrase end",
+      "label": "Verse 3 end"
+    },
+    {
+      "section": "Intro (hook over D)",
+      "label": "Outro",
+      "repeat": 1
+    }
+  ],
+  "form_confidence": "medium",
+  "form_note": "Verse lengths are approximate (the chart says length by ear).",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DUDU",
+    "note": "3/4 with a lilt: down on 1, then down-up on 2 and 3."
+  },
   "why": "**Chord-melody** — a melody played inside a held chord — plus Mixolydian (♭7) and Dorian (minor i with major IV) side by side.",
   "hard_change": "**Hook melody notes over D** without losing the 3/4 strum.",
   "theory": "Verse is I with a melodic ♭7 (Mixolydian). Bridge i–IV (Dm–G, Dorian colour), then ii–V (Em–A) back to I.",

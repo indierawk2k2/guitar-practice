@@ -18,7 +18,7 @@ Python 3 standard library only. No packages to install.
 | `python3 build.py` | Validate everything, then build the website into `site/`. |
 | `python3 build.py check` | Validate only (including chapter shortcodes); writes nothing. |
 | `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, each level's chord flashcards to `out/pdf/flashcards-<level-id>.pdf` (§6, "Chord flashcards"), and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. Before printing it measures every sheet's back in the browser and makes any back that runs over denser (see "Fitting a sheet"). **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does), or if a flashcard deck does not print on exactly ceil(cards / 8) pages. |
-| `python3 build.py serve [PORT]` | Serve `site/` at `http://localhost:8000/` (builds first if `site/` is missing). |
+| `python3 build.py serve [PORT]` | Serve `site/` at `http://localhost:8000/` (builds first if `site/` is missing). Also serves your own recordings from the git-ignored `local/audio/` to the play-along player (§5, "Local audio"). |
 | `python3 build.py samples` | List every entry still marked as a sample. |
 | `python3 build.py clean` | Delete `site/` and `out/`. |
 
@@ -49,7 +49,11 @@ engine/                     the build engine (no content here)
   content.py                  chapter front matter + shortcodes
   pages.py                    every generated page, incl. the print packet
   pdf.py                      headless-browser PDF printing
+  play.py                     the play-along player's view of a song: form, strum, timing (§5)
 static/style.css            the one stylesheet (screen light/dark + print)
+static/player.js            the play-along player (plain JavaScript, no dependencies)
+static/recordings.js        "Add my recordings" on the Play along index page
+local/audio/                YOUR recordings for `build.py serve` — git-ignored, never committed or deployed
 data/
   site.json                   site title and tagline
   chords/*.json               chord shapes
@@ -379,7 +383,13 @@ for lyrics and unknown fields are rejected.
 | `level` | no | Level number this song belongs to (informational). |
 | `chords` | yes | Map **symbol used in the bars → chord id**. The grid shows the symbol; the diagram row shows the chord. One symbol can map to any voicing (e.g. `"G": "G_barre_E3"`). |
 | `sections` | yes | Ordered list; each `{name, bars, repeat?, note?}`. |
-| `form` | no | Play order by section name (names must exist). |
+| `form` | no (give it) | The running order, for the play-along player: a list of section occurrences (see "The play-along player" below). Without it the player runs the sections once each, marked approximate. |
+| `print_form` | no | `true` = print the Form line (the `section` names of `form`, in order) on the chart. Set on the charts that printed a form before the player existed; leave it off elsewhere so charts don't change. |
+| `form_confidence` | no | `"high"` (default when `form` is given), `"medium"` or `"low"`: how sure the running order and repeat counts are. Not high → the player shows "Structure approximate" and `form_note`. |
+| `form_note` | with medium/low | One line saying what is approximate ("Repeat counts of the vamp are by ear"). |
+| `strum` | no (give it) | The suggested play-along strum, or a style instead of one (below). A section may carry its own `strum`. |
+| `timing` | no | A timing map for a recording (below). |
+| `play_tempo` | if no `tempo` | BPM the player runs at, for songs with no printed `tempo` (not printed). |
 | `why`, `hard_change` | yes | Teaching notes. `**bold**` / `*italic*` allowed. |
 | `tips` | no | List of strings. |
 | `sample` | no | |
@@ -422,6 +432,102 @@ per row are drawn.
 `"repeat": 3` draws repeat barlines around the section with "×3". Validation
 warns about symbols in `chords` that no bar uses. There are no 1st/2nd endings:
 write the second ending as its own section ("Bridge, 2nd time").
+
+### The play-along player
+
+Every song gets a player at `play/<id>.html` (linked from the song page, the Songs and Practice indexes and the
+level pages; listed by level on `play/index.html`). It runs the chart bar by bar in the song's real running order
+— section banner, the current and next line of bars with the chord being played highlighted, the strum row with
+the current stroke, the current and next chord diagrams — against a clock: a Web Audio metronome (**metronome
+mode**, always available) or the player's **own recording**, played from a file on their device. Speed 50–100 %
+in 1 % steps (pitch preserved), jump to any bar or section, loop a section, a range of sections or a bar range,
+optional one-bar count-in, keyboard shortcuts, wake lock. Nothing is printed: the packets and song charts are
+unchanged (only `print_form` puts a Form line on a chart).
+
+**No audio in the repository or on the site, ever.** The recordings are commercial; the site only plays files the
+player chooses on their own device, and nothing is uploaded.
+
+**`form` — the running order.** A list; each item is a section name, or an object:
+
+```json
+"form": [
+  {"label": "Intro", "bars": "A | % | % | %"},
+  {"section": "Section A (the verse)", "label": "Verse 1"},
+  {"section": "Section B (the turn)", "label": "Turn 1", "repeat": 2},
+  {"section": "Outro", "repeat": 2}
+],
+"form_confidence": "medium",
+"form_note": "The passes of each turn are by ear."
+```
+
+| Key | Meaning |
+|---|---|
+| `section` | A section name. The occurrence plays that section's bars. |
+| `bars` | Instead of `section`: the occurrence's own bars (bar syntax), for an ending or tag the chart doesn't draw. Needs `label`. Not printed. |
+| `label` | What the player shows ("Verse 2", "Chorus 1", "Solo"). Default: the section name, numbered when the section occurs more than once. **Section names only, never lyric lines.** |
+| `repeat` | Passes of the bars in this occurrence (default: the section's `repeat`). |
+| `strum` | A strum for this occurrence only. |
+
+Each occurrence is listed in the player and can be looped; its bars are numbered through the whole song (bar
+1 … N), which is what a timing map refers to. A section's time signature resets at each pass, as on the chart.
+
+**`strum` — a suggested strum, not a transcription.** Keep it simple and idiomatic for the song's feel and tempo.
+
+```json
+"strum": {"unit": 8, "pattern": "D-DU-UDU", "patterns": {"7/8": "D-D-D-U", "11/8": "D-UD-UD-UD-"},
+          "note": "Light and bouncy."}
+```
+
+`pattern` is one bar of the song's `time` in steps of `unit` (8 = eighth notes, 16 = sixteenths): `D` down, `U` up,
+`-` no stroke (spaces and `|` are ignored). The step count must fill the bar: 4/4 = 8 eighths or 16 sixteenths,
+3/4 = 6 eighths, 6/8 = 6. `patterns` covers bars in other time signatures (`[7/8]` bars and so on), keyed by
+signature; an odd bar with no pattern gets one down-stroke per beat or group, marked as such. The counts under
+the steps are computed: `1 + 2 +` / `1 e + a 2 e + a` in x/4, and each eighth-note group counted from 1 in x/8
+(`[7/8=2+2+3]` → `1 2 1 2 1 2 3`). For a part that is not strummed, give a style and say what to play instead:
+`{"style": "fingerpicked" | "arpeggio" | "riff", "note": "Thumb on the bass, fingers on top."}`. A section's
+own `strum` (in its section object) overrides the song's.
+
+**Tempo.** The player runs at `tempo` (or `play_tempo`). It counts quarter notes in x/4, dotted quarters for a
+song whose `time` is 6/8, 9/8 or 12/8, and the bar's own eighths inside an odd bar (a 7/8 bar is 3½ quarters).
+
+**`timing` — a timing map for a recording.** Bar times depend on the recording, so a map belongs to one recording:
+
+```json
+"timing": {"recording": "Album version, 4:50", "tempo": 73.6,
+           "anchors": [[1, 2.35], [5, 15.31], [17, 54.2]]}
+```
+
+`anchors` are `[bar, seconds]`: the downbeat of form bar *bar* (1-based; N + 1 = the end of the last bar) is at
+*seconds* in the recording. At least one; both numbers rise. Between two anchors the bars share the time in
+proportion to their length; before the first and after the last the map's `tempo` carries on (else the tempo of
+the nearest pair of anchors, else the song's). One anchor = "bar 1 starts here, at this tempo"; one per bar =
+a tapped map. `recording` says which recording it fits (no personal details).
+
+The player's **Sync** panel makes maps on the device: set where bar 1 starts ("Tap: bar 1 starts now", ± nudges),
+fine-tune the tempo, or **tap along** with the recording on every downbeat or every section start. A map is saved
+in that browser (`localStorage`, per song) and used before the one in the data; **Export** copies or downloads it
+in exactly this format, to paste into the song file as `timing`.
+
+**Recordings on the device.** The player looks for a recording in this order (`SOURCES` in `static/player.js`;
+a new kind of source is one more entry there): the browser's own store (IndexedDB `gp-play` / `recordings`,
+keyed by song id), then the local folder below. "Choose your recording" (or dropping a file on the page) loads a
+file with an object URL and stores it for that song. **Add my recordings** on `play/index.html` takes many files
+or a whole folder at once, matches each to a song by its ID3 title/artist (MP3) or its file name
+("07 Fake Plastic Trees.m4a"), shows the matches to fix or skip, stores them, and shows which songs have one,
+the storage used and a "remove recordings from this device" button. If storage is unavailable or full, everything
+still works in metronome mode, and a picked file plays for that visit.
+
+**Local audio (on the Mac).** Put files named `<song-id>.<ext>` (`fake-plastic-trees.m4a`; mp3, m4a, aac, wav,
+aiff, flac, ogg…) in `local/audio/` (git-ignored) and run `python3 build.py serve`: it serves them at
+`/local-audio/` (with HTTP Range requests, so the player can seek) and a generated `/local-audio/manifest.json`, and each player opens with its file loaded. The
+folder is never built into `site/`, so nothing of it reaches GitHub Pages; the player only asks for it on
+`localhost`.
+
+**Validation** (`python3 build.py`): `form` sections exist, own-bars use the song's chord symbols, labels are
+given where needed, repeats ≥ 1; strum styles, units, step characters and step counts per time signature; timing
+anchors in range and rising; every song has a tempo for the player. Warnings: a song with no `form` or no `strum`,
+and medium/low confidence without a `form_note`. For testing in a browser console, `GPPlayer.info()` reports the
+position, chord, loop and timing (also `seekBar`, `play`, `pause`, `setSpeed`, `setLoop`).
 
 ### The song page and its print
 
@@ -774,7 +880,8 @@ option separator (for `grid`, the bar separator; options go after `;`).
 - `data/site.json`: `{"title": "...", "tagline": "..."}`. No personal details.
 - Optional intro fragments (HTML + shortcodes, no front matter), placed at the
   top of generated pages: `content/pages/home.html`, `learn.html`,
-  `chords.html`, `scales.html`, `songs.html`, `practice.html`. The home page
+  `chords.html`, `scales.html`, `songs.html`, `practice.html`, `play.html` (the Play along index: "How to use
+  the player"). The home page
   also lists the level roadmap automatically.
 
 ---
@@ -853,6 +960,10 @@ each session must be one sheet that a player can use without any other page.
   normalise it in the matching `normalize_*` function, render it in
   `engine/pages.py`, and document it here. Unknown fields are rejected, so a
   field that isn't in `SCHEMAS` can't be used by authors.
+- The play-along player: data → `engine/play.py` (validation and the bar-by-bar expansion), the page and its
+  JSON → `play_page` / `play_data` in `engine/pages.py`, behaviour → `static/player.js`, the bulk recording
+  picker → `static/recordings.js`, styles → the "play along" block of `static/style.css` (every rule scoped
+  under `.player`, so nothing reaches the packets). New static files go in `STATIC_FILES` in `build.py`.
 - Level `reading` slugs are checked in `build.py` `validate()`, because chapters
   load after the data files.
 - New shortcode → `BLOCK_CODES`/`INLINE_CODES` and `Renderer.block_code` /

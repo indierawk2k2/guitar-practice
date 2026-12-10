@@ -34,18 +34,57 @@
     }
   ],
   "form": [
-    "Verse a",
-    "Verse a",
-    "Verse b",
-    "Bridge",
-    "Verse a",
-    "Verse b",
-    "Verse a",
-    "Verse b",
-    "Bridge",
-    "Verse a",
-    "Verse b"
+    {
+      "section": "Verse a",
+      "label": "Intro"
+    },
+    {
+      "section": "Verse a",
+      "label": "Verse 1 (a)"
+    },
+    {
+      "section": "Verse b",
+      "label": "Verse 1 (b)"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 1"
+    },
+    {
+      "section": "Verse a",
+      "label": "Verse 2 (a)"
+    },
+    {
+      "section": "Verse b",
+      "label": "Verse 2 (b)"
+    },
+    {
+      "section": "Verse a",
+      "label": "Solo (a)"
+    },
+    {
+      "section": "Verse b",
+      "label": "Solo (b)"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 2"
+    },
+    {
+      "section": "Verse a",
+      "label": "Verse 3 (a)"
+    },
+    {
+      "section": "Verse b",
+      "label": "Verse 3 (b)"
+    },
+    {
+      "label": "Outro (fade)",
+      "bars": "Am | Am/G | Am/F# | Fmaj7 | Am | G | D | E",
+      "repeat": 3
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Verse a",
@@ -62,6 +101,13 @@
       "repeat": 2
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "The length of the fading outro is approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-D-D-D-",
+    "note": "On-beat strums with the piano."
+  },
   "why": "A **chromatic descending bass under a held chord** (A–G–F♯–F): the core slash-chord idea, and a bridge in the parallel major.",
   "hard_change": "**Am/F♯ (thumb on F♯) → Fmaj7**. The Am fingers stay; the thumb lets go and the ring finger takes F on the 4th string.",
   "theory": "i–VII–IV (major, Dorian colour)–V in A minor. The bridge shifts to A major: I–iii–vi–iii–ii–V.",

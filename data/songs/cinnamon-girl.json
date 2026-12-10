@@ -8,6 +8,7 @@
   "mix": false,
   "confidence": "medium",
   "key": "D",
+  "play_tempo": 132,
   "tuning": "D A D G B D",
   "feel": "Heavy riff with ringing open D strings, about 132 bpm (estimate)",
   "chords": {
@@ -19,18 +20,50 @@
     "Am7": "Am7_ddropD"
   },
   "form": [
-    "Riff 1",
-    "Verse",
-    "Riff 1",
-    "Verse",
-    "Middle 8",
-    "Verse"
+    {
+      "section": "Riff 1",
+      "label": "Intro riff",
+      "repeat": 4
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1",
+      "repeat": 4
+    },
+    {
+      "section": "Riff 1",
+      "label": "Riff",
+      "repeat": 2
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2",
+      "repeat": 4
+    },
+    {
+      "section": "Middle 8"
+    },
+    {
+      "section": "Verse",
+      "label": "Solo and last verse",
+      "repeat": 8
+    },
+    {
+      "label": "Ending riff",
+      "bars": "N.C. | N.C.",
+      "repeat": 2
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Riff 1",
       "bars": "N.C. | N.C.",
-      "note": "Riff 1 is a single-note figure: read it from Howard Wright's tab."
+      "note": "Riff 1 is a single-note figure: read it from Howard Wright's tab.",
+      "strum": {
+        "style": "riff",
+        "note": "Single-note riff from the tab; until you have it, let the open D strings ring."
+      }
     },
     {
       "name": "Verse",
@@ -42,6 +75,13 @@
       "bars": "Cadd2 | Am11 | Cadd2 | Am11 | Cadd2 | Am11 | Gm7 | % | Am7"
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "Repeat counts of the verse loop and riffs are approximate; follow the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-D-D-DU",
+    "note": "Hard and even, open D strings ringing; riff 2 fills the gaps once you have it."
+  },
   "why": "**Double drop D**, one-finger 6-string barres for m7 chords (Gm7 and Am7 are a barre plus two notes), and riff-plus-chord playing.",
   "hard_change": "**Middle-8 Gm7 → Am7**: the whole shape slides two frets at volume.",
   "theory": "I–v–♭VII–IV over D (Mixolydian/Dorian mixture). The middle 8's iv7 → v7 (Gm7–Am7) are both borrowed minors.",

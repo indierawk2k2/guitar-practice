@@ -30,15 +30,47 @@
     }
   ],
   "form": [
-    "Intro",
-    "Verse",
-    "Pre-chorus",
-    "Chorus",
-    "Intro",
-    "Verse",
-    "Pre-chorus",
-    "Chorus"
+    {
+      "section": "Intro"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Pre-chorus",
+      "label": "Pre-chorus 1"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 1"
+    },
+    {
+      "section": "Intro",
+      "label": "Interlude"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Pre-chorus",
+      "label": "Pre-chorus 2"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 2"
+    },
+    {
+      "label": "Organ solo",
+      "bars": "Am7 D | Am7 D | Am7 F | Am7 D | Am7 D | Am7 D | Am7 F | A"
+    },
+    {
+      "label": "Chorus 3",
+      "bars": "Am7 D | Am7 F | Am7 D | Am7 F | Am7 D | A | A"
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Intro",
@@ -59,6 +91,13 @@
       "bars": "Am7 D | Am7 F | Am7 D | Am7 F | Am7 D | A | A"
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "The organ solo and last chorus after the charted form are approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-D-D-D-",
+    "note": "Short, choked strums: release the chord right after each hit."
+  },
   "why": "A **Dorian i7–IV vamp**, then switching between Dorian (D major) and Aeolian (Dm) inside one section, with a Picardy A major at cadences.",
   "hard_change": "**Pre-chorus D → Dm → Am7** at the half-bar: only the top-string finger moves for D → Dm.",
   "theory": "i7–IV (Dorian). The pre-chorus is IV → iv (Dorian → Aeolian), ending on V7 (E7). Cadences land on I-major (A).",

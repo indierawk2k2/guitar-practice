@@ -8,6 +8,7 @@
   "mix": true,
   "confidence": "medium",
   "key": "D",
+  "play_tempo": 126,
   "feel": "Bright eighth-note pop strum, about 126 bpm (estimate); modulates up to E",
   "chords": {
     "D": "D_open",
@@ -51,6 +52,56 @@
       "note": "Fade."
     }
   ],
+  "form": [
+    {
+      "section": "Intro",
+      "label": "Intro",
+      "repeat": 2
+    },
+    {
+      "section": "Verse (in D)",
+      "label": "Verse 1",
+      "repeat": 2
+    },
+    {
+      "section": "Verse (in D)",
+      "label": "Verse 2",
+      "repeat": 2
+    },
+    {
+      "section": "Pre-chorus"
+    },
+    {
+      "section": "Verse (in E)",
+      "label": "Verse 3",
+      "repeat": 2
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 1"
+    },
+    {
+      "section": "Verse (in E)",
+      "label": "Verse 4",
+      "repeat": 2
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 2"
+    },
+    {
+      "section": "Outro",
+      "label": "Outro (fade)",
+      "repeat": 6
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "The verse lengths and repeats are approximate; follow the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "note": "Bright pop eighths."
+  },
   "why": "**E- and A-shape barres away from open position** (C♯m, G♯m, F♯, B) and a **whole-step key change**.",
   "hard_change": "**C♯m (A-shape, 4th fret) → G♯m (E-shape, 4th fret) → F♯ (E-shape, 2nd fret)**. The index stays at fret 4 for the first change.",
   "theory": "D → E through V/V (A–B in the pre-chorus). In E the bridge is iii (G♯m) – II (F♯, V/V) – IV – V.",

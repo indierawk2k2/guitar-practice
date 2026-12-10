@@ -46,6 +46,60 @@
       "bars": "A | F#m | D | A"
     }
   ],
+  "form": [
+    {
+      "label": "Intro",
+      "bars": "A | % | % | %"
+    },
+    {
+      "section": "Section A (the verse)",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Section B (the turn)",
+      "label": "Turn 1",
+      "repeat": 2
+    },
+    {
+      "section": "Section A (the verse)",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Section B (the turn)",
+      "label": "Turn 2",
+      "repeat": 4
+    },
+    {
+      "section": "Section A (the verse)",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Section B (the turn)",
+      "label": "Turn 3",
+      "repeat": 4
+    },
+    {
+      "section": "Section B (the turn)",
+      "label": "Bridge",
+      "repeat": 3
+    },
+    {
+      "section": "Outro",
+      "label": "Outro",
+      "repeat": 2
+    },
+    {
+      "label": "Ending",
+      "bars": "A | %"
+    }
+  ],
+  "form_confidence": "medium",
+  "form_note": "The order (verse and turn three times, the bridge, the outro) is the record's; the intro length and the passes of each turn and of the outro are by ear and the record runs a little longer, so tap it along in the sync panel.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "note": "Quiet and even. In verse 1 four slow down-strums a bar is fine; dig in from verse 3, when the band is loud."
+  },
   "why": "Slow, forgiving, and built on one idea: **one 2nd-fret grip held while the bass moves under it** — open A, then the thumb's F♯, then the index's B — with sus4 and sus2 colours one finger away. Every new move is small; the tempo gives you time to make it.",
   "hard_change": "**A → Dmaj9/F♯.** Finger A index–middle–ring; keep middle and ring on strings 3–2, lift the index, wrap the thumb over to string 6 fret 2 (its tip mutes string 5). Thumb first, then strum.",
   "theory": "I–vi–V–IV in A (A, F♯, E, D); Bm7(add11) is ii. Dmaj9/F♯ stands in for F♯m; the colour voicings keep E and A ringing on top as pedal tones.",

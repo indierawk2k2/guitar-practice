@@ -8,6 +8,7 @@
   "mix": true,
   "confidence": "medium",
   "key": "G",
+  "play_tempo": 120,
   "feel": "Driving eighths, about 120 bpm (estimate)",
   "chords": {
     "G": "G_open",
@@ -45,6 +46,60 @@
       "bars": "Em D | D C | Em D | D C | D G"
     }
   ],
+  "form": [
+    {
+      "section": "Intro",
+      "label": "Intro",
+      "repeat": 2
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1",
+      "repeat": 4
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2",
+      "repeat": 4
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 2"
+    },
+    {
+      "section": "Bridge"
+    },
+    {
+      "section": "Verse",
+      "label": "Solo",
+      "repeat": 4
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 3"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3",
+      "repeat": 4
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 4",
+      "repeat": 2
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "Laid out from the Kinks original; repeats are approximate and the Fall cover may differ.",
+  "strum": {
+    "unit": 8,
+    "pattern": "DUDUDUDU",
+    "note": "Driving, even eighths."
+  },
   "why": "Fast changes in G with one barre chord dropped in: the **A-shape minor barre** (Bm) at tempo.",
   "hard_change": "**Em → Bm barre in one beat** (chorus bars 3–4). Place the index barre first, then the other three fingers together.",
   "theory": "Chorus I–V–vi–iii–V–I. The iii (Bm) is the “minor barre on the A string” lesson.",

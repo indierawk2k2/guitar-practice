@@ -22,13 +22,41 @@
     "Cmaj7": "Cmaj7_open"
   },
   "form": [
-    "Intro",
-    "Verse",
-    "Instrumental",
-    "Verse",
-    "Instrumental",
-    "Outro"
+    {
+      "section": "Intro",
+      "label": "Intro",
+      "repeat": 4
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1",
+      "repeat": 3
+    },
+    {
+      "section": "Instrumental",
+      "label": "Instrumental 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2",
+      "repeat": 6
+    },
+    {
+      "section": "Instrumental",
+      "label": "Instrumental 2",
+      "repeat": 4
+    },
+    {
+      "section": "Outro",
+      "label": "Outro",
+      "repeat": 12
+    },
+    {
+      "label": "Final chord",
+      "bars": "Am"
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Figure 1 (Am)",
@@ -65,6 +93,12 @@
       "note": "Then a final Am figure."
     }
   ],
+  "form_confidence": "low",
+  "form_note": "Pass counts are approximate (the record has three verses); follow the record.",
+  "strum": {
+    "style": "arpeggio",
+    "note": "Continuous eighth-note arpeggio: bass note, open G, open E, then the moving B-string note."
+  },
   "why": "An arpeggio with a **moving inner voice** (sus4 → minor → sus2) under fixed fingers: voice motion inside one shape.",
   "hard_change": "Keeping the **right-hand pattern even at 138** while the left hand changes figure. The fretting hand only ever moves one finger at a time.",
   "theory": "i–v–III (Am–Em–C), Aeolian. Every change inside a figure is a suspension (4–3, 2–1).",

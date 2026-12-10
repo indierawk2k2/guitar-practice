@@ -34,6 +34,55 @@
       "note": "The verse line both sources chart. The rest of the song uses the same chords; map the other sections by ear."
     }
   ],
+  "form": [
+    {
+      "section": "Verse (as charted)",
+      "label": "Intro",
+      "repeat": 1
+    },
+    {
+      "section": "Verse (as charted)",
+      "label": "Verse 1",
+      "repeat": 2
+    },
+    {
+      "section": "Verse (as charted)",
+      "label": "Verse 2",
+      "repeat": 2
+    },
+    {
+      "section": "Verse (as charted)",
+      "label": "Verse 3",
+      "repeat": 2
+    },
+    {
+      "section": "Verse (as charted)",
+      "label": "Instrumental",
+      "repeat": 2
+    },
+    {
+      "section": "Verse (as charted)",
+      "label": "Verse 4",
+      "repeat": 2
+    },
+    {
+      "section": "Verse (as charted)",
+      "label": "Verse 5",
+      "repeat": 2
+    },
+    {
+      "section": "Verse (as charted)",
+      "label": "Outro",
+      "repeat": 2
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "Only the verse line is charted; the rest of the running order is a guess on the same chords.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "note": "Gentle; sus decorations on beat 3."
+  },
   "why": "A gentle, steady strum in D that lets you practise **sus2/sus4 decorations** without losing time — a stamina warm-up in the I–V–IV numbers.",
   "hard_change": "**G → D → A** with the sus hammer-ons kept in time. Hammer Dsus4 → D on the *and* of a beat, never on the change itself.",
   "theory": "I–V–IV–I in D, with vi (Em) as colour; entirely diatonic.",

@@ -35,6 +35,65 @@
       "bars": "Am | C | F/C | Am"
     }
   ],
+  "form": [
+    {
+      "section": "Chorus",
+      "label": "Intro",
+      "repeat": 2
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 1",
+      "repeat": 2
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 2",
+      "repeat": 2
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 3",
+      "repeat": 2
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 4"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 4",
+      "repeat": 2
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 5"
+    },
+    {
+      "section": "Chorus",
+      "label": "Outro",
+      "repeat": 4
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "The intro (a picked figure) and the verse and chorus counts are approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "DUDUDUDU",
+    "note": "Tight, all eighths, never letting up."
+  },
   "why": "**F/C** — a slash chord that keeps C in the bass under F — and holding a drone-like feel at speed.",
   "hard_change": "**F/C → E at tempo** (verse bars 9–10). The index lifts off the barre; the ring and little fingers drop one string.",
   "theory": "Aeolian i–VI in A minor with V (E major, the harmonic-minor dominant).",

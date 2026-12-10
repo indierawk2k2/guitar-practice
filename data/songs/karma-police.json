@@ -40,6 +40,48 @@
       "note": "The final chord is Am."
     }
   ],
+  "form": [
+    {
+      "section": "Intro / Verse",
+      "label": "Intro"
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 1"
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 2"
+    },
+    {
+      "section": "Outro",
+      "label": "Outro",
+      "repeat": 6
+    },
+    {
+      "label": "Ending",
+      "bars": "Am | % | % | %"
+    }
+  ],
+  "form_confidence": "medium",
+  "form_note": "Outro repeats and the final Am are approximate; follow the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-D-D-DU",
+    "note": "Follow the piano's steady quarters."
+  },
   "why": "A **secondary dominant**: F♯ (V of Bm) inside a G-major chorus, plus the Dorian IV (D over Am) in the verse.",
   "hard_change": "**G → F♯ barre** in the chorus. From the 3x0003 G grip, the barre lands one fret lower — aim the index first.",
   "theory": "Verse i–IV6–v–VII (Dorian, from the major IV). Chorus IV–V–I–V/iii. The outro tonicises B minor.",

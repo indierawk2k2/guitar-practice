@@ -8,6 +8,7 @@
   "mix": false,
   "confidence": "high",
   "key": "F",
+  "play_tempo": 120,
   "feel": "Fingerpicked/brushed, about 120 bpm (estimate); F major verses, F minor intro and bridge",
   "chords": {
     "Fm": "Fm_barre_E1",
@@ -24,16 +25,44 @@
     "Db": "Db_barre_A4"
   },
   "form": [
-    "Intro",
-    "Verse",
-    "Verse",
-    "Bridge",
-    "Verse",
-    "Bridge",
-    "Verse",
-    "Bridge",
-    "Verse"
+    {
+      "section": "Intro"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 2"
+    },
+    {
+      "section": "Verse",
+      "label": "Solo"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge 3"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 4 and fade",
+      "repeat": 2
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Intro",
@@ -51,6 +80,12 @@
       "note": "The last four bars are the intro figure returning."
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "The fade at the end is approximate.",
+  "strum": {
+    "style": "fingerpicked",
+    "note": "Thumb on the bass on each beat, fingers pinch the top strings (or brush quarter notes)."
+  },
   "why": "A **descending line cliché in minor** (m – m(maj7) – m7 – m6), **diminished-7th passing chords**, and a 7♯9 colour.",
   "hard_change": "**E♭6 → D°7 → C**: three new grips in two bars. Learn D°7 xx0101 as “two fingers, two open strings”.",
   "theory": "The verse mixes major I with minor-key iv (B♭m). °7 = vii°7/V. Bridge: V/VI (A♭7) → VI (D♭) → V.",

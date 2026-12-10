@@ -10,6 +10,7 @@ import json
 import os
 import re
 
+from . import play
 from . import theory as T
 
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
@@ -99,19 +100,27 @@ SCHEMAS = {
         "id": (True, _t_str), "title": (True, _t_str), "artist": (True, _t_str),
         "key": (True, _t_str), "capo": (False, _t_int), "tuning": (False, _t_str_or_list),
         "tempo": (False, _t_int), "feel": (False, _t_str), "time": (False, _t_str),
-        "level": (False, _t_int), "chords": (True, _t_dict), "form": (False, _t_strlist),
+        "level": (False, _t_int), "chords": (True, _t_dict), "form": (False, _t_list),
         "sections": (True, _t_list), "why": (True, _t_str), "hard_change": (True, _t_str),
         "tips": (False, _t_strlist), "sample": (False, _t_bool),
         "role": (False, _t_str), "mix": (False, _t_bool), "confidence": (False, _t_str),
         "caveat": (False, _t_str), "theory": (False, _t_str), "steps": (False, _t_strlist),
         "sources": (False, _t_strlist), "detune": (False, _t_int), "alt_voicings": (False, _t_list),
         "order": (False, _t_int),
+        # the play-along player (engine/play.py): running order, suggested strum, timing map
+        "form_confidence": (False, _t_str), "form_note": (False, _t_str), "print_form": (False, _t_bool),
+        "strum": (False, _t_dict), "timing": (False, _t_dict), "play_tempo": (False, _t_int),
     },
+    "form_item": {"section": (False, _t_str), "bars": (False, _t_str_or_list), "label": (False, _t_str),
+                  "repeat": (False, _t_int), "strum": (False, _t_dict)},
+    "strum": {"style": (False, _t_str), "unit": (False, _t_int), "pattern": (False, _t_str),
+              "patterns": (False, _t_dict), "note": (False, _t_str)},
+    "timing": {"anchors": (True, _t_list), "tempo": (False, _t_any), "recording": (False, _t_str)},
     "voicing_group": {"label": (True, _t_str), "chords": (True, _t_strlist), "note": (False, _t_str)},
     "bench": {"title": (True, _t_str), "artist": (True, _t_str), "teaches": (True, _t_str),
               "mix": (False, _t_bool), "level": (False, _t_str)},
     "section": {"name": (True, _t_str), "bars": (True, _t_str_or_list),
-                "repeat": (False, _t_int), "note": (False, _t_str)},
+                "repeat": (False, _t_int), "note": (False, _t_str), "strum": (False, _t_dict)},
     "level": {
         "id": (True, _t_str), "number": (True, _t_int), "title": (True, _t_str),
         "summary": (True, _t_str), "goals": (True, _t_strlist),
@@ -810,30 +819,7 @@ def normalize_song(raw, rel, rep):
         if not bars:
             rep.error(sw, "has no bars")
             continue
-        for bi, bar in enumerate(bars):
-            if bar == ["%"]:
-                if bi == 0:
-                    rep.error(sw, "bar 1 is '%' (repeat previous bar) but there is no previous bar")
-                continue
-            for ti, tok in enumerate(bar):
-                if tok.startswith("["):
-                    mt = parse_meter(tok)
-                    if mt is None:
-                        rep.error(sw, "bar %d: '%s' is not a time signature; write it like [7/8] or [11/8=3+3+3+2]" % (bi + 1, tok))
-                    elif ti != 0:
-                        rep.error(sw, "bar %d: the time signature '%s' must come first in its bar" % (bi + 1, tok))
-                    elif len(bar) == 1:
-                        rep.error(sw, "bar %d: '%s' needs at least one chord after it" % (bi + 1, tok))
-                    elif mt[2] and sum(mt[2]) != mt[0]:
-                        rep.error(sw, "bar %d: grouping %s adds up to %d, not %d" % (bi + 1, "+".join(map(str, mt[2])), sum(mt[2]), mt[0]))
-                    continue
-                if tok in SPECIAL_SLOTS:
-                    if tok == "%":
-                        rep.error(sw, "bar %d: '%%' must be alone in its bar" % (bi + 1))
-                    continue
-                if tok not in raw["chords"]:
-                    rep.error(sw, "bar %d uses chord symbol '%s' which is not a key in the song's \"chords\" map (%s)"
-                              % (bi + 1, tok, ", ".join(raw["chords"]) or "empty"))
+        play.check_bar_tokens(bars, raw["chords"], sw, rep)
         rpt = sec.get("repeat", 1)
         if rpt < 1:
             rep.error(sw, "repeat must be 1 or more")
@@ -841,9 +827,6 @@ def normalize_song(raw, rel, rep):
         names.add(sec["name"])
         secs.append({"name": sec["name"], "bars": bars, "repeat": rpt, "note": sec.get("note", "")})
     s["sections"] = secs
-    for f in s.get("form", []):
-        if f not in names:
-            rep.error(where, "form lists '%s' but there is no section with that name (%s)" % (f, ", ".join(sorted(names))))
     used = {tok for sec in secs for bar in sec["bars"] for tok in bar if not is_slot_special(tok)}
     for sym in raw["chords"]:
         if sym not in used:
@@ -864,6 +847,9 @@ def normalize_song(raw, rel, rep):
     s["alt_voicings"] = groups
     s.setdefault("steps", [])
     s.setdefault("sources", [])
+    if len(secs) == len(raw["sections"]):  # the player's view needs every section
+        if play.normalize(s, raw, rep, check_fields, parse_bars) is None:
+            return None
     return s
 
 

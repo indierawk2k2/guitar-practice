@@ -39,6 +39,48 @@
       "bars": "G C/G | G C/G | D | % | G"
     }
   ],
+  "form": [
+    {
+      "label": "Intro",
+      "bars": "G | C/G G | G | C/G G"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 2"
+    },
+    {
+      "section": "Verse",
+      "label": "Solo"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 3"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 4 (outro)",
+      "repeat": 3
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "The verse layout is reconstructed; intro and chorus repeats are approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D--U-UD-",
+    "note": "Short stabs with space between; on G, grab the C/G on the off-beats."
+  },
   "why": "**Open G**: one-finger major chords and the Keith-style I → IV/I “sus” grab against open strings.",
   "hard_change": "**Sliding the barre 5 → 7 (C → D)** cleanly at the turnaround.",
   "theory": "I–IV–I with G7 (F natural = Mixolydian); A = V/V → D (V). Chorus I–IV6/4.",

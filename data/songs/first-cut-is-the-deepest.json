@@ -36,6 +36,43 @@
       "note": "Verses and choruses ride the same G–D–C–D cycle; follow the record for how many times."
     }
   ],
+  "form": [
+    {
+      "section": "Intro"
+    },
+    {
+      "section": "Verse & chorus (cycle)",
+      "label": "Verse 1",
+      "repeat": 4
+    },
+    {
+      "section": "Verse & chorus (cycle)",
+      "label": "Chorus 1",
+      "repeat": 4
+    },
+    {
+      "section": "Verse & chorus (cycle)",
+      "label": "Verse 2",
+      "repeat": 4
+    },
+    {
+      "section": "Verse & chorus (cycle)",
+      "label": "Chorus 2",
+      "repeat": 4
+    },
+    {
+      "section": "Verse & chorus (cycle)",
+      "label": "Chorus 3 (outro)",
+      "repeat": 2
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "Verses and choruses ride one cycle; how many cycles each takes is approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "note": "Push the and of 2: the up-stroke ties over beat 3."
+  },
   "why": "A **pivot-finger economy** drill: G, Cadd9 and Dsus4 share the same 3rd-fret anchor on the top two strings.",
   "hard_change": "None of the changes is hard; the work is **keeping the voicings consistent** — same G grip, same anchor, every time.",
   "theory": "I–V–IV–V in G. Covers move it: Sheryl Crow plays it in D, Rod Stewart in C.",

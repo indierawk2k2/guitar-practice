@@ -35,18 +35,56 @@
     }
   ],
   "form": [
-    "Intro / Verse",
-    "Refrain",
-    "Intro / Verse",
-    "Refrain",
-    "Intro / Verse",
-    "Refrain",
-    "Bridge",
-    "Bridge, last pass",
-    "Intro / Verse",
-    "Refrain",
-    "Refrain"
+    {
+      "section": "Intro / Verse",
+      "label": "Intro"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 1"
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 2"
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 3"
+    },
+    {
+      "section": "Bridge",
+      "label": "Bridge"
+    },
+    {
+      "section": "Bridge, last pass",
+      "label": "Bridge, last pass"
+    },
+    {
+      "section": "Intro / Verse",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 4"
+    },
+    {
+      "section": "Refrain",
+      "label": "Refrain 5"
+    },
+    {
+      "label": "Outro",
+      "bars": "[11/8=3+3+3+2] F . . C . . G . . D . | [4/4] D"
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Intro / Verse",
@@ -70,6 +108,17 @@
       "note": "The sixth pass: the 7/8 bar becomes four 4/4 bars of A7."
     }
   ],
+  "form_confidence": "high",
+  "form_note": "The two-bar outro (the bridge figure once more, then D) is by ear.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "patterns": {
+      "7/8": "D-D-D-U",
+      "11/8": "D-UD-UD-UD-"
+    },
+    "note": "Light and bouncy, capo 7. In the 11/8 and 7/8 bars, one down-strum on each group: 3+3+3+2 and 2+2+3."
+  },
   "why": "Bright open shapes up at the 7th fret with **sus2/sus4 hammer-ons** in a moving strum — and your first **odd meters** (11/8, 7/8), felt as long and short beats.",
   "hard_change": "Bridge bar 1: **F → C → G → D inside one 11/8 bar**. Count 1-2-3, 1-2-3, 1-2-3, 1-2 out loud; one chord on each “1”.",
   "theory": "Concert key A (capo 7, D shapes): I–IV–V. The bridge is ♭III–♭VII–IV–I (C G D A concert), a Mixolydian cascade; E7 is V/V.",

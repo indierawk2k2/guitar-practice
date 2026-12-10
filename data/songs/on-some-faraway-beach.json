@@ -8,6 +8,7 @@
   "mix": true,
   "confidence": "medium",
   "key": "G",
+  "play_tempo": 70,
   "feel": "Slow, building, piano-led, about 70 bpm (estimate); whole-note strums or slow arpeggio",
   "chords": {
     "C": "C_open",
@@ -37,6 +38,45 @@
       "note": "The A (V/V) variant."
     }
   ],
+  "form": [
+    {
+      "section": "Main phrase",
+      "label": "Intro",
+      "repeat": 6
+    },
+    {
+      "section": "Main phrase",
+      "label": "Build",
+      "repeat": 4
+    },
+    {
+      "section": "Main phrase",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Third phrase",
+      "label": "Third phrase 1"
+    },
+    {
+      "section": "Main phrase",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Third phrase",
+      "label": "Third phrase 2"
+    },
+    {
+      "section": "Main phrase",
+      "label": "Outro"
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "The long instrumental build and the phrase counts are approximate; follow the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D---D---",
+    "note": "Let each strum ring; or arpeggiate slowly."
+  },
   "why": "**Modal mixture**: ♭VII (F) next to V (D) and V/V (A) in one loop — hear Mixolydian against major.",
   "hard_change": "**F barre → A → D** in consecutive bars.",
   "theory": "IV–I–♭VII–V–I in G; the A is V/V.",

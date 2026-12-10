@@ -32,21 +32,63 @@
     }
   ],
   "form": [
-    "Riff",
-    "Verse, first half",
-    "Verse, second half",
-    "Chorus",
-    "Riff",
-    "Verse, second half",
-    "Chorus",
-    "Riff"
+    {
+      "section": "Riff",
+      "label": "Intro riff",
+      "repeat": 12
+    },
+    {
+      "section": "Verse, first half",
+      "label": "Verse 1 (first half)"
+    },
+    {
+      "section": "Verse, second half",
+      "label": "Verse 1 (second half)"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 1"
+    },
+    {
+      "section": "Riff",
+      "label": "Riff",
+      "repeat": 4
+    },
+    {
+      "label": "Verse 2 (first half)",
+      "bars": "Em | % | % | % | D | % | % | %",
+      "repeat": 2
+    },
+    {
+      "section": "Verse, second half",
+      "label": "Verse 2 (second half)"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 2"
+    },
+    {
+      "label": "Harmonica solo",
+      "bars": "G | % | % | % | D | % | % | %",
+      "repeat": 2
+    },
+    {
+      "section": "Riff",
+      "label": "Outro riff",
+      "repeat": 8
+    }
   ],
+  "print_form": true,
   "sections": [
     {
       "name": "Riff",
       "bars": "D D6 Dmaj7 D6",
       "repeat": 4,
-      "note": "D → D6 → Dmaj7 is an inner line A → B → C♯; rhythm approximate, follow the record."
+      "note": "D → D6 → Dmaj7 is an inner line A → B → C♯; rhythm approximate, follow the record.",
+      "strum": {
+        "style": "riff",
+        "note": "D – D6 – Dmaj7 – D6: the inner line A–B–C♯–B, lightly strummed or picked."
+      }
     },
     {
       "name": "Verse, first half",
@@ -66,6 +108,13 @@
       "note": "Then the riff ×4."
     }
   ],
+  "form_confidence": "medium",
+  "form_note": "Verse 2's first half and the harmonica solo are added from the record; riff counts are approximate.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "note": "Light, brushed strums."
+  },
   "why": "**Drop D with moving inner voices**: the D–D6–Dmaj7 riff is pure voice leading, and a 6/9 colour up the neck.",
   "hard_change": "**Going in and out of the riff** at the end of each 4-bar chord.",
   "theory": "ii–I–IV–I verse; V7sus4–V7 chorus; the riff is an inner line on the I chord.",

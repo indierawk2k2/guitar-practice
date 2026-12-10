@@ -10,3 +10,6 @@ __pycache__/
 .dolt/
 *.db
 .beads-credential-key
+
+# The play-along player's own recordings (local/audio/<song-id>.<ext>): never commit audio.
+local/

@@ -40,6 +40,52 @@
       "repeat": 4
     }
   ],
+  "form": [
+    {
+      "section": "Chorus",
+      "label": "Intro",
+      "repeat": 2
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 1"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 1"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 2"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 2"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 3"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 3"
+    },
+    {
+      "section": "Verse",
+      "label": "Verse 4"
+    },
+    {
+      "section": "Chorus",
+      "label": "Chorus 4"
+    }
+  ],
+  "form_confidence": "low",
+  "form_note": "The intro and the number of verse and chorus rounds are approximate; follow the record.",
+  "strum": {
+    "unit": 8,
+    "pattern": "D-DU-UDU",
+    "note": "Bright and bouncy."
+  },
   "why": "A **flat key away from open position**: E-shape barres (A♭, Fm) mixed with A-shape barres (E♭, D♭).",
   "hard_change": "**E♭ (A-shape, 6th fret) → D♭ (A-shape, 4th fret)** in half a bar: keep the shape frozen and slide it two frets.",
   "theory": "I–vi–V–IV in A♭; the chorus is V–IV–I.",
