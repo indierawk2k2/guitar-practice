@@ -3,6 +3,30 @@
 Check-ins are recorded here, newest first. Each entry feeds the revision of
 the next level (see "How the program evolves" in CLAUDE.md).
 
+## 2026-12-26: week 1 report (Level 1, week 1)
+
+- Status: practiced the week 1 packet a lot; "very comfortable with everything
+  there." Reading is behind the playing. No benchmark numbers, session lengths
+  or song likes/dislikes reported.
+- What works, verbatim: "I tend to learn the chord patterns best when I'm
+  practicing transitions between chords and playing to a rhythm in my head.
+  This lets me get into a zone where I am eventually not thinking about what
+  my fingers are doing." Asked for more chord-to-chord transitions in future
+  sections "vs other types of chord learning exercises."
+  - Revision: chord work is now transition-first in every level. Static shape
+    drills are a short check on new grips only; the time goes to in-rhythm
+    change loops. Written into the packet design rules (CLAUDE.md,
+    AUTHORING.md §6).
+- Question: why the C major scale has 8 notes when an octave has 12. Answered
+  (7 of the 12, the 8th is the first again an octave up); Chapter 2 checked
+  for a plain statement of it.
+- Asked about CAGED: already plays the E and A shapes as barres, wants to
+  learn the system and practice the C, G and D shapes.
+  - Added a CAGED side packet (short, transition-based sheets to use alongside
+    Level 1) and extended Chapter 9. Level 3 (triads) builds on it; revisit
+    how much CAGED Level 2 and Level 3 still need to teach when re-tuning
+    them.
+
 ## 2026-12-03: first practice day (Level 1, week 1)
 
 - Feedback, verbatim: "I felt like the practice packet was not well designed to

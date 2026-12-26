@@ -17,7 +17,7 @@ Python 3 standard library only. No packages to install.
 |---|---|
 | `python3 build.py` | Validate everything, then build the website into `site/`. |
 | `python3 build.py check` | Validate only (including chapter shortcodes); writes nothing. |
-| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, each level's chord flashcards to `out/pdf/flashcards-<level-id>.pdf` (§6, "Chord flashcards"), and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. Before printing it measures every sheet's back in the browser and makes any back that runs over denser (see "Fitting a sheet"). **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does), or if a flashcard deck does not print on exactly ceil(cards / 8) pages. |
+| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, each level's chord flashcards to `out/pdf/flashcards-<level-id>.pdf` (§6, "Chord flashcards"), each side packet to `out/pdf/<packet-id>.pdf` (§6, "Side packets"), and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. Before printing it measures every sheet's back in the browser and makes any back that runs over denser (see "Fitting a sheet"). **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does, or a side packet does not print on exactly two pages per sheet), or if a flashcard deck does not print on exactly ceil(cards / 8) pages. |
 | `python3 build.py serve [PORT]` | Serve `site/` at `http://localhost:8000/` (builds first if `site/` is missing). Also serves your own recordings from the git-ignored `local/audio/` to the play-along player (§5, "Local audio"). |
 | `python3 build.py samples` | List every entry still marked as a sample. |
 | `python3 build.py clean` | Delete `site/` and `out/`. |
@@ -65,6 +65,7 @@ data/
   songs/*.json                song charts (one song per file)
   song-bench.json             songs queued for later ("Next up" on the Songs page)
   levels/*.json               practice levels (one level per file)
+  packets/*.json              side packets: short session-style routines outside the levels (§6, "Side packets")
 content/
   learn/*.html                Learn chapters (front matter + HTML + shortcodes)
   pages/*.html                optional intro text for generated pages (see §8)
@@ -78,10 +79,10 @@ clearest one per file.
 
 ### IDs
 
-Every chord, scale, song and level has an `id`. IDs must be unique within their
+Every chord, scale, song, level and side packet has an `id`. IDs must be unique within their
 kind and use only letters, digits, `_`, `-`, `.` — no spaces and **no `#`**
 (it breaks links). Write sharps out: `Fsharp_m_E2`, `D_over_Fsharp`. Flats are
-fine as `b`: `Bb_A1`. Song and level ids become file names
+fine as `b`: `Bb_A1`. Song, level and packet ids become file names
 (`songs/<id>.html`, `practice/<id>.html`, `pdf/<id>.pdf`), so keep them short
 and lowercase-with-dashes for those.
 
@@ -99,7 +100,7 @@ shape it is; the number is the fret of the root (or lowest fret):
 | `barre_E<f>` / `barre_A<f>` | Movable, root on string 6 / 5 at fret f — barred or not | `G7_barre_E3`, `Cm7b5_barre_A3` |
 | `part_E<f>` / `part_A<f>` / `thumb_E<f>` | Economy (partial) version of an E/A-shape | `G_part_E3`, `G_thumb_E3` |
 | `s4_<f>` / `s5_<f>` | Other movable shapes rooted on string 4 / 5 | `Fdim7_s4_3`, `Bdim_s5_2` |
-| `caged_<Shape><f>` | CAGED C-, G- or D-shape (E/A-shapes use `barre_`) | `C_caged_G5`, `A_caged_C9` |
+| `caged_<Shape><f>` | CAGED C-, G- or D-shape (E/A-shapes use `barre_`); `_part` = the playable part of a shape | `C_caged_G5`, `A_caged_C9`, `C_caged_G5_part` |
 | `tri123_` / `tri234_` / `tri345_` + `root` / `inv1` / `inv2` | Triad on that string set, in that inversion | `G_tri123_inv1` (G/B) |
 | `shell643_<f>` etc. | Shell voicing on the listed strings, root at fret f | `Gmaj7_shell643_3` |
 | `dropD`, `ddropD`, `dadgad`, `openG`, `openD` | Alternate tuning (chord sets `tuning`) | `G5_dropD`, `C_openG` |
@@ -672,6 +673,19 @@ the bars being drilled are always on the sheet). Concretely:
   printed front for chord symbols and fails if one is not drawn on that back
   (see "Chords named on a front" below). The only exemption is a block whose
   exercise is finding the shapes (`find_chords`); the sheet then says so.
+- **Transition-first.** Chords are learned by changing between them in time, not
+  by holding them still. Static shape work (air shapes, a barre pulse) is at most
+  about two minutes of a session and only for grips that are new: land it once,
+  check every string, then put it in motion. Every other chord minute is an
+  in-rhythm change loop: the new grip next to a chord the player already owns,
+  the week's pairs, or the song bars they come from, strummed to the metronome
+  without stopping (the `groove-loop` drill: 2–4 unbroken minutes per loop,
+  the last minute with eyes off the fretting hand). One-minute changes are a
+  measurement: use them where a number is recorded (Session D, a `record_each`
+  blank), after a loop, never as the main practice of a pair. Lines, family
+  walks and line clichés are looped in time too. A loop on chords that are not
+  week pairs names them with the block's `changes`, so they print in large bold
+  type and are drawn on the back.
 - **One-finger exercises show what moves.** A colour line (a level `line`) is
   drawn as a row of its chords in playing order, the finger that moves into
   each chord ringed (a dashed circle where a finger lifts off), with one caption
@@ -776,6 +790,7 @@ leave the session at **exactly 45 minutes**.
 |---|---|
 | `minutes`, `title` | Required. Title may use placeholders (`"Fretboard: {scale}"`). |
 | `pairs` | Week pair numbers this block works on, e.g. `[1]` or `[2, 3]`: their names are printed first, large and bold; their chords go on the back. |
+| `changes` | Transitions the block loops that are not week pairs (a new grip next to a chord the player owns, a warm-up progression): a list of chord-id lists, or pair objects (`{"chords": [...], "how": …, "anchor": …}`, as in `week_plan`). Printed and drawn exactly like `pairs`, after them; `{pair}` and `{anchor}` use them when the block has no `pairs`. |
 | `steps` | The method as numbered steps. Each item is text, `{"drill": id, "count": "×10 on each chord"}` (the drill's `step` inline, headed by its title and count; a drill already spelled out earlier on the sheet prints "— as above"), or `{"text": …}`. Any step may carry `"if"` (`thumb`, `no_thumb`, `line`, `two`, `pair_song`, `not_pair_song`, `record`, `no_record`) and/or `"weeks": [2, 3]`. |
 | `instructions` | Plain paragraph(s) before the steps. |
 | `shapes` | Chord ids named on the front (primer grips, the key's chords, the chords a step spells out…); drawn on the back. `"@name"` = the week's `shape_sets[name]`. Chords a block's text names that are chords of its song are drawn from the song's own voicings without listing them. |
@@ -885,6 +900,62 @@ that does not fit at step 4 fails the build: shorten that session (fewer colour
 lines that week, one fewer song section, a step that names fewer chords). Keep
 line captions to one printed line (about 55 characters).
 
+### Side packets — `data/packets/<id>.json`
+
+A side packet is a few short routines (5–20 minutes each) to print and use
+alongside any level, outside the four-week plan: the CAGED packet
+(`data/packets/caged.json`) is the first. Each routine is **one sheet in exactly
+the form of a session sheet** (instructions on the front, every diagram on the
+back, one page each), built by the same engine: the sheet resolver, the
+chord-on-back check, the measured back fitting and the PDF printing all apply
+unchanged. There is no cover, glance page, log or reference section: the PDF is
+the sheets only, so it must print on exactly 2 × sheets pages.
+
+```json
+{"id": "caged", "title": "CAGED: the five shapes, in time", "summary": "…",
+ "howto": ["**Print double-sided** …"],
+ "reading": [{"chapter": "fretboard-map", "note": "…"}],
+ "sheets": [
+   {"title": "One chord, five shapes", "minutes": 13, "focus": "One or two sentences under the sheet's title.",
+    "scale": "C_major_triad_neck",
+    "pairs": [{"chords": ["C_open", "C_barre_A3", "C_caged_G5_part", "C_barre_E8", "C_caged_D10"],
+               "label": "C: open C shape → A shape (fret 3) → …"},
+              {"chords": ["C_open", "C_barre_A3"], "label": "open C ↔ A shape (fret 3)",
+               "where": "shared root: string 5, fret 3"}],
+    "blocks": [{"minutes": 3, "title": "The four seams of C", "pairs": [2], "metronome": {"start": 60, "target": 72},
+                "steps": ["…"], "record": "Seams clean at 72 (of 4):"}]}]}
+```
+
+| Field | Req. | Meaning |
+|---|---|---|
+| `id`, `title`, `summary` | yes | `id` becomes `practice/<id>.html` and `pdf/<id>.pdf`, so it must not be a level id. `title` heads every sheet's kicker ("Side packet · …"). |
+| `howto` | no | Bullet lines (bold/italic allowed) on the packet's web page, above the sheets; not printed. |
+| `reading` | no | Learn chapters to read first, as for a level (`{chapter, note?}`, validated slugs); listed on the web page. |
+| `drills`, `lines` | no | As for a level (§6, "Fields"): drill steps and one-finger lines the sheets' blocks may use. |
+| `sheets` | yes | The routines, in order. Each prints as one sheet: "Sheet *n* of *N* · title · *m* minutes". |
+
+A sheet: `title` and `minutes` (5–20; the blocks must add up to exactly this),
+`focus` (printed under the title), `pairs` (1–9 pair objects, exactly as a
+week's pairs: `chords` + optional `label`, `join`, `how`, `where`, …),
+optional `scale` (the sheet's scale: a block's `"scale": "week"` means it),
+`vars` and `shape_sets` (as for a week), and `blocks`. Blocks use the session
+block schema (§6, "A session template") with `pairs` numbering the sheet's own
+pairs (`{pair1}` … `{pair9}` resolve to them) and no `weeks` overrides. Every
+design rule of a session sheet applies: the transitions first in large bold
+type, what / how / how fast / how long / what to record in every block, no
+indirection, every chord named on the front drawn on the back.
+
+Two things differ in print. The header reads "Sheet *n* of *N*" instead of
+week and session, with the `focus` line under it. On the back, every chord box
+also names its CAGED shape under the chord name ("G shape", "C shape (open)"),
+taken from the chord's `X-shape` tag (or, for an open C, A, G, E or D major or
+minor chord, its root), because a side packet often draws several voicings of
+one chord side by side. Validation (`python3 build.py`) checks the schema,
+every id, the pair numbers, the minutes and the chords named on each front;
+`python3 build.py pdf` checks each face is one page. The Practice index lists
+the side packets ("Side packets") with their PDFs; a chapter links one with
+`{{link:packet:<id>}}`.
+
 ---
 
 ## 7. Learn chapters — `content/learn/*.html`
@@ -941,7 +1012,7 @@ inside `{{ }}` are optional. Errors report `file:line`.
 | `{{try}} … {{/try}}` | Callout "Try it on the guitar". |
 | `{{why}} … {{/why}}` | Callout "Why it's named that". |
 | `{{tip}} … {{/tip}}` | Callout "Tip". Any callout takes a custom title: `{{try: Find every C}}`. Put HTML (`<p>…</p>`) inside; callouts can't nest. |
-| `{{link:song:ID}}` | Inline link. Kinds: `learn:<slug>`, `song:<id>`, `level:<id>`, `chord:<id>` (its card in the chord library), `scale:<id>`, `page:home\|learn\|chords\|scales\|songs\|practice`. Custom text: `{{link:chord:Cmaj7_open \| the Cmaj7 shape}}`. |
+| `{{link:song:ID}}` | Inline link. Kinds: `learn:<slug>`, `song:<id>`, `level:<id>`, `packet:<id>` (a side packet's page), `chord:<id>` (its card in the chord library), `scale:<id>`, `page:home\|learn\|chords\|scales\|songs\|practice`. Custom text: `{{link:chord:Cmaj7_open \| the Cmaj7 shape}}`. |
 
 Write `\{{…}}` to print a shortcode literally. Inside a shortcode, `|` is the
 option separator (for `grid`, the bar separator; options go after `;`).
@@ -1062,6 +1133,14 @@ each session must be one sheet that a player can use without any other page.
   dots and numbers for the width) and its `marks`; scale stages and TAB are
   `neck_svg(sc, stage)` and `tab_svg` in `engine/svg.py`. After any change run
   `python3 build.py pdf` and look at the PDF.
+- Side packets → `normalize_packet` (`engine/model.py`) loads them;
+  `resolve_packet` (`engine/sheets.py`) resolves each sheet as a one-sheet
+  "week" through the level `Resolver` (any number of pairs, the sheet's own
+  minutes), so a packet has the shape of a level (`lv["packet"]` is true,
+  `sheets` with `week` = sheet number and `session` = ""). The page is
+  `packet_page` and the index list `packets_list` in `engine/pages.py`;
+  `sheet_front` / `sheet_back` switch the header on `lv.get("packet")`; the
+  shape caption under each box is `shape_name` in `engine/components.py`.
 - Constraints: Python standard library only; no JS frameworks, CDNs or web
   fonts (system font stacks); all links relative (the site must work from
   `file://` and under `https://USER.github.io/REPO/`).

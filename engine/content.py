@@ -270,14 +270,16 @@ class Renderer:
                 rep.error(w, "{{link:learn:%s}} — no chapter with slug '%s' (have: %s)" % (ident, ident, ", ".join(self.chapters)))
                 return escape(text or ident)
             href, title = "%slearn/%s.html" % (C.rel(depth), ident), ch["title"]
-        elif kind in ("chord", "scale", "song", "level"):
+        elif kind in ("chord", "scale", "song", "level", "packet"):
             e = p.ref(kind, ident, w)
             if not e:
                 return escape(text or ident)
-            href = {"chord": C.chord_href, "scale": C.scale_href, "song": C.song_href, "level": C.level_href}[kind](depth, ident)
+            href = {"chord": C.chord_href, "scale": C.scale_href, "song": C.song_href, "level": C.level_href,
+                    "packet": C.level_href}[kind](depth, ident)
             title = {"chord": lambda: T.pretty_symbol(e["name"]), "scale": lambda: e["name"],
-                     "song": lambda: e["title"], "level": lambda: "Level %d: %s" % (e["number"], e["title"])}[kind]()
+                     "song": lambda: e["title"], "level": lambda: "Level %d: %s" % (e["number"], e["title"]),
+                     "packet": lambda: e["title"]}[kind]()
         else:
-            rep.error(w, "{{link:...}} needs kind:id, kind one of page, learn, chord, scale, song, level")
+            rep.error(w, "{{link:...}} needs kind:id, kind one of page, learn, chord, scale, song, level, packet")
             return escape(text or arg)
         return '<a href="%s">%s</a>' % (href, escape(text or title))

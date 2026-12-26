@@ -1,0 +1,408 @@
+{
+  "id": "caged",
+  "title": "CAGED: the five shapes, in time",
+  "summary": "Three short routines (13–15 minutes) to use alongside any level: one chord walked through all five shapes, the C, G and D shapes in the forms people actually play, and I–vi–IV–V in three positions without moving the hand. Everything is changes in steady time.",
+  "howto": [
+    "**Print double-sided** (flip on the long edge): each routine is one sheet, what to do on the front and every diagram on the back.",
+    "**One sheet a day**, after your level session or on a day off, in order 1, 2, 3, then round again. Each sheet takes 13–15 minutes.",
+    "**Keep the pulse going.** Every block is changes to a metronome: the new shape lands on beat 1 even if it is not clean yet. Climb the tempo ladder only after three clean passes.",
+    "**Last pass of every block with your eyes off the fretting hand**, on the music stand.",
+    "**Done** when sheet 3's climb runs at 84 without a stop; then use the shapes in your songs."
+  ],
+  "reading": [
+    {
+      "chapter": "fretboard-map",
+      "note": "the CAGED section: what the five shapes are and why they come in this order."
+    },
+    {
+      "chapter": "movable-shapes",
+      "note": "the E and A shapes you already play are two of the five."
+    }
+  ],
+  "sheets": [
+    {
+      "title": "One chord, five shapes",
+      "minutes": 13,
+      "focus": "The same chord, C, in all five shapes going up the neck: C, A, G, E, D, then the C shape again an octave up. Each shape shares a root with the next one: that note is the guide for the move.",
+      "scale": "C_major_triad_neck",
+      "pairs": [
+        {
+          "chords": [
+            "C_open",
+            "C_barre_A3",
+            "C_caged_G5_part",
+            "C_barre_E8",
+            "C_caged_D10"
+          ],
+          "label": "C: open C shape → A shape (fret 3) → G shape (fret 5) → E shape (fret 8) → D shape (fret 10)"
+        },
+        {
+          "chords": [
+            "G_open",
+            "G_barre_E3",
+            "G_caged_D5",
+            "G_caged_C7",
+            "G_barre_A10"
+          ],
+          "label": "G: open G shape → E shape (fret 3) → D shape (fret 5) → C shape (fret 7) → A shape (fret 10)"
+        },
+        {
+          "chords": [
+            "C_open",
+            "C_barre_A3"
+          ],
+          "label": "open C ↔ A shape"
+        },
+        {
+          "chords": [
+            "C_barre_A3",
+            "C_caged_G5_part"
+          ],
+          "label": "A shape ↔ G shape"
+        },
+        {
+          "chords": [
+            "C_caged_G5_part",
+            "C_barre_E8"
+          ],
+          "label": "G shape ↔ E shape"
+        },
+        {
+          "chords": [
+            "C_barre_E8",
+            "C_caged_D10"
+          ],
+          "label": "E shape ↔ D shape"
+        }
+      ],
+      "blocks": [
+        {
+          "minutes": 2,
+          "title": "Place the five shapes of C",
+          "pairs": [
+            1
+          ],
+          "scale": "week",
+          "steps": [
+            "No metronome: the one still block. Place each shape in order, strum once, touch its roots (squares on the back) and say the strings: open C shape 5 and 2 · A shape 5 and 3 · G shape 6 and 3 · E shape 6, 4 and 1 · D shape 4 and 2.",
+            "Then find each shape on the map of every C, E and G (back): five windows on one map, each overlapping the next."
+          ],
+          "record": "Shapes placed without looking at the back (of 5):"
+        },
+        {
+          "minutes": 3,
+          "title": "The four seams of C",
+          "pairs": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 72
+          },
+          "steps": [
+            "Each seam back and forth ×8: one bar per shape, four downstrokes a bar, moving on beat 4 so the new shape lands on 1.",
+            "Aim the shared root first, the other fingers follow: string 5 fret 3 · string 3 fret 5 · string 6 fret 8 · string 4 fret 10.",
+            "All four clean at 60? Again at 72."
+          ],
+          "record": "Seams clean at 72 (of 4):"
+        },
+        {
+          "minutes": 4,
+          "title": "C up the neck and back",
+          "pairs": [
+            1
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 84
+          },
+          "steps": [
+            "Up through the five shapes, then back down through the E, G and A shapes to open C: two bars per shape, four downstrokes a bar.",
+            "Then one bar per shape. Tempo ladder 60 → 72 → 84: three clean round trips before each step up; a stop drops 6.",
+            "Last round trip with your eyes on the stand, not on the fretting hand."
+          ],
+          "record": "Top tempo, one bar per shape:"
+        },
+        {
+          "minutes": 4,
+          "title": "The same order, starting from G",
+          "pairs": [
+            2
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 84
+          },
+          "steps": [
+            "The order is one circle (C A G E D C A …); a chord starts it from its own open shape, so G starts on the G shape.",
+            "Shared roots: string 6 fret 3 (G shape ↔ E shape) · string 4 fret 5 (E ↔ D) · string 2 fret 8 (D ↔ C) · string 5 fret 10 (C ↔ A).",
+            "Two bars per shape up and back at 60, then one bar per shape up the ladder to 84. Last round trip eyes off."
+          ],
+          "record": "Top tempo, one bar per shape:",
+          "answer": "The shared root at each seam is on the same string for every chord: C shape → A shape string 5 · A shape → G shape string 3 · G shape → E shape strings 6 and 1 · E shape → D shape string 4 · D shape → C shape string 2."
+        }
+      ]
+    },
+    {
+      "title": "Three new shapes, made playable",
+      "minutes": 14,
+      "focus": "Nobody plays the C, G and D shapes as full six-string barres. These are the forms people use: the C shape on five strings, the bottom four strings of the G shape, the D shape on the top four. Each one is drilled as a change to and from an E- or A-shape barre you already play.",
+      "pairs": [
+        {
+          "chords": [
+            "C_open",
+            "G_caged_C7"
+          ],
+          "label": "open C ↔ G (C shape)",
+          "how": "Ring, middle, index → little, ring, middle; index flat across strings 3–1 at fret 7."
+        },
+        {
+          "chords": [
+            "G_open",
+            "C_caged_G5_part"
+          ],
+          "label": "open G ↔ C (G shape)",
+          "how": "The two bass notes → little and ring; index flat across strings 4 and 3 at fret 5."
+        },
+        {
+          "chords": [
+            "D_open",
+            "F_caged_D3"
+          ],
+          "label": "open D ↔ F (D shape)",
+          "how": "Index, ring, middle → middle, little, ring; index on string 4 at fret 3."
+        },
+        {
+          "chords": [
+            "G_caged_C7",
+            "G_barre_A10"
+          ],
+          "label": "G (C shape) ↔ G (A shape)",
+          "how": "The root on string 5, fret 10 passes from the little finger to the barre."
+        },
+        {
+          "chords": [
+            "C_barre_E8",
+            "G_caged_C7"
+          ],
+          "label": "C (E shape) ↔ G (C shape)",
+          "how": "The hand drops one fret: barre at 8 → index across strings 3–1 at 7."
+        },
+        {
+          "chords": [
+            "C_caged_G5_part",
+            "C_barre_E8"
+          ],
+          "label": "C (G shape) ↔ C (E shape)",
+          "how": "The root on string 6, fret 8 passes from the little finger to the barre."
+        },
+        {
+          "chords": [
+            "C_caged_G5_part",
+            "Am_barre_E5"
+          ],
+          "label": "C (G shape) ↔ Am (E shape)",
+          "how": "The index stays at fret 5 and flattens across all six strings."
+        },
+        {
+          "chords": [
+            "F_barre_E1",
+            "F_caged_D3"
+          ],
+          "label": "F (E shape) ↔ F (D shape)",
+          "how": "The root on string 4, fret 3 passes from the little finger to the index."
+        },
+        {
+          "chords": [
+            "C_barre_A3",
+            "F_caged_D3"
+          ],
+          "label": "C (A shape) ↔ F (D shape)",
+          "how": "The index stays at fret 3, rolling from the barre onto its tip on string 4."
+        }
+      ],
+      "blocks": [
+        {
+          "minutes": 2,
+          "title": "From the open chord to the moved shape",
+          "pairs": [
+            1,
+            2,
+            3
+          ],
+          "metronome": 60,
+          "steps": [
+            "Each pair ×4: four downstrokes on the open chord, four on the moved shape. Same shape; the index now plays the nut, so the other fingers change jobs (as noted above).",
+            "Say which open chord the moved shape comes from as you land it."
+          ]
+        },
+        {
+          "minutes": 4,
+          "title": "The C shape (five strings, 5 to 1)",
+          "pairs": [
+            4,
+            5
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 80
+          },
+          "steps": [
+            "Strum strings 5 to 1; the little finger's tip keeps string 6 quiet.",
+            "Two minutes per pair, one bar per chord, strum down down-up up-down-up (D–DU–UDU); move on the last up-down-up.",
+            "Ladder 60 → 70 → 80 after three clean rounds; last round eyes off."
+          ],
+          "record_each": true
+        },
+        {
+          "minutes": 4,
+          "title": "The G shape (bottom four strings, 6 to 3)",
+          "pairs": [
+            6,
+            7
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 80
+          },
+          "steps": [
+            "Strum strings 6 to 3 only; if strings 2 and 1 ring, rest the index tip against them.",
+            "Two minutes per pair, one bar per chord, D–DU–UDU; move on the last up-down-up.",
+            "Ladder 60 → 70 → 80 after three clean rounds; last round eyes off."
+          ],
+          "record_each": true
+        },
+        {
+          "minutes": 4,
+          "title": "The D shape (top four strings, 4 to 1)",
+          "pairs": [
+            8,
+            9
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 80
+          },
+          "steps": [
+            "Strum strings 4 to 1 only.",
+            "Two minutes per pair, one bar per chord, D–DU–UDU; move on the last up-down-up.",
+            "Ladder 60 → 70 → 80 after three clean rounds; last round eyes off."
+          ],
+          "record_each": true
+        }
+      ]
+    },
+    {
+      "title": "Three chords, one position",
+      "minutes": 15,
+      "focus": "I–vi–IV–V in C (C, Am, F, G) in three places on the neck, a different shape for each chord, so the hand hardly moves. This is what CAGED is for: every chord of a song within a fret or two.",
+      "pairs": [
+        {
+          "chords": [
+            "C_barre_A3",
+            "Am_barre_E5",
+            "F_caged_D3",
+            "G_barre_E3"
+          ],
+          "join": "→",
+          "label": "C (A shape) → Am (E shape) → F (D shape) → G (E shape)"
+        },
+        {
+          "chords": [
+            "C_caged_G5_part",
+            "Am_barre_E5",
+            "F_caged_C5",
+            "G_caged_D5"
+          ],
+          "join": "→",
+          "label": "C (G shape) → Am (E shape) → F (C shape) → G (D shape)"
+        },
+        {
+          "chords": [
+            "C_barre_E8",
+            "Am_caged_D7",
+            "F_barre_A8",
+            "G_caged_C7"
+          ],
+          "join": "→",
+          "label": "C (E shape) → Am (D shape) → F (A shape) → G (C shape)"
+        }
+      ],
+      "blocks": [
+        {
+          "minutes": 4,
+          "title": "Position 1, around fret 3",
+          "pairs": [
+            1
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 84
+          },
+          "steps": [
+            "Loop the four bars | C | Am | F | G |, one bar per chord: two loops of four downstrokes a bar, then the D–DU–UDU strum (down down-up up-down-up).",
+            "C, F and G keep the index at fret 3; only Am moves, up two frets to fret 5 and back.",
+            "Tempo ladder 60 → 72 → 84: three clean loops before each step; a stop drops 6. Last loop eyes off."
+          ],
+          "record": "Top clean tempo:"
+        },
+        {
+          "minutes": 4,
+          "title": "Position 2, around fret 5",
+          "pairs": [
+            2
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 84
+          },
+          "steps": [
+            "The same loop | C | Am | F | G |: two loops of downstrokes, then D–DU–UDU.",
+            "All four chords keep the index at fret 5: the three new shapes plus the E-shape Am. Only the other fingers change.",
+            "Ladder 60 → 72 → 84 after three clean loops; last loop eyes off."
+          ],
+          "record": "Top clean tempo:"
+        },
+        {
+          "minutes": 4,
+          "title": "Position 3, around frets 7 and 8",
+          "pairs": [
+            3
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 84
+          },
+          "steps": [
+            "The same loop | C | Am | F | G |: two loops of downstrokes, then D–DU–UDU.",
+            "C and F barre at fret 8; Am and G put the index at fret 7. The hand moves one fret at most.",
+            "Ladder 60 → 72 → 84 after three clean loops; last loop eyes off."
+          ],
+          "record": "Top clean tempo:"
+        },
+        {
+          "minutes": 3,
+          "title": "Climb the three positions",
+          "pairs": [
+            1,
+            2,
+            3
+          ],
+          "metronome": {
+            "start": 60,
+            "target": 72
+          },
+          "steps": [
+            "One loop in position 1 (index at fret 3), one in position 2 (fret 5), one in position 3 (frets 7 and 8), then back down through 2 to 1 without stopping: D–DU–UDU throughout.",
+            "The jump to the next position happens on the last up-down-up of the G bar; the new C lands on 1.",
+            "Last climb with your eyes off the fretting hand."
+          ],
+          "record": "Climbs without a stop:"
+        }
+      ]
+    }
+  ]
+}

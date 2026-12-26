@@ -3,7 +3,7 @@
 
     python3 build.py            validate everything, then build the site into site/
     python3 build.py check      validate only (no output written)
-    python3 build.py pdf        build, then print every level packet, chord flashcard deck
+    python3 build.py pdf        build, then print every level packet, side packet, chord flashcard deck
                                 and song chart to out/pdf/*.pdf (and copy them into site/pdf/)
     python3 build.py serve [PORT]   serve site/ at http://localhost:8000/
     python3 build.py samples    list entries still marked "sample": true
@@ -38,14 +38,14 @@ def validate():
     proj = model.Project(ROOT)
     chapters = content.load_chapters(ROOT, proj.rep)
     slugs = [c["slug"] for c in chapters]
-    for lv in proj.levels.values():  # a level's reading list names Learn chapters by slug
+    for lv in list(proj.levels.values()) + list(proj.packets.values()):  # reading lists name Learn chapters by slug
         for r in lv["reading"]:
             if r["chapter"] not in slugs:
                 proj.rep.error(lv["where"], "reading: no Learn chapter with slug '%s' (have: %s)"
                                % (r["chapter"], ", ".join(slugs)))
     renderer = content.Renderer(proj, chapters)
     checker = SiteWriter(ROOT, proj, chapters, renderer)
-    for lv in proj.levels.values():  # every chord a sheet's front names is drawn on its back
+    for lv in list(proj.levels.values()) + list(proj.packets.values()):  # every chord a front names is on its back
         checker.check_named_chords(lv)
     return proj, chapters, renderer
 
@@ -74,8 +74,9 @@ def build(pdf_links=False):
     for name in STATIC_FILES:
         shutil.copy(os.path.join(ROOT, "static", name), os.path.join(SITE, name))
     open(os.path.join(SITE, ".nojekyll"), "w").close()
-    print("OK  %d chords, %d scales, %d songs, %d levels, %d chapters -> %d pages in site/"
-          % (len(proj.chords), len(proj.scales), len(proj.songs), len(proj.levels), len(chapters), len(w.written)))
+    print("OK  %d chords, %d scales, %d songs, %d levels, %d side packets, %d chapters -> %d pages in site/"
+          % (len(proj.chords), len(proj.scales), len(proj.songs), len(proj.levels), len(proj.packets), len(chapters),
+             len(w.written)))
     samples = proj.samples() + ["chapter %s (%s)" % (c["slug"], c["file"]) for c in chapters if c["sample"]]
     if samples:
         kinds = {}
@@ -99,9 +100,9 @@ def build_pdfs():
         shutil.rmtree(out_dir)
     errors = []
     try:
-        for lv in proj.levels.values():
+        for lv in list(proj.levels.values()) + list(proj.packets.values()):
             fit_backs(browser, w, lv)
-        w.practice()  # the level and week pages again, with the fitted backs
+        w.practice()  # the level, week and side-packet pages again, with the fitted backs
         for lv in proj.levels.values():
             errors += check_sheets(browser, w, lv)
             target = os.path.join(out_dir, lv["id"] + ".pdf")
@@ -125,6 +126,15 @@ def build_pdfs():
             if k != want:
                 errors.append("%s chord flashcards print on %d pages (must be %d: %d cards, %d to a page)"
                               % (lv["where"], k, want, cards, FLASH_PER_PAGE))
+        for pk in proj.packets.values():  # a side packet: its sheets only, a front and a back each
+            errors += check_sheets(browser, w, pk)
+            target = os.path.join(out_dir, pk["id"] + ".pdf")
+            pdf.print_pdf(browser, os.path.join(SITE, "practice", pk["id"] + ".html"), target)
+            k = pdf.page_count(target)
+            print("  %s  (%d pages)" % (os.path.relpath(target, ROOT), k))
+            if k != 2 * len(pk["sheets"]):
+                errors.append("%s prints on %d pages (must be %d: a front and a back per sheet)"
+                              % (pk["where"], k, 2 * len(pk["sheets"])))
         for s in proj.songs.values():
             target = os.path.join(out_dir, "song-%s.pdf" % s["id"])
             pdf.print_pdf(browser, os.path.join(SITE, "songs", s["id"] + ".html"), target)
@@ -192,17 +202,19 @@ def check_sheets(browser, w, lv):
         return pdf.page_count(tmp_pdf)
 
     try:
-        n = pages_for(w.front_matter(lv))
-        if n != 2:
-            errors.append("%s: the cover and the month at a glance print on %d pages (must be 2: one each)" % (lv["where"], n))
+        if not lv.get("packet"):  # a side packet has no cover: its sheets only
+            n = pages_for(w.front_matter(lv))
+            if n != 2:
+                errors.append("%s: the cover and the month at a glance print on %d pages (must be 2: one each)" % (lv["where"], n))
         n = pages_for(w.sheets(lv))
         if n != 2 * len(lv["sheets"]):
             for sh in lv["sheets"]:
                 for face in ("front", "back"):
                     k = pages_for(w.sheets(lv, only=(sh["week"], sh["session"], face)))
                     if k != 1:
-                        errors.append("%s week %d session %s: the %s prints on %d pages (must be 1)"
-                                      % (lv["where"], sh["week"], sh["session"], face, k))
+                        errors.append("%s %s: the %s prints on %d pages (must be 1)"
+                                      % (lv["where"], ("sheet %d" % sh["week"]) if lv.get("packet") else
+                                         ("week %d session %s" % (sh["week"], sh["session"])), face, k))
             if not errors:
                 errors.append("%s: the sheets print on %d pages instead of %d" % (lv["where"], n, 2 * len(lv["sheets"])))
     finally:

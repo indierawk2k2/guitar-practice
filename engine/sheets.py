@@ -330,8 +330,8 @@ class Resolver:
 
     # ---------------------------------------------------------- weeks
 
-    def resolve_week(self, n, w):
-        where = "%s week %d" % (self.lv["where"], n)
+    def resolve_week(self, n, w, npairs=3, unit="week"):
+        where = "%s %s %d" % (self.lv["where"], unit, n)
         rw = {"n": n, "where": where, "raw": w, "theme": w.get("theme", ""), "vars": w["vars"],
               "key_chords": w.get("key_chords", ""), "scale": None, "songs": [], "pairs": []}
         if w.get("scale"):
@@ -344,7 +344,7 @@ class Resolver:
             rw["songs"].append({"id": s["id"], "song": s, "spec": ws, "sections": secs})
         for pn, p in enumerate(w["pairs"]):
             rw["pairs"].append(self.resolve_pair(p, "%s pair %d" % (where, pn + 1)))
-        if len(rw["pairs"]) != 3:
+        if npairs is not None and len(rw["pairs"]) != npairs:
             self.rep.error(where, "a week has exactly three pairs (pair 1 is the hard one); got %d" % len(rw["pairs"]))
         return rw
 
@@ -464,8 +464,8 @@ class Resolver:
                 sheets.append(self.resolve_sheet(rw, s))
         return sheets
 
-    def resolve_sheet(self, rw, s):
-        where = "%s week %d session %s" % (self.lv["where"], rw["n"], s["name"])
+    def resolve_sheet(self, rw, s, minutes=SESSION_MINUTES, where=None):
+        where = where or "%s week %d session %s" % (self.lv["where"], rw["n"], s["name"])
         self.session = s["name"]
         self.defined = set()  # drills whose steps are already printed on this sheet
         blocks = []
@@ -479,9 +479,10 @@ class Resolver:
                 continue  # a week can drop a block by giving it 0 minutes
             blocks.append(self.resolve_block(rw, eff, "%s block #%d '%s'" % (where, bn + 1, b["title"])))
         total = sum(b["minutes"] for b in blocks)
-        if total != SESSION_MINUTES:
-            self.rep.error(where, "blocks add up to %d minutes; a session must be exactly %d (%s)"
-                           % (total, SESSION_MINUTES, " + ".join(str(b["minutes"]) for b in blocks)))
+        if total != minutes:
+            self.rep.error(where, "blocks add up to %d minutes; %s must be exactly %d (%s)"
+                           % (total, "a session" if minutes == SESSION_MINUTES else "this sheet", minutes,
+                              " + ".join(str(b["minutes"]) for b in blocks)))
         caps = []
         for b in blocks:
             if b["song"] and b["song"]["capo"] and (b["song"]["title"], b["song"]["capo"]) not in caps:
@@ -496,9 +497,19 @@ class Resolver:
         pairs = []
         for k in b.get("pairs", []):
             if not (isinstance(k, int) and 1 <= k <= len(rw["pairs"])):
-                self.rep.error(where, "pairs lists the week's pair numbers 1-3; got %r" % (k,))
+                self.rep.error(where, "pairs lists the week's pair numbers 1-%d; got %r" % (len(rw["pairs"]), k))
                 continue
             pairs.append(rw["pairs"][k - 1])
+        # "changes": transitions a block names that are not week pairs (a new grip looped with a chord the player
+        # owns, a warm-up progression); printed and drawn exactly like pairs
+        for n, ch in enumerate(b.get("changes", [])):
+            spec = {"chords": ch} if isinstance(ch, list) else ch
+            cw = "%s change %d" % (where, n + 1)
+            if not isinstance(spec, dict) or not spec.get("chords") or any(k in spec for k in ("weakest", "random")):
+                self.rep.error(cw, "each entry of \"changes\" is a list of chord ids or a pair object with \"chords\"")
+                continue
+            if check_fields(spec, "pair", cw, self.rep):
+                pairs.append(self.resolve_pair(spec, cw))
         p0 = pairs[0] if pairs else None
         song = self.block_song(rw, b, p0, where)
         # a block without pairs works on the week's pair 1 (the hard change) or the pair its song comes from
@@ -701,7 +712,7 @@ class Resolver:
             return getattr(self, "session", None)
         if key.startswith("v:"):
             return rw["vars"].get(key[2:])
-        m = re.match(r"^pair([123])$", key)
+        m = re.match(r"^pair([1-9])$", key)
         if m:
             k = int(m.group(1))
             return ("**%s**" % rw["pairs"][k - 1]["text"]) if k <= len(rw["pairs"]) else None
@@ -778,6 +789,27 @@ def bars_text(bars):
 
 def resolve_level(proj, lv):
     lv["sheets"] = Resolver(proj, lv).resolve()
+
+
+def resolve_packet(proj, pk):
+    """A side packet's sheets, resolved with the level machinery: each sheet is treated as a one-sheet "week" whose
+    pairs are the sheet's own (any number), and its blocks must add up to the sheet's own `minutes`. The result
+    has the shape of a level's sheets (week = sheet number, session = ""), so the session-sheet renderer, the
+    chord-on-back check and the one-page fitting all apply unchanged."""
+    r = Resolver(proj, pk)
+    r.check_static()
+    out = []
+    for n, spec in enumerate(pk["sheet_specs"]):
+        w = {"pairs": spec["pairs"], "scale": spec.get("scale"), "songs": [], "vars": spec["vars"],
+             "key_chords": "", "shape_sets": spec["shape_sets"], "theme": spec.get("focus", "")}
+        rw = r.resolve_week(n + 1, w, npairs=None, unit="sheet")
+        s = {"name": "", "title": spec["title"], "focus": spec.get("focus", ""), "blocks": spec["blocks"]}
+        sh = r.resolve_sheet(rw, s, minutes=spec["minutes"], where="%s sheet %d" % (pk["where"], n + 1))
+        sh["id"] = "sheet-%d" % (n + 1)
+        sh["minutes"] = spec["minutes"]
+        out.append(sh)
+    pk["weeks_resolved"] = []
+    pk["sheets"] = out
 
 
 # ------------------------------------------------------------------ the back of each sheet

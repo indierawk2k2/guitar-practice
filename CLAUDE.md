@@ -57,7 +57,7 @@ practice log, or just notes), do this:
 1. Record the check-in in `progress/journal.md` (date, level, benchmark
    numbers, what felt bad, songs liked or disliked, real session length).
 2. Revise the next level's JSON in `data/levels/` from it: carry weak chord
-   pairs into the Session A primer, swap songs the player disliked for ones
+   pairs into the Session A warm-up loop, swap songs the player disliked for ones
    from `data/song-bench.json` or their mixes, adjust tempo targets.
 3. Add any new chords, scales, songs or chapters the revision needs, rebuild,
    check the PDF packet page by page, commit and push.
@@ -71,6 +71,11 @@ A standing requirement for every level, new or revised (details in
   on the front, every diagram that session needs on the back.
 - The exact chord transitions are named in large bold type at the start of
   each chord-change block.
+- Transition-first (the player's request, December 26, 2026): chords are
+  practiced as in-rhythm change loops to the metronome, 2 to 4 unbroken
+  minutes each (`groove-loop`), not as static shapes. Static shape work is at
+  most about 2 minutes a session and only for new grips; one-minute counts
+  are for measuring, after a loop.
 - No "see page X" and no "this week's …" on a sheet: the week's pairs, scale,
   section and tempo are written out literally (the engine resolves templates).
 - Every block says what to play, how (strum/picking), how fast (metronome), for

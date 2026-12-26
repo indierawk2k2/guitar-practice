@@ -96,6 +96,7 @@ figure.chord figcaption { text-align: center; line-height: 1.25; }
 .cname { display: block; font-weight: 700; font-size: 1.05rem; }
 .cname.long { font-size: .82em; letter-spacing: -.01em; }
 .cmeta { display: block; font-size: .8rem; color: var(--muted); }
+.cshape { display: block; font-size: .78rem; line-height: 1.1; }  /* the CAGED shape under a box on a side-packet back */
 .chord-row { display: flex; flex-wrap: wrap; gap: 14px 10px; margin: 1.25rem 0; }
 .chord-row figure.chord { width: calc(33.33% - 7px); min-width: 96px; max-width: 150px; }
 .chord-row.single figure.chord { width: auto; max-width: none; }
@@ -535,6 +536,7 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .face.back .bscale figure.scale:not(.run) .dg.neck { width: 5.6in; max-width: 100%; }
   .face.back .cgrp.s .cname, .face.back .cgrp.l .cname { font-size: 10pt; }
   .face.back .cname.long { font-size: 8.5pt; }
+  .face.back .cshape { font-size: 8.5pt; white-space: nowrap; }
   .face.back .gnote2 { font-size: 9.5pt; line-height: 1.22; max-width: 4.6in; }
   .face.back .cgrp.s .gnote2 { font-size: 8.5pt; line-height: 1.15; }
   .face.back .bscale figure.scale { margin: 0 0 6pt; }

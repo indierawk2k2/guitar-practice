@@ -39,16 +39,32 @@ def level_href(depth, lid):
     return "%spractice/%s.html" % (rel(depth), lid)
 
 
-def chord_figure(ch, depth, labels="intervals", size="normal", link=True, detail=False, marks=None):
+def chord_figure(ch, depth, labels="intervals", size="normal", link=True, detail=False, marks=None, sub=None):
+    """sub: a small second caption line under the name (the CAGED shape on a side-packet back)."""
     pic = svg.chord_svg(ch, labels=labels, size=size, marks=marks)
     if link:
         pic = '<a href="%s" class="dg-link">%s</a>' % (chord_href(depth, ch["id"]), pic)
     nm = T.pretty_symbol(ch["name"])
     cap = '<span class="cname%s">%s</span>' % (" long" if len(nm) > 8 else "", escape(nm))
+    if sub:
+        cap += '<span class="cshape">%s</span>' % escape(sub)
     if detail:
         cap += '<span class="cmeta">%s</span>' % escape(T.pretty_formula(ch["formula"]))
     return '<figure class="chord%s">%s<figcaption>%s</figcaption></figure>' % (
         {"large": " large", "compact": " compact"}.get(size, ""), pic, cap)
+
+
+def shape_name(ch):
+    """The CAGED shape a major or minor voicing is, from its tags: 'E shape', 'G shape', or for an open C, A, G,
+    E or D chord 'C shape (open)'. '' when it is none of the five."""
+    tags = ch.get("tags", [])
+    for t in tags:
+        if len(t) == 7 and t.endswith("-shape") and t[0] in "CAGED":
+            return "%s shape" % t[0]
+    if "open" in tags and ch.get("quality") in ("maj", "m") and ch["root"] in ("C", "A", "G", "E", "D") \
+            and not ch.get("bass"):
+        return "%s shape (open)" % ch["root"]
+    return ""
 
 
 def chord_row(chs, depth, labels="intervals", size="normal"):

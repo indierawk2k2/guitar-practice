@@ -13,7 +13,7 @@ from . import theory as T
 # "(Ch. N)", N being that chapter's current position in the Learn sequence.
 DRILLS_CHAPTER = "changing-chords"
 NAMED_DRILLS = {"one-minute", "air-shape", "place-lift", "slow-motion", "anchor", "bass-first", "leave-early",
-              "change-loop", "tempo-ladder", "eyes-closed", "barre-pulse", "random-pairs", "song-loop"}
+              "groove-loop", "tempo-ladder", "eyes-closed", "barre-pulse", "random-pairs", "song-loop"}
 
 SCALE_LEGEND = ('Fretboard: high E string on top, low E at the bottom (like TAB); nut on the left; string numbers on '
                 'the right. <strong>The number in a dot is its scale degree</strong> (1 = the root, also drawn as a '
@@ -294,9 +294,12 @@ class SiteWriter:
     # ---------------------------------------------------------------- practice
 
     def practice(self):
-        body = ('<h1>Practice</h1>%s<h2>Levels</h2>%s<p class="muted">%s</p>%s'
-                % (self.fragment("practice", 1), self.roadmap(1, flashcards=True), FLASHCARD_HOWTO, PLAY_LINK))
+        body = ('<h1>Practice</h1>%s<h2>Levels</h2>%s<p class="muted">%s</p>%s%s'
+                % (self.fragment("practice", 1), self.roadmap(1, flashcards=True), FLASHCARD_HOWTO,
+                   self.packets_list(1), PLAY_LINK))
         self.page("practice/index.html", "Practice", body, "practice", "prose")
+        for pk in self.proj.packets.values():
+            self.page("practice/%s.html" % pk["id"], pk["title"], self.packet_page(pk), "practice", "wide packet")
         for lv in self.proj.levels.values():
             self.page("practice/%s.html" % lv["id"], "Level %d: %s" % (lv["number"], lv["title"]),
                       self.level_page(lv), "practice", "wide packet")
@@ -420,8 +423,50 @@ class SiteWriter:
             "meta": escape(" · ".join(meta)), "notes": "".join(notes), "approx": "".join(approx), "data": self.play_data(s), "nbars": len(p["bars"]),
             "where": self.rec_where(s)}
 
+    def packets_list(self, depth):
+        """The side packets on the Practice index: short routines to print alongside a level."""
+        if not self.proj.packets:
+            return ""
+        items = []
+        for pk in self.proj.packets.values():
+            pdf = (' &middot; <a href="%spdf/%s.pdf">PDF</a>' % (C.rel(depth), pk["id"])) if self.pdf_links else ""
+            items.append('<li><a href="%spractice/%s.html"><strong>%s</strong></a>%s<br><span class="muted">%s · %s</span></li>'
+                         % (C.rel(depth), pk["id"], escape(pk["title"]), pdf, C.inline(pk["summary"]),
+                            escape(" · ".join("%d %s (%d min)" % (n + 1, sh["title"], sh["minutes"])
+                                              for n, sh in enumerate(pk["sheets"])))))
+        return ('<h2>Side packets</h2><p>Short routines to print and use alongside any level: each is a few '
+                'session-style sheets, what to do on the front and every diagram on the back.</p><ul class="roadmap">%s</ul>'
+                % "".join(items))
+
+    def packet_page(self, pk):
+        """A side packet on screen and in print: a short head (screen only), then its sheets, front and back."""
+        pdf = (' <a href="../pdf/%s.pdf">Download the packet (PDF)</a>' % pk["id"]) if self.pdf_links else ""
+        howto = "".join("<li>%s</li>" % C.inline(x) for x in pk["howto"])
+        reading = ""
+        if pk["reading"]:
+            idx = {c["slug"]: (n + 1, c) for n, c in enumerate(self.chapters)}
+            reading = "<p><strong>Read first, on the site:</strong> %s</p>" % "; ".join(
+                '<a href="../learn/%s.html">Ch. %d %s</a>%s' % (r["chapter"], idx[r["chapter"]][0], escape(idx[r["chapter"]][1]["title"]),
+                                                             (" — " + C.inline(r["note"])) if r["note"] else "")
+                for r in pk["reading"] if r["chapter"] in idx)
+        head = ('<div class="noprint level-head"><p class="crumb"><a href="index.html">Practice</a></p>'
+                '<h1>%s%s</h1><p class="lede">%s</p>%s'
+                '<p class="print-hint"><strong>Print for the music stand</strong>, double-sided (flip on the long edge): '
+                '%d sheets, one per routine — what to do on the front, every diagram it needs on the back.%s '
+                '<button type="button" onclick="window.print()">Print…</button></p>%s%s</div>'
+                % (escape(pk["title"]), C.sample_badge(pk), C.inline(pk["summary"]),
+                   ('<ol>%s</ol>' % howto) if howto else "", len(pk["sheets"]), pdf, reading,
+                   '<ol class="weeks-nav">%s</ol>' % "".join(
+                       '<li><a href="#%s"><strong>Sheet %d</strong> · %s</a> — %d min<br><span class="muted">Changes: %s</span></li>'
+                       % (sh["id"], n + 1, escape(sh["title"]), sh["minutes"],
+                          " &middot; ".join(escape(p["text"]) for p in sh["week_r"]["pairs"]))
+                       for n, sh in enumerate(pk["sheets"]))))
+        return head + self.sheets(pk)
+
     @staticmethod
     def kicker(lv):
+        if lv.get("packet"):
+            return "Side packet · %s" % lv["title"]
         return "Level %d%s · %s" % (lv["number"], " · SAMPLE" if lv["sample"] and "SAMPLE" not in lv["title"] else "", lv["title"])
 
     # ---------------------------------------------------------------- level page (screen) and packet (print)
@@ -707,11 +752,18 @@ class SiteWriter:
                            (t + b["minutes"]) % 60, "".join(body)))
             self._front_blocks.append((b, rows[-1]))
             t += b["minutes"]
+        if lv.get("packet"):
+            title = "Sheet %d of %d · <span>%s</span>" % (sh["week"], len(lv["sheets"]), escape(sh["title"]))
+        else:
+            title = "Week %d · Session %s <span>%s</span>" % (sh["week"], escape(sh["session"]), escape(sh["title"]))
+        focus = ""
+        if lv.get("packet"):  # a side-packet sheet: its length and what it is for, under the title
+            focus = '<p class="setup"><strong>%d minutes.</strong> %s</p>' % (sh["minutes"], C.inline(sh["focus"]))
         return ('<section class="sheet face front session" id="%s"><header class="sheet-head"><p class="kicker">%s</p>'
-                '<div class="sh-row"><h2>Week %d · Session %s <span>%s</span></h2><p class="date">Date %s</p></div>'
+                '<div class="sh-row"><h2>%s</h2><p class="date">Date %s</p></div>%s'
                 '<p class="setup">%s Timer and metronome. <strong>Every diagram you need is on the back.</strong></p>'
                 '</header><ol class="blocks">%s</ol></section>'
-                % (sh["id"], escape(kicker), sh["week"], escape(sh["session"]), escape(sh["title"]), C.blank("6em", "date"),
+                % (sh["id"], escape(kicker), title, C.blank("6em", "date"), focus,
                    self.setup_line(sh), "".join(rows)))
 
     def pair_heads(self, lv, pairs):
@@ -788,6 +840,7 @@ class SiteWriter:
         return items, pointers, dense
 
     def sheet_back(self, lv, sh, kicker):
+        self._shape_caps = bool(lv.get("packet"))  # a side-packet back names each box's CAGED shape under it
         items, pointers, dense = self.back_plan(lv, sh)
         out = []
         marked = False
@@ -819,10 +872,10 @@ class SiteWriter:
                   'square = root · x = don’t play, o = open')
         if marked:
             legend += ' · <span class="mk-ring"></span> ringed = finger moves in · <span class="mk-ghost"></span> dashed = finger lifts off'
-        return ('<section class="sheet face back%s" id="%s-back"><header class="back-head"><p class="kicker">%s · week %d · '
-                'session %s · back</p><p class="legend">%s</p></header>%s</section>'
-                % ((" dense%d" % dense) if dense else "", sh["id"], escape(kicker), sh["week"], escape(sh["session"]),
-                   legend, "".join(out)))
+        where = ("sheet %d" % sh["week"]) if lv.get("packet") else ("week %d · session %s" % (sh["week"], escape(sh["session"])))
+        return ('<section class="sheet face back%s" id="%s-back"><header class="back-head"><p class="kicker">%s · %s · '
+                'back</p><p class="legend">%s</p></header>%s</section>'
+                % ((" dense%d" % dense) if dense else "", sh["id"], escape(kicker), where, legend, "".join(out)))
 
     def cell_html(self, c):
         if c["kind"] == "l":
@@ -843,7 +896,8 @@ class SiteWriter:
                 % (escape(s["title"]), escape(meta), form, grids))
 
     def chord_group(self, g, kind):
-        figs = "".join(C.chord_figure(self.proj.chords[i], 1, "none", "compact", link=False, marks=g.get("marks", {}).get(i))
+        figs = "".join(C.chord_figure(self.proj.chords[i], 1, "none", "compact", link=False, marks=g.get("marks", {}).get(i),
+                                      sub=C.shape_name(self.proj.chords[i]) if getattr(self, "_shape_caps", False) else None)
                        for i in g["ids"])
         note = ('<p class="gnote2">%s</p>' % C.inline(g["note"])) if g.get("note") else ""
         return ('<div class="cgrp %s%s"><p class="glabel">%s</p><div class="cfigs">%s</div>%s</div>'
@@ -875,6 +929,7 @@ class SiteWriter:
         """Validation: each chord symbol printed on a sheet's front must be drawn on that sheet's back, unless the
         block declares it in "find_chords" (working out the shape is the exercise, and the sheet says so)."""
         for sh in lv["sheets"]:
+            shw = ("sheet %d" % sh["week"]) if lv.get("packet") else ("week %d session %s" % (sh["week"], sh["session"]))
             drawn = {sheets_mod.symbol_key(self.proj.chords[i]["name"])
                      for i in sheets_mod.drawn_chords(sheets_mod.back_items(self.proj, lv, sh))}
             self.sheet_front(lv, sh, "")
@@ -888,13 +943,13 @@ class SiteWriter:
                         missing.append(sym)
                 for sym in missing:
                     ids = [c["id"] for c in self.proj.chords.values() if sheets_mod.symbol_key(c["name"]) == sheets_mod.symbol_key(sym)]
-                    self.proj.rep.error("%s week %d session %s block '%s'" % (lv["where"], sh["week"], sh["session"], _plain(C.inline(b["title"]))),
+                    self.proj.rep.error("%s %s block '%s'" % (lv["where"], shw, _plain(C.inline(b["title"]))),
                                         "the front names %s but the back does not draw it. Add a chord id to the block's "
                                         "\"shapes\" (%s), or, if finding the shape is the exercise, list it in \"find_chords\""
                                         % (sym, ("e.g. " + ", ".join(ids[:4])) if ids else "no chord with that name in data/chords yet"))
                 for sym in b["find"]:
                     if sheets_mod.symbol_key(sym) not in {sheets_mod.symbol_key(x) for x in sheets_mod.named_chords(text)}:
-                        self.proj.rep.error("%s week %d session %s block '%s'" % (lv["where"], sh["week"], sh["session"], _plain(C.inline(b["title"]))),
+                        self.proj.rep.error("%s %s block '%s'" % (lv["where"], shw, _plain(C.inline(b["title"]))),
                                             "find_chords lists %s, which the block's text does not name" % sym)
 
     # ---------------------------------------------------------------- reference section

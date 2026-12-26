@@ -318,7 +318,7 @@
   "A natural minor (fret 5) and A minor pentatonic box 1 in eighths at 100.",
   "Chapters 11 and 13 read."
  ],
- "stuck": "Not every box ticked after 6 weeks? Move on anyway. Keep one song from this level (a core song or an easier alternate) as a 5-minute play-through in Level 4's Session D, and open every Level 4 Session A primer with your weakest pair until it reaches target.",
+ "stuck": "Not every box checked after 6 weeks? Move on anyway. Keep one song from this level (a core song or an easier alternate) as a 5-minute play-through in Level 4's Session D, and open every Level 4 Session A warm-up with a groove loop on your weakest pair until it reaches target.",
  "skip_ahead": "Pass every benchmark cold (first attempt, no practice that day) in week 1's Session D? Go straight to Level 4.",
  "drills": [
   {
@@ -328,22 +328,10 @@
    "step": "1:00 timer, a down-strum per chord, clean landings only; best of two."
   },
   {
-   "id": "air-shape",
-   "title": "Air shapes",
-   "instructions": "Hand off the neck. Form the whole shape an inch above the strings, land all fingers at once, strum, check every string, lift. Ten per shape.",
-   "step": "form it above the strings, land all fingers at once, strum, check."
-  },
-  {
-   "id": "place-lift",
-   "title": "Place and lift",
-   "instructions": "Fret the shape, relax until the fingers just touch, press again. Twenty presses, one per click at 60, no strumming.",
-   "step": "press, relax till the fingers just touch, press again — one per click."
-  },
-  {
    "id": "anchor",
    "title": "Anchor hunt",
    "instructions": "Before a new pair, say what stays (anchor), what slides along its string (guide) and what jumps. Then ten changes keeping anchors down. This level: G/D (7-8-7) ↔ C/E (9-8-8) = the string-2 note at fret 8 stays; the bass walk under Am = the Am fingers never move; triad climbs = the finger on string 1 guides.",
-   "step": "{anchor} Then 10 slow changes keeping them down."
+   "step": "{anchor} Say it aloud, then a few slow changes keeping them down."
   },
   {
    "id": "slow-motion",
@@ -352,10 +340,10 @@
    "step": "the change over a count of five, all fingers at once; then ×5 at speed."
   },
   {
-   "id": "change-loop",
-   "title": "Change loop",
-   "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero.",
-   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0). A chain: play it through."
+   "id": "groove-loop",
+   "title": "Groove loop",
+   "instructions": "The main way the sheets practice a change. Metronome on; one chord a bar, four even down-strums (or the strum the block gives), and the change played over and over in a loop that never stops: A B A B …, or a chain played through and back to its start. Land each chord on beat 1. A late finger never stops the strumming hand: keep the pulse, strum whatever is under the fingers and catch the next beat 1. Stay in one loop for 2 to 4 unbroken minutes, long enough to stop thinking about the fingers, and play the last minute with your eyes off the fretting hand. Easy? +4 bpm, or two beats a chord.",
+   "step": "a bar per chord, four down-strums, looped without stopping (the pulse never stops); last minute eyes off the hand."
   },
   {
    "id": "tempo-ladder",
@@ -364,16 +352,10 @@
    "step": "a bar per chord, four down-strums; 3 clean passes +4, a miss −8."
   },
   {
-   "id": "eyes-closed",
-   "title": "Eyes closed",
-   "instructions": "Make the change without looking; open your eyes after landing to check. Ten times.",
-   "step": "change without looking; look only after landing."
-  },
-  {
    "id": "song-loop",
    "title": "Song loop",
-   "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo. Then add a bar either side. Then the whole section.",
-   "step": "{loop} at {slow} bpm, in the song's rhythm, until 5 clean in a row; then a bar either side."
+   "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo, without stopping, for about 3 minutes: a late finger keeps the pulse and catches the next bar. Then add a bar either side. Then the whole section.",
+   "step": "{loop} at {slow} bpm, in the song's rhythm, looped without stopping (3 min); then a bar either side."
   },
   {
    "id": "random-pairs",
@@ -391,7 +373,7 @@
    "id": "nearest-inversion",
    "title": "Nearest inversion",
    "instructions": "Strings 1-2-3 only, staying within frets 4–10. **G – Em – C – D:** G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5. **Am – F – C – G:** Am/C 5-5-5 → F/C 5-6-5 → C 5-5-3 → G/B 4-3-3. One per bar at 70, then two beats each. Listen to the top note move by step.",
-   "step": "strings 3-2-1, frets 4–10: G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5; then Am/C 5-5-5 → F/C 5-6-5 → C 5-5-3 → G/B 4-3-3. A bar each at 70, then two beats each."
+   "step": "strings 3-2-1, frets 4–10: G/D 7-8-7 → Em 9-8-7 → C/E 9-8-8 → D 7-7-5; then Am/C 5-5-5 → F/C 5-6-5 → C 5-5-3 → G/B 4-3-3. A bar each at 70, looped without stopping; then two beats each."
   },
   {
    "id": "key-triads",
@@ -486,7 +468,7 @@
    "blocks": [
     {
      "minutes": 5,
-     "title": "Primer: today's shapes and pair 1",
+     "title": "Warm-up: triads in time, then pair 1",
      "pairs": [
       1
      ],
@@ -504,11 +486,12 @@
        "count": "in G and Gm (2 min)"
       },
       {
-       "drill": "air-shape",
-       "count": "×10 on each chord of pair 1"
+       "drill": "groove-loop",
+       "count": "(3 min at 60, unbroken) on pair 1"
       },
-      "Weak pair carried from Level 2? Change-loop it for the last minute."
+      "Weak pair carried from Level 2? Loop it instead for those minutes."
      ],
+     "drill": "groove-loop",
      "metronome": 60
     },
     {
@@ -526,7 +509,8 @@
        "count": "×5"
       },
       {
-       "drill": "change-loop"
+       "drill": "groove-loop",
+       "count": "(4 min at 50, unbroken)"
       },
       {
        "drill": "tempo-ladder",
@@ -548,15 +532,12 @@
      ],
      "steps": [
       {
-       "drill": "change-loop",
-       "count": "on each"
+       "drill": "groove-loop",
+       "count": "(3 min on each, unbroken)"
       },
-      {
-       "drill": "one-minute",
-       "count": "on each"
-      }
+      "One round of one-minute changes on each, for the blanks: clean landings only."
      ],
-     "drill": "one-minute",
+     "drill": "groove-loop",
      "record_each": true
     },
     {
@@ -601,7 +582,7 @@
      "song": 1,
      "steps": [
       {
-       "text": "Song loop on {loop} at {slow} bpm, in the song's rhythm, until 5 clean in a row; then a bar either side.",
+       "text": "Song loop: {loop} at {slow} bpm, in the song's rhythm, looped without stopping (3 min); then a bar either side.",
        "if": "pair_song"
       },
       "Then {sections} ×2."
@@ -627,21 +608,18 @@
    "blocks": [
     {
      "minutes": 4,
-     "title": "Primer: pair 1",
+     "title": "Warm-up: pair 1 in time",
      "pairs": [
       1
      ],
      "steps": [
       {
-       "drill": "air-shape",
-       "count": "×10 on each chord"
-      },
-      {
-       "drill": "eyes-closed",
-       "count": "×10"
+       "drill": "groove-loop",
+       "count": "(4 min at 60, unbroken)"
       }
      ],
-     "drill": "eyes-closed"
+     "drill": "groove-loop",
+     "metronome": 60
     },
     {
      "minutes": 8,
@@ -649,7 +627,7 @@
      "scale": "G_major_neck",
      "steps": [
       "On the G major map (back) find every G, B and D on strings 1–3 from fret 3 to 15.",
-      "Each group of three neighbouring notes is a G triad: play it and name its inversion."
+      "Each group of three neighboring notes is a G triad: play it and name its inversion."
      ],
      "record": "Inversions found"
     },
@@ -756,10 +734,18 @@
    "blocks": [
     {
      "minutes": 4,
-     "title": "Primer: pair 1",
+     "title": "Warm-up: pair 1 in time",
      "pairs": [
       1
      ],
+     "shapes": [
+      "Am_open"
+     ],
+     "weeks": {
+      "3-4": {
+       "shapes": []
+      }
+     },
      "steps": [
       {
        "text": "Street Spirit weeks: 2 minutes of the picking pattern on Am alone (bass, then open G, open E, the moving B-string note), metronome at this week's Street Spirit tempo.",
@@ -769,24 +755,24 @@
        ]
       },
       {
-       "drill": "place-lift",
-       "count": "×20 on each chord"
+       "drill": "groove-loop",
+       "count": "(2 min at 50, unbroken)",
+       "weeks": [
+        1,
+        2
+       ]
       },
       {
-       "drill": "air-shape",
-       "count": "×10 on each chord"
+       "drill": "groove-loop",
+       "count": "(4 min at 50, unbroken)",
+       "weeks": [
+        3,
+        4
+       ]
       }
      ],
-     "drill": "place-lift",
-     "metronome": 60,
-     "shapes": [
-      "Am_open"
-     ],
-     "weeks": {
-      "3-4": {
-       "shapes": []
-      }
-     }
+     "drill": "groove-loop",
+     "metronome": 50
     },
     {
      "minutes": 8,
@@ -796,14 +782,12 @@
      ],
      "steps": [
       {
-       "drill": "change-loop"
-      },
-      {
        "drill": "tempo-ladder",
-       "count": "from 50"
-      }
+       "count": "from 50 (5 min)"
+      },
+      "Last 3 minutes: pair 1 looped at your top clean tempo without stopping, eyes off the fretting hand."
      ],
-     "drill": "change-loop",
+     "drill": "tempo-ladder",
      "metronome": {
       "start": 50,
       "target": 84
@@ -824,7 +808,7 @@
      "show": "all",
      "steps": [
       {
-       "text": "Song loop (5 min) on {loop} at {slow} bpm, until 5 clean in a row; then a bar either side.",
+       "text": "Song loop (5 min): {loop} at {slow} bpm, looped without stopping; then a bar either side.",
        "if": "pair_song"
       },
       "{sections} ×3.",
@@ -837,7 +821,7 @@
       "3-4": {
        "steps": [
         {
-         "text": "Song loop (5 min) on {loop} at {slow} bpm, until 5 clean in a row; then a bar either side.",
+         "text": "Song loop (5 min): {loop} at {slow} bpm, looped without stopping; then a bar either side.",
          "if": "pair_song"
         },
         "{sections} ×3.",
@@ -852,13 +836,13 @@
      "song": 2,
      "show": "all",
      "steps": [
-      "Once through. Mark any bar that broke on the back and give it one song loop (10 bpm slower, 5 clean)."
+      "Once through. Mark any bar that broke on the back and loop it 2 minutes without stopping, 10 bpm slower."
      ],
      "metronome": "song",
      "weeks": {
       "4": {
        "steps": [
-        "Once through with the record. Mark any bar that broke on the back and give it one song loop."
+        "Once through with the record. Mark any bar that broke on the back and loop it 2 minutes without stopping."
        ],
        "metronome": null
       }
@@ -881,22 +865,20 @@
    "blocks": [
     {
      "minutes": 3,
-     "title": "Primer",
-     "shapes": [
-      "G_tri123_inv2",
-      "C_over_E_tri123_8",
-      "Am_over_Fsharp",
-      "Fmaj7_open",
-      "Csharpm_barre_A4",
-      "Fsharpm_barre_E2"
+     "title": "Warm-up loop (not a test pair)",
+     "changes": [
+      [
+       "G_open",
+       "Em_open",
+       "C_open",
+       "D_open"
+      ]
      ],
      "steps": [
-      {
-       "drill": "air-shape",
-       "count": "×5 on each chord, nothing more (the tests are taken cold)"
-      }
+      "A bar per chord, four down-strums, 3 minutes without stopping. The test pairs stay cold."
      ],
-     "drill": "air-shape"
+     "drill": "groove-loop",
+     "metronome": 70
     },
     {
      "minutes": 12,
@@ -1009,7 +991,7 @@
     {
      "minutes": 3,
      "title": "Log and exit check",
-     "instructions": "Copy today's numbers into the week {week} column of the practice log; tick any exit box on the cover you passed. All ticked, or week 6 done? Fill in the check-in sheet.",
+     "instructions": "Copy today's numbers into the week {week} column of the practice log; check off any exit box on the cover you passed. All checked off, or week 6 done? Fill in the check-in sheet.",
      "writein": [
       "Minutes",
       "Notes"

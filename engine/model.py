@@ -166,7 +166,8 @@ SCHEMAS = {
               "metronome": (False, _t_any), "record": (False, _t_str),
               "record_each": (False, _t_bool), "target": (False, _t_str),
               "writein": (False, _t_strlist), "answer": (False, _t_str), "weeks": (False, _t_dict),
-              "scale_stage": (False, _t_str), "find_chords": (False, _t_strlist)},
+              "scale_stage": (False, _t_str), "find_chords": (False, _t_strlist),
+              "changes": (False, _t_list)},
     "block_override": {"minutes": (False, _t_int), "title": (False, _t_str),
               "scale_stage": (False, _t_str), "find_chords": (False, _t_strlist),
               "instructions": (False, _t_str_or_list), "steps": (False, _t_list),
@@ -175,10 +176,17 @@ SCHEMAS = {
               "show": (False, _t_str), "benchmarks": (False, _t_list), "drill": (False, _t_str),
               "metronome": (False, _t_any), "record": (False, _t_str),
               "record_each": (False, _t_bool), "target": (False, _t_str),
-              "writein": (False, _t_strlist), "answer": (False, _t_str)},
+              "writein": (False, _t_strlist), "answer": (False, _t_str), "changes": (False, _t_list)},
     "step": {"text": (False, _t_str), "drill": (False, _t_str), "count": (False, _t_str),
              "if": (False, _t_str), "weeks": (False, _t_list)},
     "metronome": {"start": (False, _t_int), "target": (False, _t_int)},
+    # a side packet (data/packets/*.json): a few short routines printed as session-style sheets, outside the levels
+    "packet": {"id": (True, _t_str), "title": (True, _t_str), "summary": (True, _t_str),
+               "howto": (False, _t_strlist), "reading": (False, _t_list), "drills": (False, _t_list),
+               "lines": (False, _t_list), "sheets": (True, _t_list), "sample": (False, _t_bool)},
+    "packet_sheet": {"title": (True, _t_str), "minutes": (True, _t_int), "focus": (False, _t_str),
+                     "pairs": (True, _t_list), "scale": (False, _t_str), "vars": (False, _t_dict),
+                     "shape_sets": (False, _t_dict), "blocks": (True, _t_list)},
 }
 
 
@@ -1001,6 +1009,79 @@ def week_keys(key):
     return out
 
 
+PACKET_MINUTES = (5, 20)  # a side-packet sheet is a short routine, not a 45-minute session
+
+
+def normalize_packet(raw, rel, rep):
+    """Shape checks for a side packet: a few short routines, each one sheet (front + back) like a session sheet.
+    Each sheet carries its own pairs (any number) and blocks; engine/sheets.py resolves them with the level
+    machinery (resolve_packet)."""
+    where = _where(rel, "packet", raw)
+    if not check_fields(raw, "packet", where, rep):
+        return None
+    pk = {"id": raw["id"], "title": raw["title"], "summary": raw["summary"], "howto": list(raw.get("howto", [])),
+          "file": rel, "where": where, "packet": True, "sample": raw.get("sample", False), "number": 0,
+          "benchmarks": [], "week_plan": [], "sessions": [], "chord_groups": [], "flashcards": {"known": [], "extra": []}}
+    reading = []
+    for n, r in enumerate(raw.get("reading", [])):
+        if isinstance(r, str):
+            r = {"chapter": r}
+        if check_fields(r, "reading", "%s reading #%d" % (where, n + 1), rep):
+            reading.append({"chapter": r["chapter"], "note": r.get("note", "")})
+    pk["reading"] = reading
+    pk["lines"] = [{"id": ln["id"], "label": ln.get("label", ""), "chords": ln["chords"], "note": ln.get("note", ""),
+                    "moves": ln.get("moves")}
+                   for n, ln in enumerate(raw.get("lines", []))
+                   if check_fields(ln, "line", "%s lines #%d" % (where, n + 1), rep)]
+    drills = []
+    for n, d in enumerate(raw.get("drills", [])):
+        dw = "%s drill #%d" % (where, n + 1)
+        if check_fields(d, "drill", dw, rep):
+            d = dict(d)
+            d["metronome"] = _metronome(d.get("metronome"), dw, rep)
+            d.setdefault("chords", [])
+            d.setdefault("scales", [])
+            d.setdefault("step", "")
+            drills.append(d)
+    pk["drills"] = drills
+    sheets = []
+    for n, s in enumerate(raw["sheets"]):
+        sw = "%s sheet %d" % (where, n + 1)
+        if not check_fields(s, "packet_sheet", sw, rep):
+            continue
+        s = dict(s)
+        lo, hi = PACKET_MINUTES
+        if not lo <= s["minutes"] <= hi:
+            rep.error(sw, "minutes must be %d-%d (a side-packet sheet is a short routine); got %d" % (lo, hi, s["minutes"]))
+        pairs = []
+        for pn, p in enumerate(s["pairs"]):
+            if check_fields(p, "pair", "%s pair %d" % (sw, pn + 1), rep):
+                pairs.append(dict(p))
+        s["pairs"] = pairs
+        if not 1 <= len(pairs) <= 9:
+            rep.error(sw, "a sheet has 1-9 pairs; got %d" % len(pairs))
+        s.setdefault("vars", {})
+        s.setdefault("shape_sets", {})
+        blocks = []
+        for bn, b in enumerate(s["blocks"]):
+            bw = "%s block #%d" % (sw, bn + 1)
+            if not check_fields(b, "block", bw, rep):
+                continue
+            if b.get("weeks"):
+                rep.error(bw, "\"weeks\" overrides are for level sessions; a side-packet sheet has no weeks")
+                continue
+            if b["minutes"] <= 0:
+                rep.error(bw, "minutes must be positive")
+            blocks.append(dict(b))
+        s["blocks"] = blocks
+        sheets.append(s)
+    if not sheets:
+        rep.error(where, "a packet needs at least one sheet")
+    pk["sheet_specs"] = sheets
+    pk["sheets"] = []  # filled in by sheets.resolve_packet once every chord, song and scale is loaded
+    return pk
+
+
 # ------------------------------------------------------------------ project
 
 class Project:
@@ -1011,6 +1092,7 @@ class Project:
         self.root = root
         self.rep = Report()
         self.chords, self.scales, self.songs, self.levels = {}, {}, {}, {}
+        self.packets = {}  # side packets (data/packets/), printed like session sheets
         self.bench = []
         self.raw_counts = {}
         self.broken = set()  # (kind, id) of entries that exist but failed validation
@@ -1023,7 +1105,8 @@ class Project:
         for kind, store, norm in (("chords", self.chords, normalize_chord),
                                   ("scales", self.scales, normalize_scale),
                                   ("songs", self.songs, normalize_song),
-                                  ("levels", self.levels, normalize_level)):
+                                  ("levels", self.levels, normalize_level),
+                                  ("packets", self.packets, normalize_packet)):
             seen = {}
             items = load_dir(self.root, kind, rep)
             self.raw_counts[kind] = len(items)
@@ -1046,6 +1129,9 @@ class Project:
                 self.rep.error(lv["where"], "level number %d already used by level '%s'" % (lv["number"], nums[lv["number"]]))
             nums[lv["number"]] = lv["id"]
         self.levels = dict(sorted(self.levels.items(), key=lambda kv: kv[1]["number"]))
+        for pk in self.packets.values():  # both become practice/<id>.html and pdf/<id>.pdf
+            if pk["id"] in self.levels:
+                self.rep.error(pk["where"], "packet id '%s' is also a level id; the page and PDF names would clash" % pk["id"])
 
     def _load_bench(self):
         """data/song-bench.json: songs queued for later, listed on the Songs page without charts."""
@@ -1068,7 +1154,8 @@ class Project:
 
     def ref(self, kind, ident, where):
         """Check a reference; returns the entry or None (and records an error)."""
-        store = {"chord": self.chords, "scale": self.scales, "song": self.songs, "level": self.levels}[kind]
+        store = {"chord": self.chords, "scale": self.scales, "song": self.songs, "level": self.levels,
+                 "packet": self.packets}[kind]
         if ident in store:
             return store[ident]
         if (kind, ident) in self.broken:
@@ -1103,6 +1190,8 @@ class Project:
                 for i in lv["flashcards"][k]:
                     self.ref("chord", i, "%s flashcards %s" % (lv["where"], k))
             sheets.resolve_level(self, lv)
+        for pk in self.packets.values():
+            sheets.resolve_packet(self, pk)
 
     def level_refs(self, lv):
         """Chord/scale/song ids for a level's reference pages: the level's own

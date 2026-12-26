@@ -36,7 +36,7 @@
   "some-of-them-are-old",
   "michelle"
  ],
- "song_plan": "Core: **Something** (Song day weeks 1–2) and **Say Yes** (weeks 3–4); Session D plays both. Say Yes is recorded a whole step low: tune down (D G C F A D) to play along — shapes as charted. Swap a core song for an alternate when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks. Alternates, easiest first: *Karma Police* (G → F♯ barre), *Some of Them Are Old* (augmented, 6 and 7 colours over F), *Michelle* (dim7, m6, a minor line cliché — the hardest song in the program so far).",
+ "song_plan": "Core: **Something** (Song day weeks 1–2) and **Say Yes** (weeks 3–4); Session D plays both. Say Yes is recorded a whole step low: tune down (D G C F A D) to play along — shapes as charted. Swap a core song for an alternate when you can already play it with the record, or when its hard change is still under 15 a minute after two weeks. Alternates, easiest first: *Karma Police* (G → F♯ barre), *Some of Them Are Old* (augmented, 6 and 7 colors over F), *Michelle* (dim7, m6, a minor line cliché — the hardest song in the program so far).",
  "weeks": 6,
  "week_plan": [
   {
@@ -154,7 +154,7 @@
    ]
   },
   {
-   "theme": "Say Yes: one finger walks under G; dominant colours",
+   "theme": "Say Yes: one finger walks under G; dominant colors",
    "pairs": [
     {
      "chords": [
@@ -282,7 +282,7 @@
    ]
   },
   {
-   "label": "Dominant colours and half-diminished",
+   "label": "Dominant colors and half-diminished",
    "chords": [
     "E9_open",
     "C9_barre_A3",
@@ -322,7 +322,7 @@
   "Say the job of each chord in Something's refrain and of C7 in the verse, without looking it up.",
   "Chapters 12 and 14 read."
  ],
- "stuck": "Not every box ticked after 6 weeks? Move on anyway. Keep one song from this level (a core song or an easier alternate) as a 5-minute play-through in Level 5's Session D, and open every Level 5 Session A primer with your weakest pair until it reaches target.",
+ "stuck": "Not every box checked after 6 weeks? Move on anyway. Keep one song from this level (a core song or an easier alternate) as a 5-minute play-through in Level 5's Session D, and open every Level 5 Session A warm-up with a groove loop on your weakest pair until it reaches target.",
  "skip_ahead": "Pass every benchmark cold (first attempt, no practice that day) in week 1's Session D? Go straight to Level 5.",
  "drills": [
   {
@@ -332,22 +332,10 @@
    "step": "1:00 timer, a down-strum per chord, clean landings only; best of two."
   },
   {
-   "id": "air-shape",
-   "title": "Air shapes",
-   "instructions": "Hand off the neck. Form the whole shape an inch above the strings, land all fingers at once, strum, check every string, lift. Ten per shape.",
-   "step": "form it above the strings, land all fingers at once, strum, check."
-  },
-  {
-   "id": "place-lift",
-   "title": "Place and lift",
-   "instructions": "Fret the shape, relax until the fingers just touch, press again. Twenty presses, one per click at 60, no strumming.",
-   "step": "press, relax till the fingers just touch, press again — one per click."
-  },
-  {
    "id": "anchor",
    "title": "Anchor hunt",
    "instructions": "Before a new pair, say what stays (anchor), what slides along its string (guide) and what jumps. Then ten changes keeping anchors down. This level: C → Cmaj7 → C7 = only one finger moves each time; Am → Am(maj7)/G♯ → Am/G → D9/F♯ = the Am fingers stay, only the bass moves; G/F → G/E → G/D = little finger stays on string 1 fret 3; dim7 = the whole shape slides 3 frets.",
-   "step": "{anchor} Then 10 slow changes keeping them down."
+   "step": "{anchor} Say it aloud, then a few slow changes keeping them down."
   },
   {
    "id": "slow-motion",
@@ -356,10 +344,10 @@
    "step": "the change over a count of five, all fingers at once; then ×5 at speed."
   },
   {
-   "id": "change-loop",
-   "title": "Change loop",
-   "instructions": "Strum chord 1 once, change, strum chord 2 once, stop, reset. Ten clean in a row; a miss sets the count back to zero.",
-   "step": "strum, change, strum, stop — until 10 clean in a row (a miss resets to 0). A chain: play it through."
+   "id": "groove-loop",
+   "title": "Groove loop",
+   "instructions": "The main way the sheets practice a change. Metronome on; one chord a bar, four even down-strums (or the strum the block gives), and the change played over and over in a loop that never stops: A B A B …, or a chain played through and back to its start. Land each chord on beat 1. A late finger never stops the strumming hand: keep the pulse, strum whatever is under the fingers and catch the next beat 1. Stay in one loop for 2 to 4 unbroken minutes, long enough to stop thinking about the fingers, and play the last minute with your eyes off the fretting hand. Easy? +4 bpm, or two beats a chord.",
+   "step": "a bar per chord, four down-strums, looped without stopping (the pulse never stops); last minute eyes off the hand."
   },
   {
    "id": "tempo-ladder",
@@ -368,16 +356,10 @@
    "step": "a bar per chord, four down-strums; 3 clean passes +4, a miss −8."
   },
   {
-   "id": "eyes-closed",
-   "title": "Eyes closed",
-   "instructions": "Make the change without looking; open your eyes after landing to check. Ten times.",
-   "step": "change without looking; look only after landing."
-  },
-  {
    "id": "song-loop",
    "title": "Song loop",
-   "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo. Then add a bar either side. Then the whole section.",
-   "step": "{loop} at {slow} bpm, in the song's rhythm, until 5 clean in a row; then a bar either side."
+   "instructions": "Loop the two bars around the hard change in the song's own rhythm, 10 bpm under this week's tempo, without stopping, for about 3 minutes: a late finger keeps the pulse and catches the next bar. Then add a bar either side. Then the whole section.",
+   "step": "{loop} at {slow} bpm, in the song's rhythm, looped without stopping (3 min); then a bar either side."
   },
   {
    "id": "random-pairs",
@@ -395,11 +377,11 @@
    "id": "line-cliche",
    "title": "Line cliché",
    "instructions": "One per bar at 60, then two beats each. **Minor:** Am x02210 → Am(maj7)/G♯ 4x2210 → Am/G 3x2210 → D9/F♯ 2x2210 (Something's refrain). **Major:** C x32010 → Cmaj7 x32000 → C7 x32310 → F 133211 (Something's verse). Sing the moving note.",
-   "step": "a bar each at 60, then two beats each; sing the moving note. Minor: Am → Am(maj7)/G♯ 4x2210 → Am/G 3x2210 → D9/F♯ 2x2210. Major: C → Cmaj7 → C7 → F."
+   "step": "a bar each at 60, looped without stopping, then two beats each; sing the moving note. Minor: Am → Am(maj7)/G♯ 4x2210 → Am/G 3x2210 → D9/F♯ 2x2210. Major: C → Cmaj7 → C7 → F."
   },
   {
    "id": "dominant-colours",
-   "title": "Dominant colours",
+   "title": "Dominant colors",
    "instructions": "Over an open low E: E7 020100 → E9 020102 → E13 020120 → E7♯9 x7678x (let the open E ring). Two bars each; say what each adds: 9 (F♯), 13 (C♯), ♯9 (G — the minor 3rd over a major chord).",
    "step": "over the open low E: E7 020100 → E9 020102 → E13 020120 → E7♯9 x7678x, two bars each; name what each adds: 9 (F♯), 13 (C♯), ♯9 (G)."
   },
@@ -498,7 +480,7 @@
    "blocks": [
     {
      "minutes": 5,
-     "title": "Primer: today's shapes and pair 1",
+     "title": "Warm-up: diminished in time, then pair 1",
      "pairs": [
       1
      ],
@@ -519,11 +501,12 @@
        "count": "(1 min)"
       },
       {
-       "drill": "air-shape",
-       "count": "×10 on each chord of pair 1"
+       "drill": "groove-loop",
+       "count": "(4 min at 60, unbroken) on pair 1"
       },
-      "Weak pair carried from Level 3? Change-loop it for the last minute."
+      "Weak pair carried from Level 3? Loop it instead for those minutes."
      ],
+     "drill": "groove-loop",
      "metronome": 60
     },
     {
@@ -541,7 +524,8 @@
        "count": "×5"
       },
       {
-       "drill": "change-loop"
+       "drill": "groove-loop",
+       "count": "(4 min at 50, unbroken)"
       },
       {
        "drill": "tempo-ladder",
@@ -563,15 +547,12 @@
      ],
      "steps": [
       {
-       "drill": "change-loop",
-       "count": "on each"
+       "drill": "groove-loop",
+       "count": "(3 min on each, unbroken)"
       },
-      {
-       "drill": "one-minute",
-       "count": "on each"
-      }
+      "One round of one-minute changes on each, for the blanks: clean landings only."
      ],
-     "drill": "one-minute",
+     "drill": "groove-loop",
      "record_each": true
     },
     {
@@ -594,7 +575,7 @@
     },
     {
      "minutes": 5,
-     "title": "Fretboard: dominant colours",
+     "title": "Fretboard: dominant colors",
      "shapes": [
       "E7_open",
       "E9_open",
@@ -614,7 +595,7 @@
      "song": 1,
      "steps": [
       {
-       "text": "Song loop on {loop} at {slow} bpm, in the song's rhythm, until 5 clean in a row; then a bar either side.",
+       "text": "Song loop: {loop} at {slow} bpm, in the song's rhythm, looped without stopping (3 min); then a bar either side.",
        "if": "pair_song"
       },
       "Then {sections} ×2."
@@ -640,21 +621,18 @@
    "blocks": [
     {
      "minutes": 4,
-     "title": "Primer: pair 1",
+     "title": "Warm-up: pair 1 in time",
      "pairs": [
       1
      ],
      "steps": [
       {
-       "drill": "air-shape",
-       "count": "×10 on each chord"
-      },
-      {
-       "drill": "eyes-closed",
-       "count": "×10"
+       "drill": "groove-loop",
+       "count": "(4 min at 60, unbroken)"
       }
      ],
-     "drill": "eyes-closed"
+     "drill": "groove-loop",
+     "metronome": 60
     },
     {
      "minutes": 8,
@@ -762,22 +740,18 @@
    "blocks": [
     {
      "minutes": 4,
-     "title": "Primer: pair 1",
+     "title": "Warm-up: pair 1 in time",
      "pairs": [
       1
      ],
      "steps": [
       {
-       "drill": "place-lift",
-       "count": "×20 on each chord"
-      },
-      {
-       "drill": "air-shape",
-       "count": "×10 on each chord"
+       "drill": "groove-loop",
+       "count": "(4 min at 50, unbroken)"
       }
      ],
-     "drill": "place-lift",
-     "metronome": 60
+     "drill": "groove-loop",
+     "metronome": 50
     },
     {
      "minutes": 8,
@@ -787,14 +761,12 @@
      ],
      "steps": [
       {
-       "drill": "change-loop"
-      },
-      {
        "drill": "tempo-ladder",
-       "count": "from 50"
-      }
+       "count": "from 50 (5 min)"
+      },
+      "Last 3 minutes: pair 1 looped at your top clean tempo without stopping, eyes off the fretting hand."
      ],
-     "drill": "change-loop",
+     "drill": "tempo-ladder",
      "metronome": {
       "start": 50,
       "target": 84
@@ -815,7 +787,7 @@
      "show": "all",
      "steps": [
       {
-       "text": "Song loop (5 min) on {loop} at {slow} bpm, until 5 clean in a row; then a bar either side.",
+       "text": "Song loop (5 min): {loop} at {slow} bpm, looped without stopping; then a bar either side.",
        "if": "pair_song"
       },
       "{sections} ×3.",
@@ -828,7 +800,7 @@
       "3-4": {
        "steps": [
         {
-         "text": "Song loop (5 min) on {loop} at {slow} bpm, until 5 clean in a row; then a bar either side.",
+         "text": "Song loop (5 min): {loop} at {slow} bpm, looped without stopping; then a bar either side.",
          "if": "pair_song"
         },
         "{sections} ×3.",
@@ -843,13 +815,13 @@
      "song": 2,
      "show": "all",
      "steps": [
-      "Once through (Say Yes: tuned down a whole step with the record). Mark any bar that broke on the back and give it one song loop (10 bpm slower, 5 clean)."
+      "Once through (Say Yes: tuned down a whole step with the record). Mark any bar that broke on the back and loop it 2 minutes without stopping, 10 bpm slower."
      ],
      "metronome": "song",
      "weeks": {
       "4": {
        "steps": [
-        "Once through with the record (Say Yes: tuned down a whole step with the record). Mark any bar that broke on the back and give it one song loop."
+        "Once through with the record (Say Yes: tuned down a whole step with the record). Mark any bar that broke on the back and loop it 2 minutes without stopping."
        ],
        "metronome": null
       }
@@ -872,22 +844,20 @@
    "blocks": [
     {
      "minutes": 3,
-     "title": "Primer",
-     "shapes": [
-      "C7_open",
-      "F_barre_E1",
-      "Eb_part_D1",
-      "G_open",
-      "G_over_F_open",
-      "G_over_E_open"
+     "title": "Warm-up loop (not a test pair)",
+     "changes": [
+      [
+       "G_open",
+       "Em_open",
+       "C_open",
+       "D_open"
+      ]
      ],
      "steps": [
-      {
-       "drill": "air-shape",
-       "count": "×5 on each chord, nothing more (the tests are taken cold)"
-      }
+      "A bar per chord, four down-strums, 3 minutes without stopping. The test pairs stay cold."
      ],
-     "drill": "air-shape"
+     "drill": "groove-loop",
+     "metronome": 70
     },
     {
      "minutes": 12,
@@ -986,7 +956,7 @@
     {
      "minutes": 3,
      "title": "Log and exit check",
-     "instructions": "Copy today's numbers into the week {week} column of the practice log; tick any exit box on the cover you passed. All ticked, or week 6 done? Fill in the check-in sheet.",
+     "instructions": "Copy today's numbers into the week {week} column of the practice log; check off any exit box on the cover you passed. All checked off, or week 6 done? Fill in the check-in sheet.",
      "writein": [
       "Minutes",
       "Notes"
