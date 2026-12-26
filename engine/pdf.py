@@ -66,16 +66,16 @@ def print_pdf(browser, html_path, pdf_path):
         raise PdfError("browser did not write %s\n%s" % (pdf_path, res.stderr.decode("utf-8", "replace")[-2000:]))
 
 
-def measure(browser, html_path, selector, attr):
-    """Lay a page out in the headless browser and return {element[attr]: height in inches} for every element
-    matching `selector`. The page should apply its print rules on screen (see build.py), so the heights are the
-    printed ones."""
+def measure(browser, html_path, selector, attr, value="e.scrollHeight/96"):
+    """Lay a page out in the headless browser and return {element[attr]: value} for every element matching
+    `selector`; `value` is a JavaScript expression of the element `e` (default: its height in inches). The page
+    should apply its print rules on screen (see build.py), so what is measured is the print."""
     import html as _html
     import json
     probe = ('<script>window.addEventListener("load",function(){var o={};document.querySelectorAll(%s).forEach('
-             'function(e){o[e.getAttribute(%s)]=e.scrollHeight/96;});var p=document.createElement("pre");'
+             'function(e){o[e.getAttribute(%s)]=(%s);});var p=document.createElement("pre");'
              'p.id="MEASURED";p.textContent=JSON.stringify(o);document.body.appendChild(p);});</script>'
-             % (json.dumps(selector), json.dumps(attr)))
+             % (json.dumps(selector), json.dumps(attr), value))
     with open(html_path, encoding="utf-8") as fh:
         page = fh.read()
     with open(html_path, "w", encoding="utf-8") as fh:

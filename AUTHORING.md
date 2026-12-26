@@ -17,7 +17,7 @@ Python 3 standard library only. No packages to install.
 |---|---|
 | `python3 build.py` | Validate everything, then build the website into `site/`. |
 | `python3 build.py check` | Validate only (including chapter shortcodes); writes nothing. |
-| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, each level's chord flashcards to `out/pdf/flashcards-<level-id>.pdf` (§6, "Chord flashcards"), each side packet to `out/pdf/<packet-id>.pdf` (§6, "Side packets"), and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. Before printing it measures every sheet's back in the browser and makes any back that runs over denser (see "Fitting a sheet"). **Fails if any session sheet's front or back prints on more than one page** (or the cover / glance page does, or a side packet does not print on exactly two pages per sheet), or if a flashcard deck does not print on exactly ceil(cards / 8) pages. |
+| `python3 build.py pdf` | Build, then print every level packet to `out/pdf/<level-id>.pdf`, each week's four session sheets to `out/pdf/<level-id>-week-<n>.pdf`, each level's chord flashcards to `out/pdf/flashcards-<level-id>.pdf` (§6, "Chord flashcards"), each side packet to `out/pdf/<packet-id>.pdf` (§6, "Side packets"), and every song chart to `out/pdf/song-<song-id>.pdf`; copy them into `site/pdf/` and add the download links. Before printing it measures every sheet's back in the browser, makes any back that runs over denser and re-lays out any back where a song bar's chord names do not fit (see "Fitting a sheet"). **Fails if a song bar's chord names cannot be fitted whole, or if any session sheet's front or back prints on more than one page** (or the cover / glance page does, or a side packet does not print on exactly two pages per sheet), or if a flashcard deck does not print on exactly ceil(cards / 8) pages. |
 | `python3 build.py serve [PORT]` | Serve `site/` at `http://localhost:8000/` (builds first if `site/` is missing). Also serves your own recordings from the git-ignored `local/audio/` to the play-along player (§5, "Local audio"). |
 | `python3 build.py samples` | List every entry still marked as a sample. |
 | `python3 build.py clean` | Delete `site/` and `out/`. |
@@ -651,9 +651,10 @@ A level = one printable packet. Its heart is **sixteen session sheets**: weeks
 
 The player practises from paper on a music stand. **Everything one session
 needs is on one sheet** — what to do on the front, every diagram it needs on the
-back — so nothing else is opened during the 45 minutes (the one exception: the
-full song chart in the Songs section when a block plays a *whole* song through;
-the bars being drilled are always on the sheet). Concretely:
+back — so nothing else is opened during the 45 minutes (the one exception: a
+back too full for a *whole* song's chart points to that song's own one-page
+chart, `song-<id>.pdf`; the bars being drilled are always on the sheet).
+Concretely:
 
 - **No indirection.** A sheet never says "this week's pair", "see the drill
   page", "lines 1–5 from page 3". Templates may say "this week's…"; the engine
@@ -703,9 +704,9 @@ the bars being drilled are always on the sheet). Concretely:
   stage(s), the bar strips of the song sections worked that day, and any
   answers. Nothing named is ever dropped: when a back runs long the boxes get
   smaller (two steps, never below legibility), and only then may a *whole-song*
-  chart become "Whole chart of …: Songs section at the back of the packet" (the
-  sections the week works stay on the sheet). If a back still does not fit,
-  shorten that session in the data.
+  chart become "Whole chart of …: not on this sheet; play it from its one-page
+  song chart (song-<id>.pdf)" (the sections the week works stay on the sheet).
+  If a back still does not fit, shorten that session in the data.
 
 ### Fields
 
@@ -892,13 +893,34 @@ to two, and put long explanations in the drill's glossary `instructions`.
 `how`) rather than fighting the layout.
 
 The back is laid out as a 12-column grid of chord groups (packed densely so
-small groups fill gaps), then the scale and the song strips (one stage of a
-position and one song share a row: the bars beside the diagram). `build.py pdf`
+small groups fill gaps), then the scale and the song strips. `build.py pdf`
 measures each back as printed and steps it down until it fits: 0 roomy, 1 and
-2 smaller chord boxes, 3 and 4 also turn whole-song charts into pointers. A back
-that does not fit at step 4 fails the build: shorten that session (fewer colour
-lines that week, one fewer song section, a step that names fewer chords). Keep
-line captions to one printed line (about 55 characters).
+2 smaller chord boxes, 3 and 4 also turn whole-song charts into pointers to the
+song's own chart. A back that does not fit at step 4 fails the build: shorten
+that session (fewer colour lines that week, one fewer song section, a step that
+names fewer chords). Keep line captions to one printed line (about 55
+characters).
+
+**Song charts stay legible.** A bar is a cell four to a row; a chord name in it
+never breaks inside itself (each name is one unbreakable span) and a bar's text
+never runs past its cell. The engine estimates each bar's printed width from
+the glyph widths of the bold sans (`_bar_fit` in `engine/pages.py`) and prints
+it at the largest of three sizes (12, 9.4, 8.2 pt) that keeps it on one line;
+failing that, at the largest size where it wraps only *between* chord names
+(the row grows taller); a bar is legible only if every name fits whole at
+8.2 pt. `song_plan` then picks how a back's songs are arranged, taking only
+arrangements in which every bar is legible:
+
+- **side**: one song beside one scale stage (bars about 1 in wide), when legible;
+- **pair**: two or three songs side by side, each in one column (about 0.9 in);
+- **stack**: each song across the page, its sections in two columns (about
+  0.9 in), or in one column (about 1.8 in) where a name needs the room.
+
+Side wins when legible; otherwise the shorter of pair and stack. A song's
+sections are never put in sub-columns inside a half-page song. As a backstop
+the measuring pass also checks every bar in the browser: a back where any bar's
+text runs over is re-laid out with every song stacked in one column, and if a
+bar still runs over, the build fails naming the sheet.
 
 ### Side packets — `data/packets/<id>.json`
 
@@ -1126,7 +1148,8 @@ each session must be one sheet that a player can use without any other page.
   box. Week resolution, the back-page contents (`back_items`), the one-finger
   move analysis (`move_info`, `line_walk`), the scale routes (`route_text`) and
   the front chord scan (`named_chords`) → `engine/sheets.py`; rendering, the
-  chord grid (`back_cells`), the first-guess estimate (`_estimate_back`,
+  chord grid (`back_cells`), the song-chart legibility rule and layout
+  (`_bar_fit`, `song_plan`), the first-guess estimate (`_estimate_back`,
   `BACK_BUDGET`) and the named-chord check (`check_named_chords`) →
   `engine/pages.py`; the measured fit (`fit_backs`) → `build.py`, using
   `pdf.measure`. Chord boxes on backs use `chord_svg(size="compact")` (bigger

@@ -72,6 +72,7 @@ class SiteWriter:
         self.pdf_links = pdf_links
         self.written = []
         self.back_force = {}  # (level id, week, session) -> density 0-4, set by build.py after measuring the print
+        self.back_wide = set()  # (level id, week, session) whose print measured a bar running over: songs in one column
 
     def write(self, relpath, html):
         path = os.path.join(self.out, relpath)
@@ -699,7 +700,7 @@ class SiteWriter:
             body += ["<p>%s</p>" % self.rich(x) for x in b["paras"]]
             if b["lines"]:
                 body.append('<ul class="clines">%s</ul>' % "".join(
-                    '<li><span class="lid">%s</span> %s</li>' % (escape(ln["id"]),
+                    '<li><span class="lid">%s:</span> %s</li>' % (escape(ln.get("label") or "Line %s" % ln["id"]),
                                                            escape(" → ".join(sheets_mod.cname(self.proj.chords[c]) for c in ln["chords"] if c in self.proj.chords)))
                     for ln in b["lines"]))
             if b["steps"]:
@@ -810,19 +811,21 @@ class SiteWriter:
 
     def back_plan(self, lv, sh):
         """The back's items and its density. Chords and scales are never dropped: when the estimate runs over a
-        page the boxes get smaller ("dense"), and only then may a whole-song chart become a pointer to the Songs
-        section (the one exception the design rule allows)."""
+        page the boxes get smaller ("dense"), and only then may a whole-song chart become a pointer to the song's
+        own one-page chart (the one exception the design rule allows)."""
         items = sheets_mod.back_items(self.proj, lv, sh)
         pointers = []
-        force = self.back_force.get((lv["id"], sh["week"], sh["session"]))
+        key = (lv["id"], sh["week"], sh["session"])
+        force = self.back_force.get(key)
+        wide = key in self.back_wide
         dense = 0
         if force is not None:
             dense = min(force, 2)
         else:
-            while _estimate_back(self.proj, items, dense) > self.BACK_BUDGET and dense < 2:
+            while _estimate_back(self.proj, items, dense, wide) > self.BACK_BUDGET and dense < 2:
                 dense += 1
         drops = 0
-        while (force is None and _estimate_back(self.proj, items, dense) > self.BACK_BUDGET) or (force is not None and drops < force - 2):
+        while (force is None and _estimate_back(self.proj, items, dense, wide) > self.BACK_BUDGET) or (force is not None and drops < force - 2):
             drops += 1
             songs = [i for i in items if i["kind"] == "song" and len(i["sections"]) == len(self.proj.songs[i["song"]]["sections"])
                      and len(i["sections"]) > 1]
@@ -831,8 +834,10 @@ class SiteWriter:
             worst = max(songs, key=lambda i: _estimate(self.proj, i, dense))
             items.remove(worst)
             s = self.proj.songs[worst["song"]]
-            pointers.append("Whole chart of <strong>%s</strong>: Songs section at the back of the packet."
-                            % escape(s["title"]))
+            # the one pointer a back may carry: to the song's own one-page chart (out/pdf/song-<id>.pdf), which is
+            # printed for every song, whether the sheet comes from the level packet or a week's PDF
+            pointers.append("Whole chart of <strong>%s</strong>: not on this sheet; play it from its one-page song "
+                            "chart (song-%s.pdf)." % (escape(s["title"]), escape(s["id"])))
             focus = [x for x in (worst["focus"] or []) if x in worst["sections"]]
             if focus and len(focus) < len(worst["sections"]):  # the sections this week works stay on the sheet
                 items.insert(next((k for k, i in enumerate(items) if i["kind"] == "answer"), len(items)),
@@ -855,13 +860,14 @@ class SiteWriter:
         for it in scales:
             st = "combined" if it["stage"] == "both" else it["stage"]  # on a back: one diagram, both TABs
             mix.append('<div class="bscale st-%s">%s</div>' % (st, C.scale_figure(self.proj.scales[it["scale"]], 1, stage=st, meta=False)))
-        if songs and not _side(self.proj, scales, songs):
-            side = len(songs) > 1 and _songs_h(self.proj, songs, True) < _songs_h(self.proj, songs, False)
-            mix.append('<div class="bsongs n%d">%s</div>' % (len(songs) if side else 1, "".join(self.song_block(it) for it in songs)))
-        else:
-            mix += [self.song_block(it) for it in songs]
-        if mix:  # scales and song strips share the lower part of the page: interleaved when there is one of each
-            side = _side(self.proj, scales, songs)
+        plan = song_plan(self.proj, scales, songs, (lv["id"], sh["week"], sh["session"]) in self.back_wide)
+        blocks = [self.song_block(it, w, c) for it, w, c in zip(songs, plan["w"], plan["cols"])]
+        side = plan["mode"] == "side"
+        if side:
+            mix += blocks
+        elif blocks:
+            mix.append('<div class="bsongs %s">%s</div>' % (plan["mode"], "".join(blocks)))
+        if mix:  # scales and song strips share the lower part of the page: interleaved when the song fits beside
             out.append('<div class="bmix%s">%s</div>' % ((" side side-" + scales[0]["stage"]) if side else "", "".join(mix)))
         for it in items:
             if it["kind"] == "answer":
@@ -882,18 +888,22 @@ class SiteWriter:
             return self.line_group(c["line"], c.get("label"))
         return self.chord_group(c["group"], c["kind"])
 
-    def song_block(self, it):
+    def song_block(self, it, width=None, cols=2):
+        """A song on a back, `width` inches wide (default: the page) with its sections in `cols` columns (song_plan
+        picks both)."""
+        width = width or PAGE_W
         s = self.proj.songs[it["song"]]
         secs = [sec for sec in s["sections"] if sec["name"] in it["sections"]]
-        grids = "".join(bar_strip(sec, s, sec["name"] in it["focus"] and len(it["focus"]) < len(s["sections"]))
+        inner = bar_inner(width, cols)
+        grids = "".join(bar_strip(sec, s, sec["name"] in it["focus"] and len(it["focus"]) < len(s["sections"]), inner)
                         for sec in secs)
         meta = " · ".join(x for x in [it["setup"][0].upper() + it["setup"][1:] if it["setup"] else "", "Key of %s" % T.pretty_acc(s["key"]),
                                       s["time"]] if x)
         form = ""
         if s.get("form_print") and len(it["sections"]) == len(s["sections"]):
             form = '<p class="bform"><strong>Form:</strong> %s</p>' % " → ".join(escape(f) for f in s["form_print"])
-        return ('<div class="bsong"><h3>%s <span class="gnote">%s</span></h3>%s<div class="strips">%s</div></div>'
-                % (escape(s["title"]), escape(meta), form, grids))
+        return ('<div class="bsong c%d"><h3>%s <span class="gnote">%s</span></h3>%s<div class="strips">%s</div></div>'
+                % (cols, escape(s["title"]), escape(meta), form, grids))
 
     def chord_group(self, g, kind):
         figs = "".join(C.chord_figure(self.proj.chords[i], 1, "none", "compact", link=False, marks=g.get("marks", {}).get(i),
@@ -1289,22 +1299,95 @@ def flash_name_layout(name):
     return best[0], round(best[1], 1)
 
 
-def bar_strip(sec, song, focus=False):
-    """A song section as a compact strip of bar cells (four to a row): chord names, % repeats, meter changes."""
+def _bar_parts(bar):
+    """(meter text or '', [chord names as printed]) of one bar; a % repeat is the name '%'."""
+    toks = list(bar)
+    meter = ""
+    if toks and toks[0].startswith("["):
+        meter = toks.pop(0)[1:-1].split("=")[0]
+    if toks == ["%"]:
+        return meter, ["%"]
+    return meter, [("N.C." if t in ("NC", "N.C.") else T.pretty_symbol(t)) for t in toks if t != "."]
+
+
+# ---- how wide a bar's text prints on a back (the chord-name legibility rule, "Fitting a sheet" in AUTHORING.md)
+# advance widths of the bold system sans, per 1000 em (Helvetica Bold metrics, rounded up a little)
+_GLYPH_W = {" ": 278, ".": 278, "/": 278, "(": 333, ")": 333, "%": 889, "+": 584, "♯": 600, "♭": 560,
+            "m": 889, "i": 278, "j": 278, "l": 278, "f": 333, "t": 333, "r": 389, "I": 278, "J": 556,
+            "M": 833, "W": 944, "G": 778, "O": 778, "Q": 778, "E": 667, "F": 611, "L": 611}
+BAR_PT = (12, 9.4, 8.2)  # a back's bar text: .bar, .bar.l, .bar.xl (pt); never smaller than the last
+BAR_LH = (1.55, 1.4, 1.3)  # their line heights
+BAR_PAD = 0.1  # a bar cell's padding and border (in)
+STRIP_GAP = 0.22  # between strip columns, and between songs side by side (in)
+SIDE_SONG_W = 7.5 - 3.05 - 0.22  # the song beside a scale diagram (.bmix.side)
+
+
+def _text_w(s, pt):
+    """Printed width (inches) of bold text at `pt` points: a slight overestimate, so a name that fits does."""
+    w = 0
+    for ch in s:
+        w += _GLYPH_W.get(ch, 556 if ch.isdigit() else 722 if ch.isupper() else 611)
+    return w / 1000.0 * pt / 72 * 1.08
+
+
+def _bar_fit(bar, inner):
+    """How a bar prints in a cell `inner` inches wide (text area): (size index into BAR_PT, lines), the largest size
+    that keeps the bar on one line, else the largest at which it wraps only between chord names (each name whole);
+    None if some chord name (or the meter) cannot fit whole even at the smallest size."""
+    meter, names = _bar_parts(bar)
+
+    def lines_at(pt):
+        sp = _text_w(" ", pt)
+        seq = ([(_text_w(meter, pt * 0.7) + 0.11, 0)] if meter else []) + \
+            [(_text_w(n, pt), sp if k else 0) for k, n in enumerate(names)]  # (width, space before it)
+        if max(w for w, _ in seq) > inner:
+            return None
+        n, cur = 1, 0
+        for w, gap in seq:
+            if cur and cur + gap + w > inner:
+                n, cur = n + 1, w
+            else:
+                cur += (gap if cur else 0) + w
+        return n
+    fits = [lines_at(pt) for pt in BAR_PT]
+    for k, n in enumerate(fits):
+        if n == 1:
+            return k, 1
+    for k, n in enumerate(fits):
+        if n:
+            return k, n
+    return None
+
+
+def bar_inner(song_w, cols):
+    """Text width (in) of one bar cell when a song is `song_w` inches wide with its sections in `cols` columns."""
+    return ((song_w - STRIP_GAP * (cols - 1)) / cols - 0.02) / 4 - BAR_PAD
+
+
+def song_fits(proj, it, song_w, cols):
+    """True when every bar of the song's printed sections keeps its chord names whole at this width."""
+    s = proj.songs[it["song"]]
+    inner = bar_inner(song_w, cols)
+    return all(_bar_fit(bar, inner) for sec in s["sections"] if sec["name"] in it["sections"] for bar in sec["bars"])
+
+
+def bar_strip(sec, song, focus=False, inner=None):
+    """A song section as a compact strip of bar cells (four to a row): chord names, % repeats, meter changes. Each
+    chord name is one unbreakable span; `inner` (the cell's text width on a back, inches) picks the type size."""
     cells = []
     for bar in sec["bars"]:
-        meter = ""
-        toks = list(bar)
-        if toks and toks[0].startswith("["):
-            m = toks.pop(0)[1:-1]
-            meter = '<span class="meter">%s</span>' % escape(m.split("=")[0])
-        if toks == ["%"]:
-            txt, n = '<span class="pct">%</span>', 1
+        m, names = _bar_parts(bar)
+        meter = ('<span class="meter">%s</span>' % escape(m)) if m else ""
+        if names == ["%"]:
+            txt = '<span class="pct">%</span>'
         else:
-            names = [("N.C." if t in ("NC", "N.C.") else T.pretty_symbol(t)) for t in toks if t != "."]
-            txt = escape(" ".join(names))
-            n = len(" ".join(names)) + (4 if meter else 0)
-        cls = "bar" + (" l" if n > 7 else "") + (" xl" if n > 11 else "")
+            txt = " ".join('<span class="cs">%s</span>' % escape(n) for n in names)
+        if inner is not None:
+            fit = _bar_fit(bar, inner) or (len(BAR_PT) - 1, 1)
+            cls = "bar" + ("", " l", " xl")[fit[0]] + (" w%d" % fit[1] if fit[1] > 1 else "")
+        else:
+            n = len(" ".join(names)) + (4 if m else 0)
+            cls = "bar" + (" l" if n > 7 else "") + (" xl" if n > 11 else "")
         cells.append('<span class="%s">%s%s</span>' % (cls, meter, txt))
     rep = (' <span class="rep">×%d</span>' % sec["repeat"]) if sec["repeat"] > 1 else ""
     note = ('<p class="snote">%s</p>' % C.inline(sec["note"])) if sec["note"] else ""
@@ -1419,48 +1502,78 @@ def _estimate(proj, it, dense=0):
         if not sc.get("run"):
             return 2.3
         return {"octave": 2.35, "position": 2.55, "both": 3.3}[it["stage"]] + 0.15 * len(sc["run"]["notes"])
-    if it["kind"] == "song":
-        s = proj.songs[it["song"]]
-        hs = [0.24 + 0.29 * ((len(sec["bars"]) + 3) // 4) + (0.15 * (1 + len(sec["note"]) // 60) if sec["note"] else 0) + 0.06
-              for sec in s["sections"] if sec["name"] in it["sections"]]
-        form = 0.2 * (1 + len(" → ".join(s["form_print"])) // 95) if s.get("form_print") and len(it["sections"]) == len(s["sections"]) else 0
-        return max(sum(hs) / 2.0 + 0.25, max(hs) if hs else 0) + 0.34 + form  # one song: strips in two columns
+    if it["kind"] == "song":  # one song across the page, in two columns where its chord names fit
+        return song_h(proj, it, PAGE_W, 2 if song_fits(proj, it, PAGE_W, 2) else 1)
     if it["kind"] == "answer":
         return 0.45
     return 0
 
 
-def _estimate_back(proj, items, dense=0):
+def song_h(proj, it, song_w, cols):
+    """Printed height (in) of a song's strips `song_w` inches wide in `cols` columns: rows grow where a bar wraps."""
+    s = proj.songs[it["song"]]
+    inner = bar_inner(song_w, cols)
+    col_w = (song_w - STRIP_GAP * (cols - 1)) / cols
+    hs = []
+    for sec in s["sections"]:
+        if sec["name"] not in it["sections"]:
+            continue
+        rows = 0
+        for k in range(0, len(sec["bars"]), 4):
+            row = 0.29
+            for bar in sec["bars"][k:k + 4]:
+                fit = _bar_fit(bar, inner) or (len(BAR_PT) - 1, 1)
+                row = max(row, fit[1] * BAR_PT[fit[0]] * BAR_LH[fit[0]] / 72 + 0.03)
+            rows += row
+        note = 0.15 * (1 + int(len(sec["note"]) * 0.06 // col_w)) if sec["note"] else 0
+        hs.append(0.24 + rows + note + 0.06)
+    form = 0
+    if s.get("form_print") and len(it["sections"]) == len(s["sections"]):
+        form = 0.2 * (1 + int(len(" → ".join(s["form_print"])) * 0.078 // song_w))
+    body = max(sum(hs) / cols + (0.25 if cols > 1 else 0), max(hs) if hs else 0)
+    return body + 0.34 + form
+
+
+def song_plan(proj, scales, songs, wide=False):
+    """How a back prints its song charts, chosen so that every chord name stays whole (song_fits):
+    "side" (one song beside the one scale diagram), "pair" (two or three songs side by side, one column each) or
+    "stack" (each song across the page, its sections in two columns, or one where the names need the width).
+    Side wins when it is legible; otherwise the shorter of pair and stack. `wide` (set when the print measured a bar
+    running over) stacks every song in one column, the widest bars there are. Returns {"mode", "w", "cols", "h"}:
+    widths and strip columns per song, and the height of the songs (for side: of the scale and song together)."""
+    if not songs:
+        return {"mode": "stack", "w": [], "cols": [], "h": 0}
+    if wide:
+        return {"mode": "stack", "w": [PAGE_W] * len(songs), "cols": [1] * len(songs),
+                "h": sum(song_h(proj, it, PAGE_W, 1) for it in songs)}
+    if _side(proj, scales, songs) and song_fits(proj, songs[0], SIDE_SONG_W, 1):
+        return {"mode": "side", "w": [SIDE_SONG_W], "cols": [1],
+                "h": max(_estimate(proj, scales[0]), song_h(proj, songs[0], SIDE_SONG_W, 1) + 1.0)}
+    cols = [2 if song_fits(proj, it, PAGE_W, 2) else 1 for it in songs]
+    plans = [{"mode": "stack", "w": [PAGE_W] * len(songs), "cols": cols,
+              "h": sum(song_h(proj, it, PAGE_W, c) for it, c in zip(songs, cols))}]
+    if 2 <= len(songs) <= 3:
+        w = (PAGE_W - STRIP_GAP * (len(songs) - 1)) / len(songs)
+        if all(song_fits(proj, it, w, 1) for it in songs):
+            plans.append({"mode": "pair", "w": [w] * len(songs), "cols": [1] * len(songs),
+                          "h": max(song_h(proj, it, w, 1) for it in songs)})
+    return min(plans, key=lambda p: p["h"])
+
+
+def _estimate_back(proj, items, dense=0, wide=False):
     scales = [i for i in items if i["kind"] == "scale"]
     songs = [i for i in items if i["kind"] == "song"]
     h = _pack_h(back_cells(proj, items, dense), dense) + sum(_estimate(proj, i, dense) for i in items if i["kind"] == "answer")
-    if _side(proj, scales, songs):  # side by side
-        s = proj.songs[songs[0]["song"]]
-        one_col = sum(0.24 + 0.29 * ((len(sec["bars"]) + 3) // 4) + 0.1 for sec in s["sections"] if sec["name"] in songs[0]["sections"]) + 0.34
-        return h + max(_estimate(proj, scales[0], dense), one_col + 1.0)
-    h += sum(_estimate(proj, i, dense) for i in scales)
-    if songs:
-        h += min(_songs_h(proj, songs, False), _songs_h(proj, songs, True) if len(songs) > 1 else 99)
-    return h
+    plan = song_plan(proj, scales, songs, wide)
+    if plan["mode"] == "side":
+        return h + plan["h"]
+    return h + sum(_estimate(proj, i, dense) for i in scales) + plan["h"]
 
 
 def _side(proj, scales, songs):
-    """One playable position (one stage) and one song: the song's bars go beside the diagram."""
+    """One playable position (one stage) and one song: the song's bars may go beside the diagram."""
     return (len(scales) == 1 and len(songs) == 1 and scales[0]["stage"] != "both"
             and bool(proj.scales[scales[0]["scale"]].get("run")))
-
-
-def _songs_h(proj, songs, side):
-    """Height of the song strips: side by side (each song one column) or stacked (each song in two columns)."""
-    if not side:
-        return sum(_estimate(proj, i) for i in songs)
-    cols = []
-    for sg in songs:
-        s = proj.songs[sg["song"]]
-        form = 0.2 * (1 + len(" → ".join(s["form_print"])) // 50) if s.get("form_print") and len(sg["sections"]) == len(s["sections"]) else 0
-        cols.append(sum(0.26 + 0.3 * ((len(sec["bars"]) + 3) // 4) + (0.15 * (1 + len(sec["note"]) // 45) if sec["note"] else 0)
-                        + 0.06 for sec in s["sections"] if sec["name"] in sg["sections"]) + 0.34 + form)
-    return max(cols)
 
 
 def _plain(html_text):

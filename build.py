@@ -101,7 +101,7 @@ def build_pdfs():
     errors = []
     try:
         for lv in list(proj.levels.values()) + list(proj.packets.values()):
-            fit_backs(browser, w, lv)
+            errors += fit_backs(browser, w, lv)
         w.practice()  # the level, week and side-packet pages again, with the fitted backs
         for lv in proj.levels.values():
             errors += check_sheets(browser, w, lv)
@@ -157,15 +157,23 @@ def build_pdfs():
 BACK_PAGE_IN = 11 - 0.38 - 0.36 - 0.05  # Letter height minus the facepage margins, less a little slack
 
 
+# a back's printed height (in) and its song bars whose text runs past the bar (a chord name too wide to fit whole)
+BACK_PROBE = ('[e.scrollHeight/96, [].filter.call(e.querySelectorAll(".bar"), function(b){'
+              'return b.scrollWidth > b.clientWidth + 1;}).length]')
+
+
 def fit_backs(browser, w, lv):
-    """Measure every back of a level as printed and, where one runs over a page, make it denser: smaller chord
-    boxes (twice), then whole-song charts become a pointer to the Songs section. Chords and scales are never
-    dropped; a back that still runs over is reported by check_sheets."""
+    """Measure every back of a level as printed. Where a song bar's text runs over its cell, print that back's
+    songs one above the other in one column (the widest bars); where the back runs over a page, make it denser:
+    smaller chord boxes (twice), then whole-song charts become a pointer to the song's own chart. Chords and
+    scales are never dropped; a back that still runs over is reported by check_sheets, and one whose bars still
+    run over fails here."""
     css = open(os.path.join(ROOT, "static", "style.css"), encoding="utf-8").read().replace("@media print", "@media all")
     tmp = os.path.join(SITE, "practice", ".measure-%s.html" % lv["id"])
+    errors = []
     for sh in lv["sheets"]:  # start from the roomiest layout and step down only where the print runs over
         w.back_force[(lv["id"], sh["week"], sh["session"])] = 0
-    for _ in range(5):
+    for _ in range(7):  # one step for the wide songs, four for density, and a last look
         body = "".join(w.sheet_back(lv, sh, "").replace('class="sheet face back', 'data-k="%d%s" class="sheet face back'
                                                          % (sh["week"], sh["session"]), 1) for sh in lv["sheets"])
         with open(tmp, "w", encoding="utf-8") as fh:
@@ -173,11 +181,20 @@ def fit_backs(browser, w, lv):
                      'border:0;padding:0;display:flow-root}</style></head><body class="wide packet"><main>%s</main>'
                      '</body></html>' % (css, body))
         try:
-            heights = pdf.measure(browser, tmp, ".face.back", "data-k")
+            got = pdf.measure(browser, tmp, ".face.back", "data-k", BACK_PROBE)
         finally:
             os.remove(tmp)
-        over = [sh for sh in lv["sheets"] if heights.get("%d%s" % (sh["week"], sh["session"]), 0) > BACK_PAGE_IN]
         bumped = False
+        for sh in lv["sheets"]:
+            key = (lv["id"], sh["week"], sh["session"])
+            if got.get("%d%s" % (sh["week"], sh["session"]), [0, 0])[1]:
+                if key in w.back_wide:
+                    errors.append("%s %s: a song bar's chord names do not fit its cell even with the songs in one "
+                                  "column" % (lv["where"], sheet_name(lv, sh)))
+                else:
+                    w.back_wide.add(key)
+                    bumped = True
+        over = [sh for sh in lv["sheets"] if got.get("%d%s" % (sh["week"], sh["session"]), [0])[0] > BACK_PAGE_IN]
         for sh in over:
             key = (lv["id"], sh["week"], sh["session"])
             cur = w.back_force[key]
@@ -186,6 +203,11 @@ def fit_backs(browser, w, lv):
                 bumped = True
         if not bumped:
             break
+    return sorted(set(errors))
+
+
+def sheet_name(lv, sh):
+    return ("sheet %d" % sh["week"]) if lv.get("packet") else ("week %d session %s" % (sh["week"], sh["session"]))
 
 
 def check_sheets(browser, w, lv):
@@ -213,8 +235,7 @@ def check_sheets(browser, w, lv):
                     k = pages_for(w.sheets(lv, only=(sh["week"], sh["session"], face)))
                     if k != 1:
                         errors.append("%s %s: the %s prints on %d pages (must be 1)"
-                                      % (lv["where"], ("sheet %d" % sh["week"]) if lv.get("packet") else
-                                         ("week %d session %s" % (sh["week"], sh["session"])), face, k))
+                                      % (lv["where"], sheet_name(lv, sh), face, k))
             if not errors:
                 errors.append("%s: the sheets print on %d pages instead of %d" % (lv["where"], n, 2 * len(lv["sheets"])))
     finally:

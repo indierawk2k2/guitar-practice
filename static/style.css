@@ -513,7 +513,7 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .face.back .bscale figure.scale.run .neckwrap { flex: 0 0 3.1in; }
   .face.back .bscale figure.scale.run .dg.neck { width: 3.1in; max-width: 3.1in; }
   /* one scale stage + one song: the diagram with the song's bars beside it, the TAB and the number key below */
-  .face.back .bmix.side { display: grid; grid-template-columns: 3.05in 1fr; column-gap: .22in;
+  .face.back .bmix.side { display: grid; grid-template-columns: 3.05in minmax(0, 1fr); column-gap: .22in;
     grid-template-areas: "cap song" "sh song" "neck song" "neck tab" "neck foot"; align-items: start;
     grid-template-rows: auto auto auto auto 1fr; }
   .face.back .bmix.side figure.scale.run .dg.neck { width: 3.05in; max-width: 3.05in; }
@@ -527,10 +527,10 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .face.back .bmix.side .tabwrap { grid-area: tab; margin-top: 3pt; }
   .face.back .bmix.side .sfoot { grid-area: foot; margin-top: 3pt; }
   .face.back .bmix.side > .bsong { grid-area: song; }
-  .face.back .bmix.side .strips { columns: 1; }
-  .face.back .bsongs { display: flex; gap: 0 .22in; align-items: flex-start; }
-  .face.back .bsongs > .bsong { flex: 1 1 0; min-width: 0; }
-  .face.back .bsongs:not(.n1) .strips { columns: 1; }
+  /* song charts (song_plan in pages.py): "pair" = songs side by side, "stack" = one above the other; c1/c2 = the
+     columns a song's sections take. The layout is chosen so every chord name fits its bar whole. */
+  .face.back .bsongs.pair { display: flex; gap: 0 .22in; align-items: flex-start; }
+  .face.back .bsongs.pair > .bsong { flex: 1 1 0; min-width: 0; }
   .face.back .bscale figure.scale.run .stage-body { flex-wrap: nowrap; gap: 0 .2in; }
   .tab-h { font-size: 9pt; margin: 2pt 0 0; }
   .face.back .bscale figure.scale:not(.run) .dg.neck { width: 5.6in; max-width: 100%; }
@@ -543,8 +543,13 @@ th, td { border: 1px solid var(--rule); padding: .45rem .4rem; text-align: left;
   .face.back .bscale figure.scale figcaption { font-size: 11.5pt; margin-bottom: 1pt; }
   .face.back .bsong h3 { font-size: 12pt; margin: 2pt 0 1pt; }
   .face.back .strips { columns: 2; column-gap: .22in; }
+  .face.back .bsong.c1 .strips { columns: 1; }
+  .face.back .bars4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .face.back .stitle { font-size: 10.5pt; }
-  .face.back .bar { font-size: 12pt; line-height: 1.55; }
+  .face.back .bar { font-size: 12pt; line-height: 1.55; white-space: normal; overflow-wrap: normal; }
+  .face.back .bar.l { font-size: 9.4pt; line-height: 1.4; }
+  .face.back .bar.xl { font-size: 8.2pt; line-height: 1.3; }
+  .face.back .bar .cs, .face.back .bar .meter { white-space: nowrap; }  /* a chord name never breaks inside */
   .face.back .snote { font-size: 8.5pt; color: #000; }
   .face.back .bform { font-size: 9.5pt; }
   .face.back .answer { font-size: 10pt; }
